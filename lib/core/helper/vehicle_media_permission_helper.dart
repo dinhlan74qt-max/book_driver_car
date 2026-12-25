@@ -32,11 +32,13 @@ class VehicleMediaPermissionHelper {
     required String permanentlyDeniedMessage,
   }) async {
     final status = await permission.status;
+    if (!context.mounted) return false;
     if (status.isGranted || status.isLimited) {
       return true;
     }
 
     final result = await permission.request();
+    if (!context.mounted) return false;
     if (result.isGranted || result.isLimited) {
       return true;
     }

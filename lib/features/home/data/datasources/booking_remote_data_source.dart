@@ -171,12 +171,6 @@ class BookingRemoteDataSourceImpl implements BookingRemoteDataSource {
   @override
   Future<VerifiedUserEntity> checkVerified() async {
     final authHeader = await userLocalStorage.getAuthHeader();
-    debugPrint(
-      '[BookingRemoteDataSource][checkVerified] GET ${ApiConstants.checkVerified}',
-    );
-    debugPrint(
-      '[BookingRemoteDataSource][checkVerified] auth=${authHeader ?? "[none]"}',
-    );
     final response = await dio.get(
       ApiConstants.checkVerified,
       options: Options(
@@ -186,9 +180,6 @@ class BookingRemoteDataSourceImpl implements BookingRemoteDataSource {
     );
 
     final data = response.data;
-    debugPrint(
-      '[BookingRemoteDataSource][checkVerified] HTTP ${response.statusCode} body=$data',
-    );
     if (response.statusCode == 200) {
       if (data is String) {
         final trimmed = data.trim().toLowerCase();
@@ -202,9 +193,6 @@ class BookingRemoteDataSourceImpl implements BookingRemoteDataSource {
           ? data['data'] ?? data
           : data;
       final verifiedUser = _parseVerifiedUser(rawData);
-      debugPrint(
-        '[BookingRemoteDataSource][checkVerified] parsed isCccdVerified=${verifiedUser.isVerified} fullname=${verifiedUser.fullname} email=${verifiedUser.email} cccd=${verifiedUser.cccd ?? ""}',
-      );
       if (!verifiedUser.isVerified) {
         throw Exception('Tài khoản chưa được xác thực');
       }
@@ -307,7 +295,7 @@ class BookingRemoteDataSourceImpl implements BookingRemoteDataSource {
 
     final response = await dio.post(
       '${ApiConstants.baseUrl}/api/booking/update-status',
-      data: {'id': id, 'status': status, if (reason != null) 'reason': reason},
+      data: {'id': id, 'status': status, 'reason': ?reason},
       options: Options(
         headers: authHeader != null ? {'Authorization': authHeader} : null,
         validateStatus: (_) => true,

@@ -96,7 +96,7 @@ class VerificationImagePickerBox extends StatelessWidget {
                 icon: Icons.auto_awesome_rounded,
                 title: 'Dùng ảnh mẫu sẵn (Demo)',
                 subtitle: 'Tải nhanh ảnh mẫu để thử nghiệm',
-                color: const Color(0xFF10B981),
+                color: AppColors.emerald500,
                 bgColor: tileHover,
                 textColor: textPrimary,
                 subColor: textSecondary,
@@ -360,7 +360,7 @@ class VerificationImagePickerBox extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
-                color: const Color(0xFF10B981).withValues(alpha: 0.90),
+                color: AppColors.emerald500.withValues(alpha: 0.90),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: const Row(
@@ -401,12 +401,12 @@ class VerificationImagePickerBox extends StatelessWidget {
             if (hasImage)
               Row(
                 children: [
-                  const Icon(Icons.check_circle_rounded, size: 15, color: Color(0xFF10B981)),
+                  const Icon(Icons.check_circle_rounded, size: 15, color: AppColors.emerald500),
                   const SizedBox(width: 4),
                   Text(
                     'Hợp lệ',
                     style: TextStyle(
-                      color: const Color(0xFF10B981),
+                      color: AppColors.emerald500,
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
                     ),
@@ -427,7 +427,7 @@ class VerificationImagePickerBox extends StatelessWidget {
               borderRadius: BorderRadius.circular(18),
               border: hasImage
                   ? Border.all(
-                      color: const Color(0xFF10B981).withValues(alpha: 0.6),
+                      color: AppColors.emerald500.withValues(alpha: 0.6),
                       width: 1.5,
                     )
                   : null,

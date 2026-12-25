@@ -463,11 +463,11 @@ class VehicleRegistrationSubmittingOverlay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final cardBg = isDark ? const Color(0xFF1E293B) : Colors.white;
-    final textPrimary = isDark ? Colors.white : const Color(0xFF0F172A);
+    final cardBg = isDark ? AppColors.cardDark : Colors.white;
+    final textPrimary = isDark ? Colors.white : AppColors.cardSubtleDark;
     final textSecondary = isDark
-        ? const Color(0xFF94A3B8)
-        : const Color(0xFF64748B);
+        ? AppColors.textSubDark
+        : AppColors.textMutedSlate;
 
     return Positioned.fill(
       child: Stack(

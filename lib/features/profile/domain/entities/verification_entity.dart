@@ -1,34 +1,35 @@
+import 'package:book_drive_car/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 enum VerificationStatus {
   unverified(
     'UNVERIFIED',
     'Chưa xác minh',
-    Color(0xFFFFA000),
+    AppColors.statusAmber,
     Icons.warning_amber_rounded,
   ),
   pending(
     'PENDING',
     'Đang chờ duyệt',
-    Color(0xFF1976D2),
+    AppColors.statusBlue,
     Icons.access_time_rounded,
   ),
   verified(
     'VERIFIED',
     'Đã xác minh',
-    Color(0xFF388E3C),
+    AppColors.statusGreen,
     Icons.verified_rounded,
   ),
   rejected(
     'REJECTED',
     'Bị từ chối',
-    Color(0xFFD32F2F),
+    AppColors.statusRed,
     Icons.error_outline_rounded,
   ),
   expired(
     'EXPIRED',
     'GPLX hết hạn',
-    Color(0xFFE65100),
+    AppColors.statusOrange,
     Icons.running_with_errors_rounded,
   );
 

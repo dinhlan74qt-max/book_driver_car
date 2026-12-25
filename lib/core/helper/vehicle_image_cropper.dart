@@ -115,27 +115,42 @@ class _VehicleLandscapeCropperSheetState
     _isAdjustingTransform = false;
   }
 
-  Future<void> _loadImage() async {
+  void _finishCrop(Uint8List? result) {
+    // The sheet may still be mounted during its dismissal animation.
+    if (!mounted || ModalRoute.isCurrentOf(context) != true) return;
+    Navigator.of(context).pop<Uint8List>(result);
+  }
+
+  Future<ui.Image?> _decodeImage() async {
+    ui.Codec? codec;
     try {
-      final codec = await ui.instantiateImageCodec(widget.bytes);
+      codec = await ui.instantiateImageCodec(widget.bytes);
       final frame = await codec.getNextFrame();
-      codec.dispose();
-
-      if (!mounted) {
-        frame.image.dispose();
-        return;
-      }
-
-      setState(() {
-        _sourceImage = frame.image;
-        _isLoading = false;
-      });
-      _syncInitialTransform();
+      return frame.image;
     } catch (_) {
-      if (!mounted) return;
-      setState(() => _isLoading = false);
-      Navigator.of(context).pop();
+      // Invalid or unsupported image data has the same result as cancellation.
+      return null;
+    } finally {
+      codec?.dispose();
     }
+  }
+
+  Future<void> _loadImage() async {
+    final image = await _decodeImage();
+    if (!mounted) {
+      image?.dispose();
+      return;
+    }
+    if (image == null) {
+      _finishCrop(null);
+      return;
+    }
+
+    setState(() {
+      _sourceImage = image;
+      _isLoading = false;
+    });
+    _syncInitialTransform();
   }
 
   void _syncInitialTransform() {
@@ -191,11 +206,23 @@ class _VehicleLandscapeCropperSheetState
     setState(() => _isExporting = true);
 
     try {
+      final bytes = await _exportCrop(image, cropSize);
+      _finishCrop(bytes);
+    } finally {
+      if (mounted) {
+        setState(() => _isExporting = false);
+      }
+    }
+  }
+
+  Future<Uint8List?> _exportCrop(ui.Image image, Size cropSize) async {
+    ui.Picture? picture;
+    ui.Image? exported;
+    try {
       final sourceRect = _viewportToImageRect(cropSize);
-      // Kích thước chuẩn 1000px giúp xuất ảnh bằng Skia C++ cực nhanh (chỉ mất ~5ms, không bị giật lag main thread)
-      // và dung lượng PNG chỉ ~250-350KB, sắc nét trên mọi màn hình.
-      final targetWidth = 1000;
+      const targetWidth = 1000;
       final targetHeight = (targetWidth / widget.aspectRatio).round();
+      if (targetHeight < 1) return null;
 
       final recorder = ui.PictureRecorder();
       final canvas = Canvas(recorder);
@@ -208,20 +235,16 @@ class _VehicleLandscapeCropperSheetState
       );
 
       canvas.drawImageRect(image, sourceRect, destRect, paint);
-      final picture = recorder.endRecording();
-      final exported = await picture.toImage(targetWidth, targetHeight);
+      picture = recorder.endRecording();
+      exported = await picture.toImage(targetWidth, targetHeight);
       final data = await exported.toByteData(format: ui.ImageByteFormat.png);
-      exported.dispose();
-
-      if (!mounted) return;
-      Navigator.of(context).pop(data?.buffer.asUint8List());
+      return data?.buffer.asUint8List();
     } catch (_) {
-      if (!mounted) return;
-      Navigator.of(context).pop();
+      // Never pass a partial image to the media picker.
+      return null;
     } finally {
-      if (mounted) {
-        setState(() => _isExporting = false);
-      }
+      exported?.dispose();
+      picture?.dispose();
     }
   }
 
@@ -278,7 +301,7 @@ class _VehicleLandscapeCropperSheetState
                   IconButton(
                     onPressed: _isExporting
                         ? null
-                        : () => Navigator.of(context).pop(),
+                        : () => _finishCrop(null),
                     icon: const Icon(Icons.close_rounded),
                   ),
                 ],
@@ -340,8 +363,8 @@ class _VehicleLandscapeCropperSheetState
                                                 begin: Alignment.topLeft,
                                                 end: Alignment.bottomRight,
                                                 colors: [
-                                                  Color(0xFFF2F5F9),
-                                                  Color(0xFFE7EEF5),
+                                                  AppColors.cropBackground,
+                                                  AppColors.cropBorder,
                                                 ],
                                               ),
                                             ),
@@ -436,7 +459,7 @@ class _CropFrameOverlay extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(28),
           border: Border.all(
-            color: Colors.white.withOpacity(0.9),
+            color: Colors.white.withAlpha((255 * 0.9).round()),
             width: 1.4,
           ),
         ),
@@ -454,7 +477,7 @@ class _CropFrameOverlay extends StatelessWidget {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 decoration: BoxDecoration(
-                  color: Colors.black.withOpacity(0.7),
+                  color: Colors.black.withAlpha((255 * 0.7).round()),
                   borderRadius: BorderRadius.circular(999),
                 ),
                 child: const Text(
@@ -478,7 +501,7 @@ class _CropGridPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.white.withOpacity(0.72)
+      ..color = Colors.white.withAlpha((255 * 0.72).round())
       ..strokeWidth = 1;
 
     final thirdWidth = size.width / 3;

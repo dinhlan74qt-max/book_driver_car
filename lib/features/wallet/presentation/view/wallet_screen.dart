@@ -348,6 +348,7 @@ class _WalletScreenState extends State<WalletScreen>
             listener: (context, state) async {
               if (state is DepositSuccess) {
                 await _openDepositQr(state.result);
+                return;
               }
 
               if (state is DepositFailure) {
@@ -433,7 +434,7 @@ class _WalletScreenState extends State<WalletScreen>
                               parent: _panelController,
                               curve: Curves.easeInOutCubic,
                             ),
-                            axisAlignment: -1,
+                            alignment: AlignmentDirectional.topStart,
                             child: FadeTransition(
                               opacity: _panelController,
                               child: Padding(
@@ -455,7 +456,7 @@ class _WalletScreenState extends State<WalletScreen>
                               parent: _withdrawPanelController,
                               curve: Curves.easeInOutCubic,
                             ),
-                            axisAlignment: -1,
+                            alignment: AlignmentDirectional.topStart,
                             child: FadeTransition(
                               opacity: _withdrawPanelController,
                               child: Padding(
@@ -579,14 +580,14 @@ class _WalletHeroCard extends StatelessWidget {
           end: Alignment.bottomRight,
           colors: isDark
               ? const [
-                  Color(0xFF06111C),
-                  Color(0xFF0B1F33),
-                  Color(0xFF13324F),
+                  AppColors.heroMidnight,
+                  AppColors.heroNavy,
+                  AppColors.heroBlue,
                 ]
               : const [
-                  Color(0xFF082236),
+                  AppColors.heroDeepBlue,
                   AppColors.primary,
-                  Color(0xFF1B4F72),
+                  AppColors.primaryLight,
                 ],
         ),
         boxShadow: [
@@ -777,8 +778,8 @@ class _TransactionCard extends StatelessWidget {
     final textPrimary = isDark ? AppColors.darkTextPrimary : AppColors.textPrimary;
     final textSecondary = isDark ? AppColors.darkTextSecondary : AppColors.textSecondary;
     final accent = isPositive
-        ? (isDark ? const Color(0xFF81C69A) : AppColors.success)
-        : (isDark ? const Color(0xFFE18B83) : AppColors.danger);
+        ? (isDark ? AppColors.incomeGreen : AppColors.success)
+        : (isDark ? AppColors.expenseRed : AppColors.danger);
 
     return TapScale(
       onTap: onTap,
@@ -930,8 +931,8 @@ class _TransactionDetailSheet extends StatelessWidget {
 
     final isPositive = tx.isCredit;
     final accentColor = isPositive
-        ? (isDark ? const Color(0xFF81C69A) : AppColors.success)
-        : (isDark ? const Color(0xFFE18B83) : AppColors.danger);
+        ? (isDark ? AppColors.incomeGreen : AppColors.success)
+        : (isDark ? AppColors.expenseRed : AppColors.danger);
 
     final txCode = 'GD-${tx.id.toString().padLeft(6, '0')}';
 

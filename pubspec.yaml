@@ -19,6 +19,7 @@ dependencies:
   equatable: ^2.1.0
   flutter_bloc: ^9.1.1
   http: ^1.6.0
+  http_parser: ^4.1.2
   injectable: ^3.0.0
   flutter_svg: ^2.3.0
   shared_preferences: ^2.5.5
@@ -30,6 +31,8 @@ dependencies:
   pdf: ^3.11.3
   printing: ^5.14.2
   signature: ^6.3.0
+  flutter_secure_storage: 10.0.0
+  synchronized: 3.4.1
 
 dev_dependencies:
   injectable_generator: 3.1.1

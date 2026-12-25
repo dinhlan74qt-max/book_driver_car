@@ -58,7 +58,7 @@ class Step2CccdSection extends StatelessWidget {
                 height: 44,
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFF0E3A5D), AppColors.accent],
+                    colors: [AppColors.primary, AppColors.accent],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
@@ -106,12 +106,12 @@ class Step2CccdSection extends StatelessWidget {
           decoration: BoxDecoration(
             color: isDark
                 ? AppColors.darkPrimary.withValues(alpha: 0.12)
-                : const Color(0xFFDCEAF5),
+                : AppColors.primaryContainer,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: isDark
                   ? AppColors.darkPrimary.withValues(alpha: 0.25)
-                  : const Color(0xFFBACFDE),
+                  : AppColors.verificationBorder,
             ),
           ),
           child: Row(
@@ -119,7 +119,7 @@ class Step2CccdSection extends StatelessWidget {
             children: [
               const Icon(
                 Icons.lightbulb_outline_rounded,
-                color: Color(0xFF0E3A5D),
+                color: AppColors.primary,
                 size: 20,
               ),
               const SizedBox(width: 10),
@@ -130,7 +130,7 @@ class Step2CccdSection extends StatelessWidget {
                     Text(
                       'Quy chuẩn chụp ảnh đạt duyệt 100%:',
                       style: TextStyle(
-                        color: isDark ? Colors.white : const Color(0xFF0E3A5D),
+                        color: isDark ? Colors.white : AppColors.primary,
                         fontWeight: FontWeight.w700,
                         fontSize: 13,
                       ),
@@ -143,7 +143,7 @@ class Step2CccdSection extends StatelessWidget {
                       style: TextStyle(
                         color: isDark
                             ? Colors.white70
-                            : const Color(0xFF1B4F72),
+                            : AppColors.primaryLight,
                         fontSize: 12,
                         height: 1.45,
                         fontWeight: FontWeight.w500,

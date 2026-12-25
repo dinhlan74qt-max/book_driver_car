@@ -1,10 +1,11 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
+
 import 'package:book_drive_car/core/theme/theme_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
-/// Hiệu ứng chuyển cảnh (Theme Transition Ripple) mượt mà 60/120fps chuẩn flagship
-/// Khi đổi giao diện Sáng / Tối, một làn sóng radial ripple thanh lịch sẽ lan tỏa
-/// từ vị trí chạm ra toàn bộ màn hình và tan biến tự nhiên, kết hợp cùng AnimatedTheme.
+/// Reveals the new theme from the selected option over a frame of the old theme.
 class ThemeTransitionWrapper extends StatefulWidget {
   final Widget child;
 
@@ -16,40 +17,76 @@ class ThemeTransitionWrapper extends StatefulWidget {
 
 class _ThemeTransitionWrapperState extends State<ThemeTransitionWrapper>
     with SingleTickerProviderStateMixin {
+  final _contentKey = GlobalKey();
   late final AnimationController _controller;
-  late final Animation<double> _animation;
-  bool _toDark = false;
-  Offset? _origin;
+  _ThemeRevealPainter? _painter;
 
   @override
   void initState() {
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 380),
-    );
-
-    _animation = CurvedAnimation(
-      parent: _controller,
-      curve: Curves.easeInOutCubic,
-    );
-
-    themeController.transitionTrigger.addListener(_onThemeTransitionTriggered);
+      duration: const Duration(milliseconds: 320),
+    )..addStatusListener(_onAnimationStatus);
+    themeController.transitionTrigger.addListener(_startReveal);
   }
 
-  void _onThemeTransitionTriggered() {
-    if (!mounted) return;
+  void _startReveal() {
+    final boundary = _contentKey.currentContext?.findRenderObject();
+    if (MediaQuery.disableAnimationsOf(context) ||
+        boundary is! RenderRepaintBoundary ||
+        !boundary.hasSize ||
+        boundary.size.isEmpty) {
+      _clearReveal();
+      return;
+    }
+
+    final ui.Image image;
+    try {
+      // The controller signals before the new theme rebuilds the app.
+      image = boundary.toImageSync(
+        pixelRatio: math.min(MediaQuery.devicePixelRatioOf(context), 2.0),
+      );
+    } catch (_) {
+      // The theme can still change when there is no frame to capture.
+      _clearReveal();
+      return;
+    }
+
+    final globalOrigin = themeController.lastTransitionOrigin;
+    final origin = globalOrigin == null
+        ? boundary.size.center(Offset.zero)
+        : boundary.globalToLocal(globalOrigin);
+
+    _painter?.image.dispose();
     setState(() {
-      _toDark = themeController.isDarkMode;
-      _origin = themeController.lastTransitionOrigin;
+      _painter = _ThemeRevealPainter(
+        animation: _controller,
+        image: image,
+        origin: origin,
+        frameSize: boundary.size,
+      );
     });
-    _controller.forward(from: 0.0);
+    _controller.forward(from: 0);
+  }
+
+  void _onAnimationStatus(AnimationStatus status) {
+    if (status == AnimationStatus.completed) _clearReveal();
+  }
+
+  void _clearReveal() {
+    final painter = _painter;
+    if (painter == null) return;
+    _controller.stop();
+    setState(() => _painter = null);
+    painter.image.dispose();
   }
 
   @override
   void dispose() {
-    themeController.transitionTrigger.removeListener(_onThemeTransitionTriggered);
+    themeController.transitionTrigger.removeListener(_startReveal);
     _controller.dispose();
+    _painter?.image.dispose();
     super.dispose();
   }
 
@@ -58,92 +95,62 @@ class _ThemeTransitionWrapperState extends State<ThemeTransitionWrapper>
     return Stack(
       fit: StackFit.expand,
       children: [
-        widget.child,
-        AnimatedBuilder(
-          animation: _animation,
-          builder: (context, _) {
-            if (_controller.value <= 0.0 || _controller.value >= 1.0) {
-              return const SizedBox.shrink();
-            }
-            final size = MediaQuery.of(context).size;
-            final origin = _origin ?? Offset(size.width / 2, size.height / 2);
-
-            return IgnorePointer(
-              child: RepaintBoundary(
-                child: CustomPaint(
-                  size: size,
-                  painter: _ThemeRipplePainter(
-                    progress: _animation.value,
-                    toDark: _toDark,
-                    origin: origin,
-                  ),
-                ),
-              ),
-            );
-          },
-        ),
+        RepaintBoundary(key: _contentKey, child: widget.child),
+        if (_painter case final painter?)
+          IgnorePointer(
+            child: RepaintBoundary(
+              child: CustomPaint(painter: painter, willChange: true),
+            ),
+          ),
       ],
     );
   }
 }
 
-class _ThemeRipplePainter extends CustomPainter {
-  final double progress; // 0.0 -> 1.0
-  final bool toDark;
+class _ThemeRevealPainter extends CustomPainter {
+  final Animation<double> animation;
+  final ui.Image image;
   final Offset origin;
+  final Size frameSize;
+  final Paint _imagePaint = Paint()..filterQuality = FilterQuality.low;
+  final Rect _sourceRect;
+  final double _maxRadius;
 
-  _ThemeRipplePainter({
-    required this.progress,
-    required this.toDark,
+  _ThemeRevealPainter({
+    required this.animation,
+    required this.image,
     required this.origin,
-  });
+    required this.frameSize,
+  }) : _sourceRect = Rect.fromLTWH(
+         0,
+         0,
+         image.width.toDouble(),
+         image.height.toDouble(),
+       ),
+       _maxRadius = Offset(
+         math.max(origin.dx, frameSize.width - origin.dx),
+         math.max(origin.dy, frameSize.height - origin.dy),
+       ).distance,
+       super(repaint: animation);
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (progress <= 0.0 || progress >= 1.0) return;
+    if (size != frameSize || animation.isCompleted) return;
 
-    // Khoảng cách xa nhất từ điểm chạm tới 4 góc màn hình
-    final dx = math.max(origin.dx, size.width - origin.dx);
-    final dy = math.max(origin.dy, size.height - origin.dy);
-    final maxRadius = math.sqrt(dx * dx + dy * dy);
-
-    final currentRadius = maxRadius * progress;
-
-    // Fade out êm ái ở 35% chặng cuối
-    final opacity = progress < 0.65
-        ? 0.70
-        : (0.70 * (1.0 - (progress - 0.65) / 0.35));
-
-    final baseColor = toDark
-        ? const Color(0xFF0B0E14)
-        : const Color(0xFFF1F5F9);
-
-    final glowColor = toDark
-        ? const Color(0xFF38BDF8)
-        : const Color(0xFF0E3A5D);
-
-    final rect = Rect.fromLTWH(0, 0, size.width, size.height);
-    final normX = ((origin.dx / size.width) * 2 - 1).clamp(-1.0, 1.0);
-    final normY = ((origin.dy / size.height) * 2 - 1).clamp(-1.0, 1.0);
-
-    final paint = Paint()
-      ..shader = RadialGradient(
-        center: Alignment(normX, normY),
-        radius: (currentRadius / size.width).clamp(0.001, 10.0),
-        colors: [
-          baseColor.withValues(alpha: opacity),
-          baseColor.withValues(alpha: opacity * 0.85),
-          glowColor.withValues(alpha: opacity * 0.30),
-          Colors.transparent,
-        ],
-        stops: const [0.0, 0.70, 0.92, 1.0],
-      ).createShader(rect);
-
-    canvas.drawCircle(origin, currentRadius, paint);
+    final bounds = Offset.zero & size;
+    final radius = Curves.easeOutCubic.transform(animation.value) * _maxRadius;
+    canvas.save();
+    if (radius > 0) {
+      final outside = Path()
+        ..fillType = PathFillType.evenOdd
+        ..addRect(bounds)
+        ..addOval(Rect.fromCircle(center: origin, radius: radius));
+      canvas.clipPath(outside);
+    }
+    canvas.drawImageRect(image, _sourceRect, bounds, _imagePaint);
+    canvas.restore();
   }
 
   @override
-  bool shouldRepaint(covariant _ThemeRipplePainter oldDelegate) {
-    return oldDelegate.progress != progress;
-  }
+  bool shouldRepaint(covariant _ThemeRevealPainter oldDelegate) => true;
 }

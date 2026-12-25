@@ -61,7 +61,7 @@ class RentalRemoteDataSourceImpl implements RentalRemoteDataSource {
           }
         }
         final rawList = responseData is Map
-            ? (responseData as Map)['data']
+            ? responseData['data']
             : responseData;
 
         final list = rawList is List ? rawList : const [];
@@ -133,7 +133,7 @@ class RentalRemoteDataSourceImpl implements RentalRemoteDataSource {
           endpoint,
           data: formData,
           options: Options(
-            headers: {if (authHeader != null) 'Authorization': authHeader},
+            headers: {'Authorization': ?authHeader},
             connectTimeout: const Duration(seconds: 8),
             sendTimeout: const Duration(seconds: 8),
             receiveTimeout: const Duration(seconds: 8),
@@ -184,7 +184,7 @@ class RentalRemoteDataSourceImpl implements RentalRemoteDataSource {
           },
           options: Options(
             headers: {
-              if (authHeader != null) 'Authorization': authHeader,
+              'Authorization': ?authHeader,
               'Content-Type': 'application/json',
             },
             connectTimeout: const Duration(seconds: 8),

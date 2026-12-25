@@ -428,7 +428,6 @@ class _CarDetailDatePickerSheetState extends State<CarDetailDatePickerSheet> {
     final textPrimary = isDark
         ? AppColors.darkTextPrimary
         : AppColors.textPrimary;
-    final textMuted = isDark ? AppColors.darkTextMuted : AppColors.textMuted;
 
     return SafeArea(
       child: Container(
@@ -631,32 +630,9 @@ class _CarDetailDatePickerSheetState extends State<CarDetailDatePickerSheet> {
                           ),
                           padding: const EdgeInsets.symmetric(vertical: 14),
                         ),
-                        child: Builder(
-                          builder: (context) {
-                            if (_startDate != null &&
-                                _endDate != null &&
-                                widget.pricePerDay != null) {
-                              final days = _endDate!
-                                  .difference(_startDate!)
-                                  .inDays;
-                              final rentalDays = days < 1 ? 1 : days;
-                              final total = widget.pricePerDay! * rentalDays;
-                              final formattedTotal =
-                                  NumberFormat.decimalPattern(
-                                    'vi_VN',
-                                  ).format(total);
-                              return Text(
-                                'Xác nhận',
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              );
-                            }
-                            return const Text(
-                              'Xác nhận',
-                              style: TextStyle(fontWeight: FontWeight.w700),
-                            );
-                          },
+                        child: const Text(
+                          'Xác nhận',
+                          style: TextStyle(fontWeight: FontWeight.w700),
                         ),
                       ),
                     ),

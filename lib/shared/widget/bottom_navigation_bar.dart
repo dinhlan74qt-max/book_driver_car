@@ -136,14 +136,14 @@ class _FloatingGlassNavBar extends StatelessWidget {
               BoxShadow(
                 color: isDark
                     ? Colors.black.withValues(alpha: 0.45)
-                    : const Color(0xFF1B4F72).withValues(alpha: 0.08),
+                    : AppColors.primaryLight.withValues(alpha: 0.08),
                 blurRadius: 24,
                 offset: const Offset(0, 8),
               ),
               BoxShadow(
                 color: isDark
                     ? Colors.black.withValues(alpha: 0.20)
-                    : const Color(0xFF0F1115).withValues(alpha: 0.04),
+                    : AppColors.navigationDark.withValues(alpha: 0.04),
                 blurRadius: 10,
                 offset: const Offset(0, 2),
               ),

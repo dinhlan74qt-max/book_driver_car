@@ -51,7 +51,7 @@ class UserSecurityRemoteDataSourceImpl implements UserSecurityRemoteDataSource {
           data: payload,
           options: Options(
             headers: {
-              if (authHeader != null) 'Authorization': authHeader,
+              'Authorization': ?authHeader,
               'Content-Type': 'application/json',
             },
             connectTimeout: const Duration(seconds: 4),

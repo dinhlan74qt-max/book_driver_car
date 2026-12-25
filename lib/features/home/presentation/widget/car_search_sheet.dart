@@ -131,7 +131,6 @@ class _CarSearchSheetState extends State<CarSearchSheet> {
   final _locationController = TextEditingController();
   final _locationFocusNode = FocusNode();
   Timer? _debounce;
-  int _searchRequestId = 0;
 
   // Danh sách các tỉnh / thành phố nổi bật
   static const List<String> _popularCities = [
@@ -200,7 +199,6 @@ class _CarSearchSheetState extends State<CarSearchSheet> {
 
   List<LocationSuggestion> _suggestions = [];
   bool _isSearching = false;
-  String? _searchError;
 
   // Lọc theo giá
   int? _minPrice;
@@ -384,7 +382,6 @@ class _CarSearchSheetState extends State<CarSearchSheet> {
 
     setState(() {
       _locationError = null;
-      _searchError = null;
       _latitude = null;
       _longitude = null;
 
@@ -444,7 +441,6 @@ class _CarSearchSheetState extends State<CarSearchSheet> {
       _latitude = null;
       _longitude = null;
       _locationError = null;
-      _searchError = null;
       _suggestions = [];
       _isSearching = false;
     });
@@ -495,7 +491,6 @@ class _CarSearchSheetState extends State<CarSearchSheet> {
       _latitude = null;
       _longitude = null;
       _locationError = null;
-      _searchError = null;
       _suggestions = [];
       _isSearching = false;
       _locationController.clear();
@@ -624,21 +619,21 @@ class _CarSearchSheetState extends State<CarSearchSheet> {
                       _buildPopularCitiesSection(),
 
                       const SizedBox(height: 24),
-                      const Divider(height: 1, color: Color(0xFFF1F5F9)),
+                      const Divider(height: 1, color: AppColors.canvasLight),
                       const SizedBox(height: 20),
 
                       // 2. MỨC GIÁ THUÊ
                       _buildPriceSection(),
 
                       const SizedBox(height: 24),
-                      const Divider(height: 1, color: Color(0xFFF1F5F9)),
+                      const Divider(height: 1, color: AppColors.canvasLight),
                       const SizedBox(height: 20),
 
                       // 3. GỢI Ý TÌM KIẾM NHANH
                       _buildQuickPresetsSection(),
 
                       const SizedBox(height: 24),
-                      const Divider(height: 1, color: Color(0xFFF1F5F9)),
+                      const Divider(height: 1, color: AppColors.canvasLight),
                       const SizedBox(height: 20),
 
                       // 4. LOẠI XE
@@ -670,7 +665,7 @@ class _CarSearchSheetState extends State<CarSearchSheet> {
                       ),
 
                       const SizedBox(height: 24),
-                      const Divider(height: 1, color: Color(0xFFF1F5F9)),
+                      const Divider(height: 1, color: AppColors.canvasLight),
                       const SizedBox(height: 20),
 
                       // 5. HÃNG XE
@@ -703,7 +698,7 @@ class _CarSearchSheetState extends State<CarSearchSheet> {
                       ),
 
                       const SizedBox(height: 24),
-                      const Divider(height: 1, color: Color(0xFFF1F5F9)),
+                      const Divider(height: 1, color: AppColors.canvasLight),
                       const SizedBox(height: 20),
 
                       // 6. DÒNG XE
@@ -756,7 +751,7 @@ class _CarSearchSheetState extends State<CarSearchSheet> {
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 10, 14, 12),
       decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: Color(0xFFF1F5F9))),
+        border: Border(bottom: BorderSide(color: AppColors.canvasLight)),
       ),
       child: Column(
         children: [
@@ -765,7 +760,7 @@ class _CarSearchSheetState extends State<CarSearchSheet> {
               width: 44,
               height: 4,
               decoration: BoxDecoration(
-                color: const Color(0xFFCBD5E1),
+                color: AppColors.slateBorder,
                 borderRadius: BorderRadius.circular(999),
               ),
             ),
@@ -781,7 +776,7 @@ class _CarSearchSheetState extends State<CarSearchSheet> {
                       style: TextStyle(
                         fontSize: 19,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.cardSubtleDark,
                         letterSpacing: -0.3,
                       ),
                     ),
@@ -817,7 +812,7 @@ class _CarSearchSheetState extends State<CarSearchSheet> {
                       horizontal: 10,
                       vertical: 6,
                     ),
-                    foregroundColor: const Color(0xFFE86000),
+                    foregroundColor: AppColors.accent,
                   ),
                   icon: const Icon(Icons.refresh_rounded, size: 16),
                   label: const Text(
@@ -833,7 +828,7 @@ class _CarSearchSheetState extends State<CarSearchSheet> {
                 icon: const Icon(
                   Icons.close_rounded,
                   size: 22,
-                  color: Color(0xFF64748B),
+                  color: AppColors.textMutedSlate,
                 ),
                 splashRadius: 20,
               ),
@@ -872,7 +867,7 @@ class _CarSearchSheetState extends State<CarSearchSheet> {
                 style: const TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.cardSubtleDark,
                 ),
               ),
             ),
@@ -884,7 +879,7 @@ class _CarSearchSheetState extends State<CarSearchSheet> {
             subtitle,
             style: const TextStyle(
               fontSize: 12.5,
-              color: Color(0xFF64748B),
+              color: AppColors.textMutedSlate,
               height: 1.4,
             ),
           ),
@@ -903,10 +898,10 @@ class _CarSearchSheetState extends State<CarSearchSheet> {
       curve: Curves.easeOut,
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
+        color: AppColors.cardSubtleLight,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: isFocused ? AppColors.primary : const Color(0xFFE2E8F0),
+          color: isFocused ? AppColors.primary : AppColors.cardBorderLight,
           width: isFocused ? 1.5 : 1,
         ),
       ),
@@ -915,7 +910,7 @@ class _CarSearchSheetState extends State<CarSearchSheet> {
           Icon(
             Icons.search_rounded,
             size: 20,
-            color: isFocused ? AppColors.primary : const Color(0xFF94A3B8),
+            color: isFocused ? AppColors.primary : AppColors.textSubDark,
           ),
           const SizedBox(width: 8),
           Expanded(
@@ -929,7 +924,7 @@ class _CarSearchSheetState extends State<CarSearchSheet> {
               style: const TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
-                color: Color(0xFF0F172A),
+                color: AppColors.cardSubtleDark,
               ),
               decoration: InputDecoration(
                 isDense: true,
@@ -937,7 +932,7 @@ class _CarSearchSheetState extends State<CarSearchSheet> {
                 hintStyle: const TextStyle(
                   fontSize: 13.5,
                   fontWeight: FontWeight.w400,
-                  color: Color(0xFF94A3B8),
+                  color: AppColors.textSubDark,
                 ),
                 border: InputBorder.none,
                 contentPadding: const EdgeInsets.symmetric(
@@ -949,7 +944,7 @@ class _CarSearchSheetState extends State<CarSearchSheet> {
                         icon: const Icon(
                           Icons.clear_rounded,
                           size: 18,
-                          color: Color(0xFF94A3B8),
+                          color: AppColors.textSubDark,
                         ),
                         onPressed: () {
                           _clearLocation();
@@ -1008,7 +1003,7 @@ class _CarSearchSheetState extends State<CarSearchSheet> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.cardBorderLight),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.06),
@@ -1035,15 +1030,15 @@ class _CarSearchSheetState extends State<CarSearchSheet> {
                 padding: EdgeInsets.all(14),
                 child: Text(
                   'Không tìm thấy tỉnh/thành phù hợp',
-                  style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                  style: TextStyle(fontSize: 13, color: AppColors.textMutedSlate),
                 ),
               )
             : ListView.separated(
                 shrinkWrap: true,
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 itemCount: _suggestions.length,
-                separatorBuilder: (_, __) =>
-                    const Divider(height: 1, color: Color(0xFFF1F5F9)),
+                separatorBuilder: (_, _) =>
+                    const Divider(height: 1, color: AppColors.canvasLight),
                 itemBuilder: (context, index) {
                   final item = _suggestions[index];
                   return ListTile(
@@ -1059,7 +1054,7 @@ class _CarSearchSheetState extends State<CarSearchSheet> {
                       style: const TextStyle(
                         fontSize: 13.5,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.cardSubtleDark,
                       ),
                     ),
                     subtitle: item.subtitle != null
@@ -1067,7 +1062,7 @@ class _CarSearchSheetState extends State<CarSearchSheet> {
                             item.subtitle!,
                             style: const TextStyle(
                               fontSize: 11.5,
-                              color: Color(0xFF64748B),
+                              color: AppColors.textMutedSlate,
                             ),
                           )
                         : null,
@@ -1090,7 +1085,7 @@ class _CarSearchSheetState extends State<CarSearchSheet> {
           style: TextStyle(
             fontSize: 12.5,
             fontWeight: FontWeight.w700,
-            color: Color(0xFF475569),
+            color: AppColors.textSubLight,
           ),
         ),
         const SizedBox(height: 8),
@@ -1129,9 +1124,9 @@ class _CarSearchSheetState extends State<CarSearchSheet> {
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFFF7ED),
+                  color: AppColors.orangeSurface,
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: const Color(0xFFFFEDD5)),
+                  border: Border.all(color: AppColors.orangeHighlight),
                 ),
                 child: Text(
                   _priceSummaryText,
@@ -1140,7 +1135,7 @@ class _CarSearchSheetState extends State<CarSearchSheet> {
                   style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFFE86000),
+                    color: AppColors.accent,
                   ),
                 ),
               ),
@@ -1164,7 +1159,7 @@ class _CarSearchSheetState extends State<CarSearchSheet> {
         SliderTheme(
           data: SliderTheme.of(context).copyWith(
             activeTrackColor: AppColors.primary,
-            inactiveTrackColor: const Color(0xFFE2E8F0),
+            inactiveTrackColor: AppColors.cardBorderLight,
             trackHeight: 4,
             thumbColor: AppColors.primary,
             overlayColor: AppColors.primary.withValues(alpha: 0.12),
@@ -1188,19 +1183,19 @@ class _CarSearchSheetState extends State<CarSearchSheet> {
             children: const [
               Text(
                 '300k',
-                style: TextStyle(fontSize: 11.5, color: Color(0xFF94A3B8)),
+                style: TextStyle(fontSize: 11.5, color: AppColors.textSubDark),
               ),
               Text(
                 '1.5 triệu',
-                style: TextStyle(fontSize: 11.5, color: Color(0xFF94A3B8)),
+                style: TextStyle(fontSize: 11.5, color: AppColors.textSubDark),
               ),
               Text(
                 '3 triệu',
-                style: TextStyle(fontSize: 11.5, color: Color(0xFF94A3B8)),
+                style: TextStyle(fontSize: 11.5, color: AppColors.textSubDark),
               ),
               Text(
                 '5 triệu+',
-                style: TextStyle(fontSize: 11.5, color: Color(0xFF94A3B8)),
+                style: TextStyle(fontSize: 11.5, color: AppColors.textSubDark),
               ),
             ],
           ),
@@ -1225,7 +1220,7 @@ class _CarSearchSheetState extends State<CarSearchSheet> {
           children: [
             _QuickPresetButton(
               icon: Icons.bolt_rounded,
-              iconColor: const Color(0xFF0284C7),
+              iconColor: AppColors.tagTextLight,
               label: 'Xe điện VinFast',
               isSelected: _selectedBrand == 'VinFast',
               onTap: () {
@@ -1239,7 +1234,7 @@ class _CarSearchSheetState extends State<CarSearchSheet> {
             ),
             _QuickPresetButton(
               icon: Icons.family_restroom_rounded,
-              iconColor: const Color(0xFF16A34A),
+              iconColor: AppColors.greenStrong,
               label: 'Xe 7 chỗ gia đình',
               isSelected: _selectedType == 'Xe 7 chỗ SUV gầm cao',
               onTap: () {
@@ -1252,7 +1247,7 @@ class _CarSearchSheetState extends State<CarSearchSheet> {
             ),
             _QuickPresetButton(
               icon: Icons.savings_rounded,
-              iconColor: const Color(0xFFE86000),
+              iconColor: AppColors.accent,
               label: 'Xe tiết kiệm (< 800k)',
               isSelected: _maxPrice == 800000 && _minPrice == null,
               onTap: () {
@@ -1269,7 +1264,7 @@ class _CarSearchSheetState extends State<CarSearchSheet> {
             ),
             _QuickPresetButton(
               icon: Icons.terrain_rounded,
-              iconColor: const Color(0xFF7C3AED),
+              iconColor: AppColors.violetStrong,
               label: 'Gầm cao 5 chỗ CUV',
               isSelected: _selectedType == 'Xe 5 chỗ CUV gầm cao',
               onTap: () {
@@ -1377,10 +1372,10 @@ class _ModernChip extends StatelessWidget {
         curve: Curves.easeOut,
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8.5),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primary : const Color(0xFFF8FAFC),
+          color: isSelected ? AppColors.primary : AppColors.cardSubtleLight,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: isSelected ? AppColors.primary : const Color(0xFFE2E8F0),
+            color: isSelected ? AppColors.primary : AppColors.cardBorderLight,
             width: 1.2,
           ),
           boxShadow: isSelected
@@ -1400,7 +1395,7 @@ class _ModernChip extends StatelessWidget {
               Icon(
                 icon,
                 size: 14,
-                color: isSelected ? Colors.white : const Color(0xFF64748B),
+                color: isSelected ? Colors.white : AppColors.textMutedSlate,
               ),
               const SizedBox(width: 5),
             ],
@@ -1409,7 +1404,7 @@ class _ModernChip extends StatelessWidget {
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                color: isSelected ? Colors.white : const Color(0xFF334155),
+                color: isSelected ? Colors.white : AppColors.cardBorderDark,
               ),
             ),
           ],
@@ -1446,7 +1441,7 @@ class _QuickPresetButton extends StatelessWidget {
           color: isSelected ? AppColors.primary : Colors.white,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: isSelected ? AppColors.primary : const Color(0xFFE2E8F0),
+            color: isSelected ? AppColors.primary : AppColors.cardBorderLight,
             width: 1.2,
           ),
           boxShadow: [
@@ -1467,7 +1462,7 @@ class _QuickPresetButton extends StatelessWidget {
               style: TextStyle(
                 fontSize: 12.5,
                 fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
-                color: isSelected ? Colors.white : const Color(0xFF1E293B),
+                color: isSelected ? Colors.white : AppColors.cardDark,
               ),
             ),
           ],

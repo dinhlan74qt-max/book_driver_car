@@ -65,7 +65,7 @@ class _CardShell extends StatelessWidget {
             BoxShadow(
               color: isDark
                   ? Colors.black.withValues(alpha: 0.22)
-                  : const Color(0xFF17251F).withValues(alpha: 0.05),
+                  : AppColors.forestInk.withValues(alpha: 0.05),
               blurRadius: 16,
               offset: const Offset(0, 4),
             ),
@@ -331,10 +331,9 @@ class _CompactCard extends StatelessWidget {
 
 class _CarImage extends StatefulWidget {
   final CarEntity car;
-  final double? width;
   final double? height;
 
-  const _CarImage({required this.car, this.width, this.height});
+  const _CarImage({required this.car, this.height});
 
   @override
   State<_CarImage> createState() => _CarImageState();
@@ -352,10 +351,9 @@ class _CarImageState extends State<_CarImage> {
     }
     final hasNetworkImages = images.any((e) => e.startsWith('http'));
 
-    final placeholderColor = isDark ? const Color(0xFF1B2C24) : const Color(0xFFEEF0E8);
+    final placeholderColor = isDark ? AppColors.forestSurface : AppColors.sageSurface;
 
     return SizedBox(
-      width: widget.width,
       height: widget.height,
       child: Stack(
         fit: StackFit.expand,

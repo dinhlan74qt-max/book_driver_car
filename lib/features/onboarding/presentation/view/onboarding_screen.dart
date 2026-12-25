@@ -58,13 +58,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Future<void> _goToApp(BuildContext context) async {
     await sl<UserLocalStorage>().markWelcomeSeen();
 
-    if (!mounted) return;
+    if (!context.mounted) return;
 
     Navigator.of(context).pushReplacement(
       PageRouteBuilder(
         transitionDuration: const Duration(milliseconds: 450),
-        pageBuilder: (_, animation, __) => const LoginScreen(),
-        transitionsBuilder: (_, animation, __, child) {
+        pageBuilder: (_, animation, _) => const LoginScreen(),
+        transitionsBuilder: (_, animation, _, child) {
           return FadeTransition(
             opacity: animation,
             child: SlideTransition(
@@ -176,7 +176,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       BoxShadow(
                         color: isDark
                             ? Colors.black.withValues(alpha: 0.25)
-                            : const Color(0xFF17251F).withValues(alpha: 0.05),
+                            : AppColors.forestInk.withValues(alpha: 0.05),
                         blurRadius: 24,
                         offset: const Offset(0, 8),
                       ),
@@ -208,7 +208,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   border: Border(top: BorderSide(color: isDark ? AppColors.darkBorder : AppColors.border)),
                   boxShadow: [
                     BoxShadow(
-                      color: isDark ? Colors.black.withValues(alpha: 0.3) : const Color(0x0817251F),
+                      color: isDark ? Colors.black.withValues(alpha: 0.3) : AppColors.forestShadow,
                       blurRadius: 20,
                       offset: const Offset(0, -6),
                     ),

@@ -1,0 +1,379 @@
+{"protocolVersion":"0.1.1","runnerVersion":null,"pid":13104,"type":"start","time":0}
+{"suite":{"id":0,"platform":"vm","path":"D:/DACN2/book_drive_car/test/core/helpers/validator_helper_test.dart"},"type":"suite","time":0}
+{"test":{"id":1,"name":"loading D:/DACN2/book_drive_car/test/core/helpers/validator_helper_test.dart","suiteID":0,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":0}
+{"suite":{"id":2,"platform":"vm","path":"D:/DACN2/book_drive_car/test/core/helpers/vehicle_image_cropper_test.dart"},"type":"suite","time":4}
+{"test":{"id":3,"name":"loading D:/DACN2/book_drive_car/test/core/helpers/vehicle_image_cropper_test.dart","suiteID":2,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":4}
+{"suite":{"id":4,"platform":"vm","path":"D:/DACN2/book_drive_car/test/core/helpers/vehicle_price_formatter_helper_test.dart"},"type":"suite","time":5}
+{"test":{"id":5,"name":"loading D:/DACN2/book_drive_car/test/core/helpers/vehicle_price_formatter_helper_test.dart","suiteID":4,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":5}
+{"suite":{"id":6,"platform":"vm","path":"D:/DACN2/book_drive_car/test/core/permission_test.dart"},"type":"suite","time":6}
+{"test":{"id":7,"name":"loading D:/DACN2/book_drive_car/test/core/permission_test.dart","suiteID":6,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":6}
+{"count":27,"time":9,"type":"allSuites"}
+{"testID":1,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":1782}
+{"group":{"id":8,"suiteID":0,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":9,"line":null,"column":null,"url":null},"type":"group","time":1785}
+{"group":{"id":9,"suiteID":0,"parentID":8,"name":"ValidatorHelper - Email Validation","metadata":{"skip":false,"skipReason":null},"testCount":3,"line":5,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/core/helpers/validator_helper_test.dart"},"type":"group","time":1785}
+{"test":{"id":10,"name":"ValidatorHelper - Email Validation nên trả về true khi email đúng định dạng tiêu chuẩn","suiteID":0,"groupIDs":[8,9],"metadata":{"skip":false,"skipReason":null},"line":6,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/core/helpers/validator_helper_test.dart"},"type":"testStart","time":1785}
+{"testID":10,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1813}
+{"test":{"id":11,"name":"ValidatorHelper - Email Validation nên trả về false khi email thiếu ký tự @ hoặc sai tên miền","suiteID":0,"groupIDs":[8,9],"metadata":{"skip":false,"skipReason":null},"line":12,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/core/helpers/validator_helper_test.dart"},"type":"testStart","time":1814}
+{"testID":11,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1818}
+{"test":{"id":12,"name":"ValidatorHelper - Email Validation nên trả về false khi email rỗng hoặc chứa khoảng trắng","suiteID":0,"groupIDs":[8,9],"metadata":{"skip":false,"skipReason":null},"line":19,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/core/helpers/validator_helper_test.dart"},"type":"testStart","time":1818}
+{"testID":12,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1823}
+{"group":{"id":13,"suiteID":0,"parentID":8,"name":"ValidatorHelper - Phone Number Validation","metadata":{"skip":false,"skipReason":null},"testCount":4,"line":26,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/core/helpers/validator_helper_test.dart"},"type":"group","time":1824}
+{"test":{"id":14,"name":"ValidatorHelper - Phone Number Validation nên trả về true với số điện thoại Việt Nam hợp lệ (10 chữ số, bắt đầu bằng 0)","suiteID":0,"groupIDs":[8,13],"metadata":{"skip":false,"skipReason":null},"line":27,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/core/helpers/validator_helper_test.dart"},"type":"testStart","time":1824}
+{"testID":14,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1827}
+{"test":{"id":15,"name":"ValidatorHelper - Phone Number Validation nên trả về false khi không bắt đầu bằng số 0","suiteID":0,"groupIDs":[8,13],"metadata":{"skip":false,"skipReason":null},"line":33,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/core/helpers/validator_helper_test.dart"},"type":"testStart","time":1828}
+{"testID":15,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1832}
+{"test":{"id":16,"name":"ValidatorHelper - Phone Number Validation nên trả về false khi độ dài khác 10 chữ số","suiteID":0,"groupIDs":[8,13],"metadata":{"skip":false,"skipReason":null},"line":38,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/core/helpers/validator_helper_test.dart"},"type":"testStart","time":1832}
+{"testID":16,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1835}
+{"test":{"id":17,"name":"ValidatorHelper - Phone Number Validation nên trả về false khi chuỗi rỗng hoặc chứa ký tự đặc biệt","suiteID":0,"groupIDs":[8,13],"metadata":{"skip":false,"skipReason":null},"line":43,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/core/helpers/validator_helper_test.dart"},"type":"testStart","time":1836}
+{"testID":17,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1840}
+{"group":{"id":18,"suiteID":0,"parentID":8,"name":"ValidatorHelper - License Plate Validation","metadata":{"skip":false,"skipReason":null},"testCount":2,"line":50,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/core/helpers/validator_helper_test.dart"},"type":"group","time":1840}
+{"test":{"id":19,"name":"ValidatorHelper - License Plate Validation nên trả về true khi biển số xe đúng định dạng","suiteID":0,"groupIDs":[8,18],"metadata":{"skip":false,"skipReason":null},"line":51,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/core/helpers/validator_helper_test.dart"},"type":"testStart","time":1840}
+{"testID":19,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1844}
+{"test":{"id":20,"name":"ValidatorHelper - License Plate Validation nên trả về false khi biển số xe không hợp lệ","suiteID":0,"groupIDs":[8,18],"metadata":{"skip":false,"skipReason":null},"line":58,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/core/helpers/validator_helper_test.dart"},"type":"testStart","time":1845}
+{"testID":20,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":1848}
+{"suite":{"id":21,"platform":"vm","path":"D:/DACN2/book_drive_car/test/core/session_test.dart"},"type":"suite","time":1871}
+{"test":{"id":22,"name":"loading D:/DACN2/book_drive_car/test/core/session_test.dart","suiteID":21,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":1871}
+{"testID":3,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":2196}
+{"group":{"id":23,"suiteID":2,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":5,"line":null,"column":null,"url":null},"type":"group","time":2197}
+{"test":{"id":24,"name":"(setUpAll)","suiteID":2,"groupIDs":[23],"metadata":{"skip":false,"skipReason":null},"line":34,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/core/helpers/vehicle_image_cropper_test.dart"},"type":"testStart","time":2197}
+{"testID":24,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":2251}
+{"test":{"id":25,"name":"Invalid image closes only the cropper and returns null","suiteID":2,"groupIDs":[23],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":81,"root_column":3,"root_url":"file:///D:/DACN2/book_drive_car/test/core/helpers/vehicle_image_cropper_test.dart"},"type":"testStart","time":2251}
+{"testID":5,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":2683}
+{"group":{"id":26,"suiteID":4,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":3,"line":null,"column":null,"url":null},"type":"group","time":2683}
+{"group":{"id":27,"suiteID":4,"parentID":26,"name":"VehiclePriceFormatterHelper","metadata":{"skip":false,"skipReason":null},"testCount":3,"line":5,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/core/helpers/vehicle_price_formatter_helper_test.dart"},"type":"group","time":2683}
+{"test":{"id":28,"name":"VehiclePriceFormatterHelper parsePriceInput nên bóc tách chính xác số từ chuỗi định dạng tiền tệ","suiteID":4,"groupIDs":[26,27],"metadata":{"skip":false,"skipReason":null},"line":6,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/core/helpers/vehicle_price_formatter_helper_test.dart"},"type":"testStart","time":2683}
+{"testID":28,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":2707}
+{"test":{"id":29,"name":"VehiclePriceFormatterHelper formatPriceInput nên định dạng số thành chuỗi phân cách hàng nghìn","suiteID":4,"groupIDs":[26,27],"metadata":{"skip":false,"skipReason":null},"line":14,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/core/helpers/vehicle_price_formatter_helper_test.dart"},"type":"testStart","time":2708}
+{"testID":29,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":2727}
+{"test":{"id":30,"name":"VehiclePriceFormatterHelper formatCurrency nên trả về \"0\" khi đầu vào rỗng hoặc bằng 0","suiteID":4,"groupIDs":[26,27],"metadata":{"skip":false,"skipReason":null},"line":21,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/core/helpers/vehicle_price_formatter_helper_test.dart"},"type":"testStart","time":2728}
+{"testID":30,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":2732}
+{"suite":{"id":31,"platform":"vm","path":"D:/DACN2/book_drive_car/test/core/theme_transition_test.dart"},"type":"suite","time":2756}
+{"test":{"id":32,"name":"loading D:/DACN2/book_drive_car/test/core/theme_transition_test.dart","suiteID":31,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":2756}
+{"testID":25,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":3254}
+{"test":{"id":33,"name":"Export failure returns null without popping the picker","suiteID":2,"groupIDs":[23],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":89,"root_column":3,"root_url":"file:///D:/DACN2/book_drive_car/test/core/helpers/vehicle_image_cropper_test.dart"},"type":"testStart","time":3255}
+{"testID":33,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":3571}
+{"test":{"id":34,"name":"Cancel discards the image and keeps the picker","suiteID":2,"groupIDs":[23],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":103,"root_column":3,"root_url":"file:///D:/DACN2/book_drive_car/test/core/helpers/vehicle_image_cropper_test.dart"},"type":"testStart","time":3571}
+{"testID":34,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":3767}
+{"test":{"id":35,"name":"Confirm returns a 1000 x 625 PNG at the default ratio","suiteID":2,"groupIDs":[23],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":110,"root_column":3,"root_url":"file:///D:/DACN2/book_drive_car/test/core/helpers/vehicle_image_cropper_test.dart"},"type":"testStart","time":3767}
+{"testID":7,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":4052}
+{"group":{"id":36,"suiteID":6,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":1,"line":null,"column":null,"url":null},"type":"group","time":4052}
+{"test":{"id":37,"name":"Leaving screen cancels pending camera permission flow","suiteID":6,"groupIDs":[36],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":8,"root_column":3,"root_url":"file:///D:/DACN2/book_drive_car/test/core/permission_test.dart"},"type":"testStart","time":4052}
+{"testID":35,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4067}
+{"test":{"id":38,"name":"Back during export cannot dismiss a second route","suiteID":2,"groupIDs":[23],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":123,"root_column":3,"root_url":"file:///D:/DACN2/book_drive_car/test/core/helpers/vehicle_image_cropper_test.dart"},"type":"testStart","time":4068}
+{"testID":38,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4365}
+{"test":{"id":39,"name":"(tearDownAll)","suiteID":2,"groupIDs":[23],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":4365}
+{"testID":39,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":4373}
+{"suite":{"id":40,"platform":"vm","path":"D:/DACN2/book_drive_car/test/data/datasources/rental_remote_data_source_test.dart"},"type":"suite","time":4414}
+{"test":{"id":41,"name":"loading D:/DACN2/book_drive_car/test/data/datasources/rental_remote_data_source_test.dart","suiteID":40,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":4414}
+{"testID":37,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4473}
+{"suite":{"id":42,"platform":"vm","path":"D:/DACN2/book_drive_car/test/data/datasources/wallet_auth_header_test.dart"},"type":"suite","time":4507}
+{"test":{"id":43,"name":"loading D:/DACN2/book_drive_car/test/data/datasources/wallet_auth_header_test.dart","suiteID":42,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":4507}
+{"testID":22,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":4674}
+{"group":{"id":44,"suiteID":21,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":2,"line":null,"column":null,"url":null},"type":"group","time":4674}
+{"test":{"id":45,"name":"Migrates legacy session and KYC, logout retains welcome flag","suiteID":21,"groupIDs":[44],"metadata":{"skip":false,"skipReason":null},"line":19,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/core/session_test.dart"},"type":"testStart","time":4675}
+{"testID":45,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4727}
+{"test":{"id":46,"name":"Updating profile preserves secure token and logout wins concurrent update","suiteID":21,"groupIDs":[44],"metadata":{"skip":false,"skipReason":null},"line":59,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/core/session_test.dart"},"type":"testStart","time":4727}
+{"testID":46,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":4736}
+{"suite":{"id":47,"platform":"vm","path":"D:/DACN2/book_drive_car/test/data/models/auth_result_model_test.dart"},"type":"suite","time":4764}
+{"test":{"id":48,"name":"loading D:/DACN2/book_drive_car/test/data/models/auth_result_model_test.dart","suiteID":47,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":4765}
+{"testID":32,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":5117}
+{"group":{"id":49,"suiteID":31,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":3,"line":null,"column":null,"url":null},"type":"group","time":5117}
+{"test":{"id":50,"name":"reveals both themes and removes the old frame","suiteID":31,"groupIDs":[49],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":22,"root_column":3,"root_url":"file:///D:/DACN2/book_drive_car/test/core/theme_transition_test.dart"},"type":"testStart","time":5117}
+{"testID":41,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":5413}
+{"group":{"id":51,"suiteID":40,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":3,"line":null,"column":null,"url":null},"type":"group","time":5413}
+{"test":{"id":52,"name":"Rental history parses dates, price and vehicle (wrapped: true)","suiteID":40,"groupIDs":[51],"metadata":{"skip":false,"skipReason":null},"line":19,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/data/datasources/rental_remote_data_source_test.dart"},"type":"testStart","time":5413}
+{"testID":52,"messageType":"print","message":"[RentalRemoteDataSource] GET http://thuexetulai.click:8080/api/booking/renter/list auth=yes","type":"print","time":5466}
+{"testID":52,"messageType":"print","message":"[RentalRemoteDataSource] status=200 body={data: [{id: 7, startDate: 2030-03-02, endDate: 2030-03-04, totalAmount: 1200000.0, vehicle: {vehicleName: Mazda 3}}]}","type":"print","time":5492}
+{"testID":52,"messageType":"print","message":"[RentalRemoteDataSource] parsed_count=1","type":"print","time":5493}
+{"testID":52,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":5493}
+{"test":{"id":53,"name":"Rental history parses dates, price and vehicle (wrapped: false)","suiteID":40,"groupIDs":[51],"metadata":{"skip":false,"skipReason":null},"line":19,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/data/datasources/rental_remote_data_source_test.dart"},"type":"testStart","time":5494}
+{"testID":53,"messageType":"print","message":"[RentalRemoteDataSource] GET http://thuexetulai.click:8080/api/booking/renter/list auth=yes","type":"print","time":5498}
+{"testID":53,"messageType":"print","message":"[RentalRemoteDataSource] status=200 body=[{id: 7, startDate: 2030-03-02, endDate: 2030-03-04, totalAmount: 1200000.0, vehicle: {vehicleName: Mazda 3}}]","type":"print","time":5500}
+{"testID":53,"messageType":"print","message":"[RentalRemoteDataSource] parsed_count=1","type":"print","time":5501}
+{"testID":53,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":5501}
+{"test":{"id":54,"name":"Cancellation retries unsupported multipart as JSON with trimmed reason","suiteID":40,"groupIDs":[51],"metadata":{"skip":false,"skipReason":null},"line":53,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/data/datasources/rental_remote_data_source_test.dart"},"type":"testStart","time":5502}
+{"testID":54,"messageType":"print","message":"[RentalRemoteDataSource][cancelBooking] Trying FormData on http://thuexetulai.click:8080/api/booking/update-status with id=17","type":"print","time":5520}
+{"testID":54,"messageType":"print","message":"[RentalRemoteDataSource][cancelBooking] FormData HTTP 415 body=null","type":"print","time":5521}
+{"testID":54,"messageType":"print","message":"[RentalRemoteDataSource][cancelBooking] Trying JSON on http://thuexetulai.click:8080/api/booking/update-status with id=17","type":"print","time":5524}
+{"testID":54,"messageType":"print","message":"[RentalRemoteDataSource][cancelBooking] JSON HTTP 200 body=null","type":"print","time":5525}
+{"testID":54,"messageType":"print","message":"[RentalRemoteDataSource][cancelBooking] Success via JSON on http://thuexetulai.click:8080/api/booking/update-status","type":"print","time":5525}
+{"testID":54,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":5526}
+{"suite":{"id":55,"platform":"vm","path":"D:/DACN2/book_drive_car/test/data/models/booking_model_test.dart"},"type":"suite","time":5555}
+{"test":{"id":56,"name":"loading D:/DACN2/book_drive_car/test/data/models/booking_model_test.dart","suiteID":55,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":5555}
+{"testID":43,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":5752}
+{"group":{"id":57,"suiteID":42,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":2,"line":null,"column":null,"url":null},"type":"group","time":5752}
+{"test":{"id":58,"name":"Wallet includes Authorization only when present (signed in: false)","suiteID":42,"groupIDs":[57],"metadata":{"skip":false,"skipReason":null},"line":10,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/data/datasources/wallet_auth_header_test.dart"},"type":"testStart","time":5752}
+{"testID":58,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":5817}
+{"test":{"id":59,"name":"Wallet includes Authorization only when present (signed in: true)","suiteID":42,"groupIDs":[57],"metadata":{"skip":false,"skipReason":null},"line":10,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/data/datasources/wallet_auth_header_test.dart"},"type":"testStart","time":5818}
+{"testID":59,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":5826}
+{"suite":{"id":60,"platform":"vm","path":"D:/DACN2/book_drive_car/test/data/models/car_model_test.dart"},"type":"suite","time":5854}
+{"test":{"id":61,"name":"loading D:/DACN2/book_drive_car/test/data/models/car_model_test.dart","suiteID":60,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":5854}
+{"testID":50,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":6028}
+{"test":{"id":62,"name":"switches instantly when animations are disabled","suiteID":31,"groupIDs":[49],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":52,"root_column":3,"root_url":"file:///D:/DACN2/book_drive_car/test/core/theme_transition_test.dart"},"type":"testStart","time":6028}
+{"testID":62,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":6084}
+{"test":{"id":63,"name":"skips the reveal when system mode has the same brightness","suiteID":31,"groupIDs":[49],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":68,"root_column":3,"root_url":"file:///D:/DACN2/book_drive_car/test/core/theme_transition_test.dart"},"type":"testStart","time":6085}
+{"testID":63,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":6138}
+{"suite":{"id":64,"platform":"vm","path":"D:/DACN2/book_drive_car/test/data/models/deposit_result_model_test.dart"},"type":"suite","time":6173}
+{"test":{"id":65,"name":"loading D:/DACN2/book_drive_car/test/data/models/deposit_result_model_test.dart","suiteID":64,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":6173}
+{"testID":48,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":6178}
+{"group":{"id":66,"suiteID":47,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":4,"line":null,"column":null,"url":null},"type":"group","time":6179}
+{"group":{"id":67,"suiteID":47,"parentID":66,"name":"UserModel - fromJson","metadata":{"skip":false,"skipReason":null},"testCount":2,"line":6,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/data/models/auth_result_model_test.dart"},"type":"group","time":6179}
+{"test":{"id":68,"name":"UserModel - fromJson nên deserialize thành công từ JSON đầy đủ","suiteID":47,"groupIDs":[66,67],"metadata":{"skip":false,"skipReason":null},"line":7,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/data/models/auth_result_model_test.dart"},"type":"testStart","time":6179}
+{"testID":68,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":6206}
+{"test":{"id":69,"name":"UserModel - fromJson nên tương thích khi key là userId hoặc user_id và role mặc định là user","suiteID":47,"groupIDs":[66,67],"metadata":{"skip":false,"skipReason":null},"line":31,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/data/models/auth_result_model_test.dart"},"type":"testStart","time":6206}
+{"testID":69,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":6209}
+{"group":{"id":70,"suiteID":47,"parentID":66,"name":"AuthResultModel - fromJson","metadata":{"skip":false,"skipReason":null},"testCount":2,"line":56,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/data/models/auth_result_model_test.dart"},"type":"group","time":6210}
+{"test":{"id":71,"name":"AuthResultModel - fromJson nên deserialize trọn vẹn đối tượng auth chứa token và user lồng nhau","suiteID":47,"groupIDs":[66,70],"metadata":{"skip":false,"skipReason":null},"line":57,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/data/models/auth_result_model_test.dart"},"type":"testStart","time":6210}
+{"testID":71,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":6214}
+{"test":{"id":72,"name":"AuthResultModel - fromJson nên gán token_type mặc định Bearer khi trường này bị thiếu","suiteID":47,"groupIDs":[66,70],"metadata":{"skip":false,"skipReason":null},"line":80,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/data/models/auth_result_model_test.dart"},"type":"testStart","time":6214}
+{"testID":72,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":6218}
+{"suite":{"id":73,"platform":"vm","path":"D:/DACN2/book_drive_car/test/data/repositories/auth_repository_impl_test.dart"},"type":"suite","time":6245}
+{"test":{"id":74,"name":"loading D:/DACN2/book_drive_car/test/data/repositories/auth_repository_impl_test.dart","suiteID":73,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":6245}
+{"testID":56,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":6474}
+{"group":{"id":75,"suiteID":55,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":3,"line":null,"column":null,"url":null},"type":"group","time":6474}
+{"group":{"id":76,"suiteID":55,"parentID":75,"name":"BookingModel - fromJson","metadata":{"skip":false,"skipReason":null},"testCount":3,"line":5,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/data/models/booking_model_test.dart"},"type":"group","time":6474}
+{"test":{"id":77,"name":"BookingModel - fromJson nên deserialize thành công với JSON hợp lệ","suiteID":55,"groupIDs":[75,76],"metadata":{"skip":false,"skipReason":null},"line":6,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/data/models/booking_model_test.dart"},"type":"testStart","time":6474}
+{"testID":77,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":6511}
+{"test":{"id":78,"name":"BookingModel - fromJson nên sử dụng các fallback khi các trường quan trọng bị null hoặc rỗng","suiteID":55,"groupIDs":[75,76],"metadata":{"skip":false,"skipReason":null},"line":26,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/data/models/booking_model_test.dart"},"type":"testStart","time":6512}
+{"testID":78,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":6520}
+{"test":{"id":79,"name":"BookingModel - fromJson nên ép kiểu an toàn khi id hoặc vehicleId là chuỗi ký tự","suiteID":55,"groupIDs":[75,76],"metadata":{"skip":false,"skipReason":null},"line":49,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/data/models/booking_model_test.dart"},"type":"testStart","time":6522}
+{"testID":79,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":6531}
+{"suite":{"id":80,"platform":"vm","path":"D:/DACN2/book_drive_car/test/data/repositories/verification_repository_test.dart"},"type":"suite","time":6563}
+{"test":{"id":81,"name":"loading D:/DACN2/book_drive_car/test/data/repositories/verification_repository_test.dart","suiteID":80,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":6564}
+{"testID":61,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":6863}
+{"group":{"id":82,"suiteID":60,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":4,"line":null,"column":null,"url":null},"type":"group","time":6864}
+{"group":{"id":83,"suiteID":60,"parentID":82,"name":"CarModel - fromJson","metadata":{"skip":false,"skipReason":null},"testCount":4,"line":5,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/data/models/car_model_test.dart"},"type":"group","time":6864}
+{"test":{"id":84,"name":"CarModel - fromJson nên deserialize thành công với JSON đầy đủ dữ liệu và nested address Map","suiteID":60,"groupIDs":[82,83],"metadata":{"skip":false,"skipReason":null},"line":6,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/data/models/car_model_test.dart"},"type":"testStart","time":6864}
+{"testID":84,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":6884}
+{"test":{"id":85,"name":"CarModel - fromJson nên gán giá trị mặc định (fallback) cho seats, rating và chuỗi rỗng khi JSON thiếu trường","suiteID":60,"groupIDs":[82,83],"metadata":{"skip":false,"skipReason":null},"line":56,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/data/models/car_model_test.dart"},"type":"testStart","time":6885}
+{"testID":85,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":6889}
+{"test":{"id":86,"name":"CarModel - fromJson nên xử lý address dạng String thay vì Map","suiteID":60,"groupIDs":[82,83],"metadata":{"skip":false,"skipReason":null},"line":78,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/data/models/car_model_test.dart"},"type":"testStart","time":6890}
+{"testID":86,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":6893}
+{"test":{"id":87,"name":"CarModel - fromJson nên tự động ép kiểu linh hoạt khi id, pricePerDay hoặc distance là chuỗi số","suiteID":60,"groupIDs":[82,83],"metadata":{"skip":false,"skipReason":null},"line":91,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/data/models/car_model_test.dart"},"type":"testStart","time":6894}
+{"testID":87,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":6898}
+{"suite":{"id":88,"platform":"vm","path":"D:/DACN2/book_drive_car/test/domain/usecases/login_usecase_test.dart"},"type":"suite","time":6923}
+{"test":{"id":89,"name":"loading D:/DACN2/book_drive_car/test/domain/usecases/login_usecase_test.dart","suiteID":88,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":6924}
+{"testID":65,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":7160}
+{"group":{"id":90,"suiteID":64,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":6,"line":null,"column":null,"url":null},"type":"group","time":7160}
+{"test":{"id":91,"name":"VietQR preserves codes with leading zeros","suiteID":64,"groupIDs":[90],"metadata":{"skip":false,"skipReason":null},"line":6,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/data/models/deposit_result_model_test.dart"},"type":"testStart","time":7160}
+{"testID":91,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":7179}
+{"test":{"id":92,"name":"Reject malformed VietQR {}","suiteID":64,"groupIDs":[90],"metadata":{"skip":false,"skipReason":null},"line":22,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/data/models/deposit_result_model_test.dart"},"type":"testStart","time":7179}
+{"testID":92,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":7187}
+{"test":{"id":93,"name":"Reject malformed VietQR {qrCodeUrl: null, transactionCode: a}","suiteID":64,"groupIDs":[90],"metadata":{"skip":false,"skipReason":null},"line":22,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/data/models/deposit_result_model_test.dart"},"type":"testStart","time":7187}
+{"testID":93,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":7191}
+{"test":{"id":94,"name":"Reject malformed VietQR {qrCodeUrl: https://example.org/qr.png, transactionCode:  }","suiteID":64,"groupIDs":[90],"metadata":{"skip":false,"skipReason":null},"line":22,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/data/models/deposit_result_model_test.dart"},"type":"testStart","time":7192}
+{"testID":94,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":7194}
+{"test":{"id":95,"name":"Reject malformed VietQR {qrCodeUrl: 42, transactionCode: a}","suiteID":64,"groupIDs":[90],"metadata":{"skip":false,"skipReason":null},"line":22,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/data/models/deposit_result_model_test.dart"},"type":"testStart","time":7195}
+{"testID":95,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":7197}
+{"test":{"id":96,"name":"Reject malformed VietQR {qrCodeUrl: broken, transactionCode: a}","suiteID":64,"groupIDs":[90],"metadata":{"skip":false,"skipReason":null},"line":22,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/data/models/deposit_result_model_test.dart"},"type":"testStart","time":7197}
+{"testID":96,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":7199}
+{"suite":{"id":97,"platform":"vm","path":"D:/DACN2/book_drive_car/test/presentation/bloc/ai_assistant_bloc_test.dart"},"type":"suite","time":7221}
+{"test":{"id":98,"name":"loading D:/DACN2/book_drive_car/test/presentation/bloc/ai_assistant_bloc_test.dart","suiteID":97,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":7221}
+{"testID":74,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":7453}
+{"group":{"id":99,"suiteID":73,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":4,"line":null,"column":null,"url":null},"type":"group","time":7453}
+{"test":{"id":100,"name":"(setUpAll)","suiteID":73,"groupIDs":[99],"metadata":{"skip":false,"skipReason":null},"line":12,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/data/repositories/auth_repository_impl_test.dart"},"type":"testStart","time":7453}
+{"testID":100,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":7473}
+{"group":{"id":101,"suiteID":73,"parentID":99,"name":"AuthRepositoryImpl - login","metadata":{"skip":false,"skipReason":null},"testCount":2,"line":24,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/data/repositories/auth_repository_impl_test.dart"},"type":"group","time":7473}
+{"test":{"id":102,"name":"AuthRepositoryImpl - login nên trả về AuthResultEntity khi DataSource gọi đăng nhập thành công","suiteID":73,"groupIDs":[99,101],"metadata":{"skip":false,"skipReason":null},"line":28,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/data/repositories/auth_repository_impl_test.dart"},"type":"testStart","time":7473}
+{"testID":102,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":7499}
+{"test":{"id":103,"name":"AuthRepositoryImpl - login nên ném ngoại lệ khi DataSource đăng nhập thất bại","suiteID":73,"groupIDs":[99,101],"metadata":{"skip":false,"skipReason":null},"line":40,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/data/repositories/auth_repository_impl_test.dart"},"type":"testStart","time":7500}
+{"testID":103,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":7513}
+{"group":{"id":104,"suiteID":73,"parentID":99,"name":"AuthRepositoryImpl - sendOtp & verifyOtp","metadata":{"skip":false,"skipReason":null},"testCount":2,"line":49,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/data/repositories/auth_repository_impl_test.dart"},"type":"group","time":7513}
+{"test":{"id":105,"name":"AuthRepositoryImpl - sendOtp & verifyOtp nên chuyển đổi Entity thành Model và trả về thông điệp OTP thành công","suiteID":73,"groupIDs":[99,104],"metadata":{"skip":false,"skipReason":null},"line":59,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/data/repositories/auth_repository_impl_test.dart"},"type":"testStart","time":7513}
+{"testID":105,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":7535}
+{"test":{"id":106,"name":"AuthRepositoryImpl - sendOtp & verifyOtp nên truyền đúng tham số email và otpCode khi xác thực OTP","suiteID":73,"groupIDs":[99,104],"metadata":{"skip":false,"skipReason":null},"line":69,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/data/repositories/auth_repository_impl_test.dart"},"type":"testStart","time":7536}
+{"testID":106,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":7549}
+{"test":{"id":107,"name":"(tearDownAll)","suiteID":73,"groupIDs":[99],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":7557}
+{"testID":107,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":7560}
+{"suite":{"id":108,"platform":"vm","path":"D:/DACN2/book_drive_car/test/presentation/bloc/home_cubit_test.dart"},"type":"suite","time":7588}
+{"test":{"id":109,"name":"loading D:/DACN2/book_drive_car/test/presentation/bloc/home_cubit_test.dart","suiteID":108,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":7588}
+{"testID":81,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":7751}
+{"group":{"id":110,"suiteID":80,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":1,"line":null,"column":null,"url":null},"type":"group","time":7751}
+{"test":{"id":111,"name":"Offline cached verification can be displayed but cannot authorize registration","suiteID":80,"groupIDs":[110],"metadata":{"skip":false,"skipReason":null},"line":20,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/data/repositories/verification_repository_test.dart"},"type":"testStart","time":7751}
+{"testID":111,"messageType":"print","message":"","type":"print","time":7799}
+{"testID":111,"messageType":"print","message":"==================== [SYNC KYC STATUS] ====================","type":"print","time":7799}
+{"testID":111,"messageType":"print","message":"Current Local KYC Status: VerificationStatus.verified","type":"print","time":7799}
+{"testID":111,"messageType":"print","message":"--> [1/2] Calling checkVerified (http://thuexetulai.click:8080/api/users/checkverified)...","type":"print","time":7799}
+{"testID":111,"messageType":"print","message":"<-- checkVerified response/exception: Exception: offline","type":"print","time":7800}
+{"testID":111,"messageType":"print","message":"--> [2/2] Calling fetchRemoteVerificationStatus (http://thuexetulai.click:8080/api/users/veri/status)...","type":"print","time":7800}
+{"testID":111,"messageType":"print","message":"[fetchRemoteVerificationStatus] error=Exception: offline","type":"print","time":7800}
+{"testID":111,"messageType":"print","message":"<-- fetchRemoteVerificationStatus: null","type":"print","time":7800}
+{"testID":111,"messageType":"print","message":"Final Synced KYC Status: VerificationStatus.verified","type":"print","time":7800}
+{"testID":111,"messageType":"print","message":"===========================================================","type":"print","time":7800}
+{"testID":111,"messageType":"print","message":"","type":"print","time":7800}
+{"testID":111,"messageType":"print","message":"","type":"print","time":7801}
+{"testID":111,"messageType":"print","message":"==================== [SYNC KYC STATUS] ====================","type":"print","time":7801}
+{"testID":111,"messageType":"print","message":"Current Local KYC Status: VerificationStatus.verified","type":"print","time":7801}
+{"testID":111,"messageType":"print","message":"--> [1/2] Calling checkVerified (http://thuexetulai.click:8080/api/users/checkverified)...","type":"print","time":7801}
+{"testID":111,"messageType":"print","message":"<-- checkVerified response/exception: Exception: offline","type":"print","time":7801}
+{"testID":111,"messageType":"print","message":"--> [2/2] Calling fetchRemoteVerificationStatus (http://thuexetulai.click:8080/api/users/veri/status)...","type":"print","time":7802}
+{"testID":111,"messageType":"print","message":"[fetchRemoteVerificationStatus] error=Exception: offline","type":"print","time":7802}
+{"testID":111,"messageType":"print","message":"<-- fetchRemoteVerificationStatus: null","type":"print","time":7803}
+{"testID":111,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":7804}
+{"suite":{"id":112,"platform":"vm","path":"D:/DACN2/book_drive_car/test/presentation/bloc/login_bloc_test.dart"},"type":"suite","time":7827}
+{"test":{"id":113,"name":"loading D:/DACN2/book_drive_car/test/presentation/bloc/login_bloc_test.dart","suiteID":112,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":7827}
+{"testID":89,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":8007}
+{"group":{"id":114,"suiteID":88,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":2,"line":null,"column":null,"url":null},"type":"group","time":8007}
+{"test":{"id":115,"name":"nên gọi login từ repository và trả về AuthResultEntity","suiteID":88,"groupIDs":[114],"metadata":{"skip":false,"skipReason":null},"line":19,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/domain/usecases/login_usecase_test.dart"},"type":"testStart","time":8008}
+{"testID":115,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":8049}
+{"test":{"id":116,"name":"nên chuyển tiếp exception khi repository thất bại","suiteID":88,"groupIDs":[114],"metadata":{"skip":false,"skipReason":null},"line":31,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/domain/usecases/login_usecase_test.dart"},"type":"testStart","time":8050}
+{"testID":116,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":8059}
+{"suite":{"id":117,"platform":"vm","path":"D:/DACN2/book_drive_car/test/presentation/bloc/wallet_bloc_test.dart"},"type":"suite","time":8079}
+{"test":{"id":118,"name":"loading D:/DACN2/book_drive_car/test/presentation/bloc/wallet_bloc_test.dart","suiteID":117,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":8079}
+{"testID":98,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":8461}
+{"group":{"id":119,"suiteID":97,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":2,"line":null,"column":null,"url":null},"type":"group","time":8461}
+{"test":{"id":120,"name":"Empty recommendations resolve repeated car IDs only once","suiteID":97,"groupIDs":[119],"metadata":{"skip":false,"skipReason":null},"line":27,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/presentation/bloc/ai_assistant_bloc_test.dart"},"type":"testStart","time":8462}
+{"testID":120,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":8547}
+{"test":{"id":121,"name":"Retry clears the connection error, reset clears the query","suiteID":97,"groupIDs":[119],"metadata":{"skip":false,"skipReason":null},"line":49,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/presentation/bloc/ai_assistant_bloc_test.dart"},"type":"testStart","time":8548}
+{"testID":121,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":8574}
+{"suite":{"id":122,"platform":"vm","path":"D:/DACN2/book_drive_car/test/presentation/managers/favorite_manager_test.dart"},"type":"suite","time":8607}
+{"test":{"id":123,"name":"loading D:/DACN2/book_drive_car/test/presentation/managers/favorite_manager_test.dart","suiteID":122,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":8607}
+{"testID":109,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":8792}
+{"group":{"id":124,"suiteID":108,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":4,"line":null,"column":null,"url":null},"type":"group","time":8792}
+{"test":{"id":125,"name":"trạng thái ban đầu phải là HomeInitial","suiteID":108,"groupIDs":[124],"metadata":{"skip":false,"skipReason":null},"line":52,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/presentation/bloc/home_cubit_test.dart"},"type":"testStart","time":8792}
+{"testID":125,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":8816}
+{"group":{"id":126,"suiteID":108,"parentID":124,"name":"HomeCubit - fetchCars","metadata":{"skip":false,"skipReason":null},"testCount":2,"line":56,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/presentation/bloc/home_cubit_test.dart"},"type":"group","time":8816}
+{"test":{"id":127,"name":"HomeCubit - fetchCars nên phát ra [HomeLoading, HomeLoaded] với danh sách đã sắp xếp đúng khoảng cách và đánh giá","suiteID":108,"groupIDs":[124,126],"metadata":{"skip":false,"skipReason":null},"line":57,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/presentation/bloc/home_cubit_test.dart"},"type":"testStart","time":8816}
+{"testID":127,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":8868}
+{"test":{"id":128,"name":"HomeCubit - fetchCars nên phát ra [HomeLoading, HomeError] khi repository ném ngoại lệ","suiteID":108,"groupIDs":[124,126],"metadata":{"skip":false,"skipReason":null},"line":77,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/presentation/bloc/home_cubit_test.dart"},"type":"testStart","time":8869}
+{"testID":128,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":8881}
+{"group":{"id":129,"suiteID":108,"parentID":124,"name":"HomeCubit - searchCars","metadata":{"skip":false,"skipReason":null},"testCount":1,"line":96,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/presentation/bloc/home_cubit_test.dart"},"type":"group","time":8882}
+{"test":{"id":130,"name":"HomeCubit - searchCars nên phát ra [HomeLoading, HomeLoaded] khi tìm kiếm thành công","suiteID":108,"groupIDs":[124,129],"metadata":{"skip":false,"skipReason":null},"line":97,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/presentation/bloc/home_cubit_test.dart"},"type":"testStart","time":8882}
+{"testID":130,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":8895}
+{"suite":{"id":131,"platform":"vm","path":"D:/DACN2/book_drive_car/test/presentation/widgets/app_button_test.dart"},"type":"suite","time":8922}
+{"test":{"id":132,"name":"loading D:/DACN2/book_drive_car/test/presentation/widgets/app_button_test.dart","suiteID":131,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":8922}
+{"testID":113,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":9069}
+{"group":{"id":133,"suiteID":112,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":3,"line":null,"column":null,"url":null},"type":"group","time":9069}
+{"test":{"id":134,"name":"(setUpAll)","suiteID":112,"groupIDs":[133],"metadata":{"skip":false,"skipReason":null},"line":10,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/presentation/bloc/login_bloc_test.dart"},"type":"testStart","time":9070}
+{"testID":134,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":9092}
+{"test":{"id":135,"name":"trạng thái ban đầu phải là LoginInitial","suiteID":112,"groupIDs":[133],"metadata":{"skip":false,"skipReason":null},"line":31,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/presentation/bloc/login_bloc_test.dart"},"type":"testStart","time":9092}
+{"testID":135,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9114}
+{"test":{"id":136,"name":"nên phát ra [LoginLoading, LoginSuccess] và lưu session khi đăng nhập thành công","suiteID":112,"groupIDs":[133],"metadata":{"skip":false,"skipReason":null},"line":35,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/presentation/bloc/login_bloc_test.dart"},"type":"testStart","time":9115}
+{"testID":136,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9196}
+{"test":{"id":137,"name":"nên phát ra [LoginLoading, LoginFailure] khi usecase ném ngoại lệ","suiteID":112,"groupIDs":[133],"metadata":{"skip":false,"skipReason":null},"line":64,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/presentation/bloc/login_bloc_test.dart"},"type":"testStart","time":9197}
+{"testID":137,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9207}
+{"test":{"id":138,"name":"(tearDownAll)","suiteID":112,"groupIDs":[133],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":9208}
+{"testID":138,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":9213}
+{"suite":{"id":139,"platform":"vm","path":"D:/DACN2/book_drive_car/test/presentation/widgets/app_status_badge_test.dart"},"type":"suite","time":9242}
+{"test":{"id":140,"name":"loading D:/DACN2/book_drive_car/test/presentation/widgets/app_status_badge_test.dart","suiteID":139,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":9242}
+{"testID":118,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":9399}
+{"group":{"id":141,"suiteID":117,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":9,"line":null,"column":null,"url":null},"type":"group","time":9399}
+{"test":{"id":142,"name":"trạng thái ban đầu phải là WalletInitial","suiteID":117,"groupIDs":[141],"metadata":{"skip":false,"skipReason":null},"line":36,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/presentation/bloc/wallet_bloc_test.dart"},"type":"testStart","time":9400}
+{"testID":142,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9434}
+{"test":{"id":143,"name":"nên phát ra [WalletLoading, WalletLoaded] khi lấy ví và lịch sử thành công","suiteID":117,"groupIDs":[141],"metadata":{"skip":false,"skipReason":null},"line":40,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/presentation/bloc/wallet_bloc_test.dart"},"type":"testStart","time":9435}
+{"testID":143,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9480}
+{"test":{"id":144,"name":"nên phát ra [WalletLoading, WalletLoaded] với history rỗng khi getMyWalletHistory lỗi","suiteID":117,"groupIDs":[141],"metadata":{"skip":false,"skipReason":null},"line":56,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/presentation/bloc/wallet_bloc_test.dart"},"type":"testStart","time":9480}
+{"testID":144,"messageType":"print","message":"[WalletBloc][WalletRequested][History] Error: Exception: Lỗi mạng khi tải lịch sử","type":"print","time":9492}
+{"testID":144,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9492}
+{"test":{"id":145,"name":"nên phát ra [WalletLoading, WalletFailure] khi getMyWallet ném ngoại lệ","suiteID":117,"groupIDs":[141],"metadata":{"skip":false,"skipReason":null},"line":72,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/presentation/bloc/wallet_bloc_test.dart"},"type":"testStart","time":9493}
+{"testID":145,"messageType":"print","message":"[WalletBloc][WalletRequested] Error: Exception: Không thể kết nối máy chủ","type":"print","time":9503}
+{"testID":145,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9503}
+{"group":{"id":146,"suiteID":117,"parentID":141,"name":"WalletTransactionEntity type and credit tests","metadata":{"skip":false,"skipReason":null},"testCount":5,"line":85,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/presentation/bloc/wallet_bloc_test.dart"},"type":"group","time":9504}
+{"test":{"id":147,"name":"WalletTransactionEntity type and credit tests RENT_RECEIVE (Chủ xe nhận tiền thuê) phải là isCredit = true (Cộng tiền)","suiteID":117,"groupIDs":[141,146],"metadata":{"skip":false,"skipReason":null},"line":86,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/presentation/bloc/wallet_bloc_test.dart"},"type":"testStart","time":9504}
+{"testID":147,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9509}
+{"test":{"id":148,"name":"WalletTransactionEntity type and credit tests RENT_PAYMENT (Khách thanh toán tiền thuê) phải là isCredit = false (Trừ tiền)","suiteID":117,"groupIDs":[141,146],"metadata":{"skip":false,"skipReason":null},"line":98,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/presentation/bloc/wallet_bloc_test.dart"},"type":"testStart","time":9510}
+{"testID":148,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9514}
+{"test":{"id":149,"name":"WalletTransactionEntity type and credit tests DEPOSIT (Nạp tiền) phải là isCredit = true (Cộng tiền)","suiteID":117,"groupIDs":[141,146],"metadata":{"skip":false,"skipReason":null},"line":110,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/presentation/bloc/wallet_bloc_test.dart"},"type":"testStart","time":9514}
+{"testID":149,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9517}
+{"test":{"id":150,"name":"WalletTransactionEntity type and credit tests WITHDRAW (Rút tiền) phải là isCredit = false (Trừ tiền)","suiteID":117,"groupIDs":[141,146],"metadata":{"skip":false,"skipReason":null},"line":122,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/presentation/bloc/wallet_bloc_test.dart"},"type":"testStart","time":9518}
+{"testID":150,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9522}
+{"test":{"id":151,"name":"WalletTransactionEntity type and credit tests REFUND (Hoàn tiền) phải là isCredit = true (Cộng tiền)","suiteID":117,"groupIDs":[141,146],"metadata":{"skip":false,"skipReason":null},"line":134,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/presentation/bloc/wallet_bloc_test.dart"},"type":"testStart","time":9522}
+{"testID":151,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9526}
+{"suite":{"id":152,"platform":"vm","path":"D:/DACN2/book_drive_car/test/presentation/widgets/car_detail_date_picker_sheet_test.dart"},"type":"suite","time":9550}
+{"test":{"id":153,"name":"loading D:/DACN2/book_drive_car/test/presentation/widgets/car_detail_date_picker_sheet_test.dart","suiteID":152,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":9550}
+{"testID":123,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":9746}
+{"group":{"id":154,"suiteID":122,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":9,"line":null,"column":null,"url":null},"type":"group","time":9746}
+{"group":{"id":155,"suiteID":122,"parentID":154,"name":"FavoriteManager - isFavorite","metadata":{"skip":false,"skipReason":null},"testCount":2,"line":23,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/presentation/managers/favorite_manager_test.dart"},"type":"group","time":9746}
+{"test":{"id":156,"name":"FavoriteManager - isFavorite nên trả về false khi vehicleId là null hoặc không hợp lệ","suiteID":122,"groupIDs":[154,155],"metadata":{"skip":false,"skipReason":null},"line":24,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/presentation/managers/favorite_manager_test.dart"},"type":"testStart","time":9746}
+{"testID":156,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9781}
+{"test":{"id":157,"name":"FavoriteManager - isFavorite nên trả về true khi xe đã nằm trong danh sách yêu thích","suiteID":122,"groupIDs":[154,155],"metadata":{"skip":false,"skipReason":null},"line":30,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/presentation/managers/favorite_manager_test.dart"},"type":"testStart","time":9781}
+{"testID":157,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9793}
+{"group":{"id":158,"suiteID":122,"parentID":154,"name":"FavoriteManager - loadFavorites","metadata":{"skip":false,"skipReason":null},"testCount":2,"line":37,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/presentation/managers/favorite_manager_test.dart"},"type":"group","time":9794}
+{"test":{"id":159,"name":"FavoriteManager - loadFavorites nên nạp danh sách xe và cập nhật favoriteIds thành công","suiteID":122,"groupIDs":[154,158],"metadata":{"skip":false,"skipReason":null},"line":38,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/presentation/managers/favorite_manager_test.dart"},"type":"testStart","time":9794}
+{"testID":159,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9800}
+{"test":{"id":160,"name":"FavoriteManager - loadFavorites nên bắt lỗi và lưu errorMessage khi API getFavorites ném ngoại lệ","suiteID":122,"groupIDs":[154,158],"metadata":{"skip":false,"skipReason":null},"line":51,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/presentation/managers/favorite_manager_test.dart"},"type":"testStart","time":9801}
+{"testID":160,"messageType":"print","message":"[FavoriteManager] loadFavorites error: Lỗi máy chủ 500","type":"print","time":9806}
+{"testID":160,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9806}
+{"group":{"id":161,"suiteID":122,"parentID":154,"name":"FavoriteManager - toggleFavorite & removeFavorite","metadata":{"skip":false,"skipReason":null},"testCount":5,"line":62,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/presentation/managers/favorite_manager_test.dart"},"type":"group","time":9806}
+{"test":{"id":162,"name":"FavoriteManager - toggleFavorite & removeFavorite nên thêm xe vào yêu thích ngay tức thì (Optimistic UI)","suiteID":122,"groupIDs":[154,161],"metadata":{"skip":false,"skipReason":null},"line":63,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/presentation/managers/favorite_manager_test.dart"},"type":"testStart","time":9806}
+{"testID":162,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9811}
+{"test":{"id":163,"name":"FavoriteManager - toggleFavorite & removeFavorite nên xóa xe khỏi yêu thích khi gọi toggleFavorite lần 2","suiteID":122,"groupIDs":[154,161],"metadata":{"skip":false,"skipReason":null},"line":72,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/presentation/managers/favorite_manager_test.dart"},"type":"testStart","time":9812}
+{"testID":163,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9814}
+{"test":{"id":164,"name":"FavoriteManager - toggleFavorite & removeFavorite nên xóa xe trực tiếp khi gọi removeFavorite","suiteID":122,"groupIDs":[154,161],"metadata":{"skip":false,"skipReason":null},"line":84,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/presentation/managers/favorite_manager_test.dart"},"type":"testStart","time":9815}
+{"testID":164,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9818}
+{"test":{"id":165,"name":"FavoriteManager - toggleFavorite & removeFavorite nên giữ lại trạng thái optimistic khi server lỗi nếu persistOptimisticOnFailure = true","suiteID":122,"groupIDs":[154,161],"metadata":{"skip":false,"skipReason":null},"line":94,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/presentation/managers/favorite_manager_test.dart"},"type":"testStart","time":9818}
+{"testID":165,"messageType":"print","message":"[FavoriteManager] toggleFavorite server error: Exception: Lỗi mạng hoặc server","type":"print","time":9823}
+{"testID":165,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9823}
+{"test":{"id":166,"name":"FavoriteManager - toggleFavorite & removeFavorite nên rollback trạng thái optimistic và ném lỗi khi server lỗi nếu persistOptimisticOnFailure = false","suiteID":122,"groupIDs":[154,161],"metadata":{"skip":false,"skipReason":null},"line":108,"column":5,"url":"file:///D:/DACN2/book_drive_car/test/presentation/managers/favorite_manager_test.dart"},"type":"testStart","time":9823}
+{"testID":166,"messageType":"print","message":"[FavoriteManager] toggleFavorite server error: Exception: Không thể kết nối đến server","type":"print","time":9830}
+{"testID":166,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9830}
+{"suite":{"id":167,"platform":"vm","path":"D:/DACN2/book_drive_car/test/presentation/widgets/car_detail_spec_grid_test.dart"},"type":"suite","time":9854}
+{"test":{"id":168,"name":"loading D:/DACN2/book_drive_car/test/presentation/widgets/car_detail_spec_grid_test.dart","suiteID":167,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":9854}
+{"testID":132,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":11637}
+{"group":{"id":169,"suiteID":131,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":4,"line":null,"column":null,"url":null},"type":"group","time":11638}
+{"group":{"id":170,"suiteID":131,"parentID":169,"name":"AppButton Widget Test","metadata":{"skip":false,"skipReason":null},"testCount":4,"line":8,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/presentation/widgets/app_button_test.dart"},"type":"group","time":11638}
+{"test":{"id":171,"name":"AppButton Widget Test nên hiển thị đúng text và trigger callback khi được nhấn","suiteID":131,"groupIDs":[169,170],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":9,"root_column":5,"root_url":"file:///D:/DACN2/book_drive_car/test/presentation/widgets/app_button_test.dart"},"type":"testStart","time":11638}
+{"testID":140,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":12126}
+{"group":{"id":172,"suiteID":139,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":3,"line":null,"column":null,"url":null},"type":"group","time":12126}
+{"group":{"id":173,"suiteID":139,"parentID":172,"name":"AppStatusBadge Widget Test","metadata":{"skip":false,"skipReason":null},"testCount":3,"line":8,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/presentation/widgets/app_status_badge_test.dart"},"type":"group","time":12126}
+{"test":{"id":174,"name":"AppStatusBadge Widget Test hiển thị badge \"Khả dụng\" khi trạng thái là AVAILABLE","suiteID":139,"groupIDs":[172,173],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":9,"root_column":5,"root_url":"file:///D:/DACN2/book_drive_car/test/presentation/widgets/app_status_badge_test.dart"},"type":"testStart","time":12127}
+{"testID":153,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":12574}
+{"group":{"id":175,"suiteID":152,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":2,"line":null,"column":null,"url":null},"type":"group","time":12575}
+{"test":{"id":176,"name":"Date picker preserves price and selected range in Brightness.dark","suiteID":152,"groupIDs":[175],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":11,"root_column":5,"root_url":"file:///D:/DACN2/book_drive_car/test/presentation/widgets/car_detail_date_picker_sheet_test.dart"},"type":"testStart","time":12575}
+{"testID":171,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":12727}
+{"test":{"id":177,"name":"AppButton Widget Test không nên trigger callback khi nút ở trạng thái disabled (onPressed null)","suiteID":131,"groupIDs":[169,170],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":32,"root_column":5,"root_url":"file:///D:/DACN2/book_drive_car/test/presentation/widgets/app_button_test.dart"},"type":"testStart","time":12727}
+{"testID":177,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":12781}
+{"test":{"id":178,"name":"AppButton Widget Test nên hiển thị CircularProgressIndicator và không thể nhấn khi isLoading = true","suiteID":131,"groupIDs":[169,170],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":48,"root_column":5,"root_url":"file:///D:/DACN2/book_drive_car/test/presentation/widgets/app_button_test.dart"},"type":"testStart","time":12782}
+{"testID":168,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":12845}
+{"group":{"id":179,"suiteID":167,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":1,"line":null,"column":null,"url":null},"type":"group","time":12846}
+{"group":{"id":180,"suiteID":167,"parentID":179,"name":"CarDetailSpecGrid Widget Test","metadata":{"skip":false,"skipReason":null},"testCount":1,"line":8,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/presentation/widgets/car_detail_spec_grid_test.dart"},"type":"group","time":12846}
+{"test":{"id":181,"name":"CarDetailSpecGrid Widget Test nên render đầy đủ danh sách thông số kỹ thuật xe","suiteID":167,"groupIDs":[179,180],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":9,"root_column":5,"root_url":"file:///D:/DACN2/book_drive_car/test/presentation/widgets/car_detail_spec_grid_test.dart"},"type":"testStart","time":12846}
+{"testID":178,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":12854}
+{"test":{"id":182,"name":"AppButton Widget Test nên hiển thị đúng icon khi truyền vào","suiteID":131,"groupIDs":[169,170],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":73,"root_column":5,"root_url":"file:///D:/DACN2/book_drive_car/test/presentation/widgets/app_button_test.dart"},"type":"testStart","time":12854}
+{"testID":182,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":12903}
+{"suite":{"id":183,"platform":"vm","path":"D:/DACN2/book_drive_car/test/presentation/widgets/entry_flow_test.dart"},"type":"suite","time":12944}
+{"test":{"id":184,"name":"loading D:/DACN2/book_drive_car/test/presentation/widgets/entry_flow_test.dart","suiteID":183,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":12944}
+{"testID":174,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":13298}
+{"test":{"id":185,"name":"AppStatusBadge Widget Test hiển thị badge \"Chờ duyệt\" khi trạng thái là PENDING","suiteID":139,"groupIDs":[172,173],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":20,"root_column":5,"root_url":"file:///D:/DACN2/book_drive_car/test/presentation/widgets/app_status_badge_test.dart"},"type":"testStart","time":13299}
+{"testID":185,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":13359}
+{"test":{"id":186,"name":"AppStatusBadge Widget Test hiển thị badge fallback \"Đang chờ duyệt\" khi trạng thái là null hoặc chuỗi rỗng","suiteID":139,"groupIDs":[172,173],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":31,"root_column":5,"root_url":"file:///D:/DACN2/book_drive_car/test/presentation/widgets/app_status_badge_test.dart"},"type":"testStart","time":13360}
+{"testID":186,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":13409}
+{"suite":{"id":187,"platform":"vm","path":"D:/DACN2/book_drive_car/test/presentation/widgets/vehicle_registration_visual_test.dart"},"type":"suite","time":13449}
+{"test":{"id":188,"name":"loading D:/DACN2/book_drive_car/test/presentation/widgets/vehicle_registration_visual_test.dart","suiteID":187,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":13449}
+{"testID":181,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":13695}
+{"suite":{"id":189,"platform":"vm","path":"D:/DACN2/book_drive_car/test/widget_test.dart"},"type":"suite","time":13729}
+{"test":{"id":190,"name":"loading D:/DACN2/book_drive_car/test/widget_test.dart","suiteID":189,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":13729}
+{"testID":176,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":14243}
+{"test":{"id":191,"name":"Date picker preserves price and selected range in Brightness.light","suiteID":152,"groupIDs":[175],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":11,"root_column":5,"root_url":"file:///D:/DACN2/book_drive_car/test/presentation/widgets/car_detail_date_picker_sheet_test.dart"},"type":"testStart","time":14244}
+{"testID":191,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":14512}
+{"testID":184,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":17345}
+{"group":{"id":192,"suiteID":183,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":6,"line":null,"column":null,"url":null},"type":"group","time":17345}
+{"test":{"id":193,"name":"(setUpAll)","suiteID":183,"groupIDs":[192],"metadata":{"skip":false,"skipReason":null},"line":60,"column":3,"url":"file:///D:/DACN2/book_drive_car/test/presentation/widgets/entry_flow_test.dart"},"type":"testStart","time":17345}
+{"testID":193,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":17391}
+{"test":{"id":194,"name":"Splash routes signed-out users by welcome history (seen: false)","suiteID":183,"groupIDs":[192],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":81,"root_column":5,"root_url":"file:///D:/DACN2/book_drive_car/test/presentation/widgets/entry_flow_test.dart"},"type":"testStart","time":17392}
+{"testID":188,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":18067}
+{"group":{"id":195,"suiteID":187,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":3,"line":null,"column":null,"url":null},"type":"group","time":18067}
+{"test":{"id":196,"name":"Registration title retains original border and shadow alpha","suiteID":187,"groupIDs":[195],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":8,"root_column":3,"root_url":"file:///D:/DACN2/book_drive_car/test/presentation/widgets/vehicle_registration_visual_test.dart"},"type":"testStart","time":18067}
+{"testID":196,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":19223}
+{"test":{"id":197,"name":"Vehicle illustration mirrors only the horizontal axis (flip: false)","suiteID":187,"groupIDs":[195],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":38,"root_column":5,"root_url":"file:///D:/DACN2/book_drive_car/test/presentation/widgets/vehicle_registration_visual_test.dart"},"type":"testStart","time":19223}
+{"testID":194,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":19616}
+{"test":{"id":198,"name":"Splash routes signed-out users by welcome history (seen: true)","suiteID":183,"groupIDs":[192],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":81,"root_column":5,"root_url":"file:///D:/DACN2/book_drive_car/test/presentation/widgets/entry_flow_test.dart"},"type":"testStart","time":19617}
+{"testID":197,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":19627}
+{"test":{"id":199,"name":"Vehicle illustration mirrors only the horizontal axis (flip: true)","suiteID":187,"groupIDs":[195],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":38,"root_column":5,"root_url":"file:///D:/DACN2/book_drive_car/test/presentation/widgets/vehicle_registration_visual_test.dart"},"type":"testStart","time":19628}
+{"testID":199,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":19689}
+{"testID":198,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":20117}
+{"test":{"id":200,"name":"Onboarding advances to last page before saving completion","suiteID":183,"groupIDs":[192],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":101,"root_column":3,"root_url":"file:///D:/DACN2/book_drive_car/test/presentation/widgets/entry_flow_test.dart"},"type":"testStart","time":20117}
+{"testID":190,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":20201}
+{"group":{"id":201,"suiteID":189,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":1,"line":null,"column":null,"url":null},"type":"group","time":20201}
+{"test":{"id":202,"name":"App smoke test","suiteID":189,"groupIDs":[201],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":5,"root_column":3,"root_url":"file:///D:/DACN2/book_drive_car/test/widget_test.dart"},"type":"testStart","time":20201}
+{"testID":202,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":20590}
+{"testID":200,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":20610}
+{"test":{"id":203,"name":"Skip records onboarding once and replaces the route","suiteID":183,"groupIDs":[192],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":116,"root_column":3,"root_url":"file:///D:/DACN2/book_drive_car/test/presentation/widgets/entry_flow_test.dart"},"type":"testStart","time":20611}
+{"testID":203,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":20717}
+{"test":{"id":204,"name":"Welcome opens the selected form and supports back (register: false)","suiteID":183,"groupIDs":[192],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":131,"root_column":5,"root_url":"file:///D:/DACN2/book_drive_car/test/presentation/widgets/entry_flow_test.dart"},"type":"testStart","time":20718}
+{"testID":204,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":20890}
+{"test":{"id":205,"name":"Welcome opens the selected form and supports back (register: true)","suiteID":183,"groupIDs":[192],"metadata":{"skip":false,"skipReason":null},"line":174,"column":5,"url":"package:flutter_test/src/widget_tester.dart","root_line":131,"root_column":5,"root_url":"file:///D:/DACN2/book_drive_car/test/presentation/widgets/entry_flow_test.dart"},"type":"testStart","time":20890}
+{"testID":205,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":21056}
+{"test":{"id":206,"name":"(tearDownAll)","suiteID":183,"groupIDs":[192],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":21057}
+{"testID":206,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":21059}
+{"success":true,"type":"done","time":21102}

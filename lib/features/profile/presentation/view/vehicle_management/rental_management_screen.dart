@@ -5,7 +5,6 @@ import 'package:book_drive_car/core/theme/app_colors.dart';
 import 'package:book_drive_car/core/theme/app_typography.dart';
 import 'package:book_drive_car/features/profile/domain/entities/verification_entity.dart';
 import 'package:book_drive_car/features/profile/domain/repositories/verification_repository.dart';
-import 'package:book_drive_car/features/profile/presentation/view/identity_verification/identity_verification_screen.dart';
 import 'package:book_drive_car/features/profile/domain/entities/vehicle_entity.dart';
 import 'package:book_drive_car/features/profile/presentation/bloc/my_vehicles_bloc.dart';
 import 'package:book_drive_car/features/profile/presentation/bloc/my_vehicles_event.dart';
@@ -54,11 +53,15 @@ class _RentalManagementScreenState extends State<RentalManagementScreen> {
     super.dispose();
   }
 
+  bool _checkingKyc = false;
+
   Future<void> _openRegistration() async {
+    if (_checkingKyc) return;
+    _checkingKyc = true;
     // Kiểm tra trạng thái KYC trước khi cho phép vào màn hình đăng ký xe
     try {
       final vRepo = sl<VerificationRepository>();
-      final vData = await vRepo.syncVerification();
+      final vData = await vRepo.syncVerification(requireRemote: true);
       if (vData.status != VerificationStatus.verified) {
         if (!mounted) return;
         if (vData.status == VerificationStatus.pending) {
@@ -80,10 +83,19 @@ class _RentalManagementScreenState extends State<RentalManagementScreen> {
         }
         return;
       }
-    } catch (e) {
-      debugPrint('[RentalManagement] KYC check failed: $e');
+    } catch (_) {
+      if (!mounted) return;
+      AppToast.show(
+        context,
+        message: 'Không thể kiểm tra trạng thái KYC. Vui lòng thử lại.',
+        type: AppToastType.error,
+      );
+      return;
+    } finally {
+      _checkingKyc = false;
     }
 
+    if (!mounted) return;
     final result = await Navigator.of(context).push<Object?>(
       MaterialPageRoute(builder: (_) => const VehicleRegistrationScreen()),
     );
@@ -195,9 +207,6 @@ class _RentalManagementScreenState extends State<RentalManagementScreen> {
             final surfaceColor = isDark
                 ? AppColors.darkSurface
                 : AppColors.surface;
-            final borderColor = isDark
-                ? AppColors.darkBorder
-                : AppColors.border;
             final primaryColor = isDark
                 ? AppColors.darkPrimary
                 : AppColors.primary;
@@ -463,8 +472,8 @@ class _RentalFleetHero extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: isDark
-              ? const [Color(0xFF06111C), Color(0xFF0B1F33), Color(0xFF13324F)]
-              : const [Color(0xFF082236), AppColors.primary, Color(0xFF1B4F72)],
+              ? const [AppColors.heroMidnight, AppColors.heroNavy, AppColors.heroBlue]
+              : const [AppColors.heroDeepBlue, AppColors.primary, AppColors.primaryLight],
         ),
         boxShadow: [
           BoxShadow(

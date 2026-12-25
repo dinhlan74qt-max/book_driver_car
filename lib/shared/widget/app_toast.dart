@@ -114,31 +114,6 @@ class AppToast extends StatelessWidget {
     });
   }
 
-  // Preserve old snackbar behavior for the fallback path only.
-  static void _showSnackBarFallback(
-    ScaffoldMessengerState messenger, {
-    required String message,
-    required AppToastType type,
-    required Duration duration,
-  }) {
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: AppToast(
-            message: message,
-            type: type,
-            onClose: messenger.hideCurrentSnackBar,
-          ),
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          padding: EdgeInsets.zero,
-          behavior: SnackBarBehavior.floating,
-          duration: duration,
-        ),
-      );
-  }
-
   // ── Colors per variant ────────────────────────────────────────────────────
 
   Color get _background => switch (type) {

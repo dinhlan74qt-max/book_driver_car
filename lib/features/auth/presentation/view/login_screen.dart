@@ -53,8 +53,8 @@ class _LoginScreenState extends State<LoginScreen> {
     Navigator.of(context).pushAndRemoveUntil(
       PageRouteBuilder(
         transitionDuration: const Duration(milliseconds: 450),
-        pageBuilder: (_, animation, __) => const MainNavigation(),
-        transitionsBuilder: (_, animation, __, child) {
+        pageBuilder: (_, animation, _) => const MainNavigation(),
+        transitionsBuilder: (_, animation, _, child) {
           return FadeTransition(
             opacity: animation,
             child: SlideTransition(
@@ -126,7 +126,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.border),
                             boxShadow: [
                               BoxShadow(
-                                color: isDark ? Colors.black.withValues(alpha: 0.2) : const Color(0xFF17251F).withValues(alpha: 0.04),
+                                color: isDark ? Colors.black.withValues(alpha: 0.2) : AppColors.forestInk.withValues(alpha: 0.04),
                                 blurRadius: 8,
                                 offset: const Offset(0, 2),
                               ),
@@ -153,7 +153,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.border),
                         boxShadow: [
                           BoxShadow(
-                            color: isDark ? Colors.black.withValues(alpha: 0.22) : const Color(0xFF17251F).withValues(alpha: 0.05),
+                            color: isDark ? Colors.black.withValues(alpha: 0.22) : AppColors.forestInk.withValues(alpha: 0.05),
                             blurRadius: 16,
                             offset: const Offset(0, 4),
                           ),

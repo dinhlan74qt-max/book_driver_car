@@ -48,7 +48,7 @@ class OwnerBookingOrderCard extends StatelessWidget {
               ? null
               : [
                   BoxShadow(
-                    color: const Color(0xFF0F172A).withValues(alpha: 0.05),
+                    color: AppColors.cardSubtleDark.withValues(alpha: 0.05),
                     blurRadius: 14,
                     offset: const Offset(0, 4),
                   ),

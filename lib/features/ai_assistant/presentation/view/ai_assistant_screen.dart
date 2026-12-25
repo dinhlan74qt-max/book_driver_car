@@ -188,7 +188,7 @@ class _AiAssistantViewState extends State<_AiAssistantView>
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: (isDark ? Colors.black : const Color(0xFF0E3A5D))
+                    color: (isDark ? Colors.black : AppColors.primary)
                         .withValues(alpha: isDark ? 0.35 : 0.05),
                     blurRadius: 14,
                     offset: const Offset(0, 4),
@@ -214,7 +214,7 @@ class _AiAssistantViewState extends State<_AiAssistantView>
                               height: 44,
                               decoration: BoxDecoration(
                                 gradient: const LinearGradient(
-                                  colors: [Color(0xFF0E3A5D), AppColors.accent],
+                                  colors: [AppColors.primary, AppColors.accent],
                                   begin: Alignment.topLeft,
                                   end: Alignment.bottomRight,
                                 ),
@@ -343,7 +343,7 @@ class _AiAssistantViewState extends State<_AiAssistantView>
                   scrollDirection: Axis.horizontal,
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   itemCount: _quickChips.length,
-                  separatorBuilder: (_, __) => const SizedBox(width: 8),
+                  separatorBuilder: (_, _) => const SizedBox(width: 8),
                   itemBuilder: (context, i) {
                     final prompt = _quickChips[i];
                     return TapScale(
@@ -361,9 +361,7 @@ class _AiAssistantViewState extends State<_AiAssistantView>
                               ? null
                               : [
                                   BoxShadow(
-                                    color: const Color(
-                                      0xFF0E3A5D,
-                                    ).withValues(alpha: 0.04),
+                                    color: AppColors.primary.withValues(alpha: 0.04),
                                     blurRadius: 8,
                                     offset: const Offset(0, 2),
                                   ),
@@ -394,7 +392,7 @@ class _AiAssistantViewState extends State<_AiAssistantView>
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: (isDark ? Colors.black : const Color(0xFF0E3A5D))
+                      color: (isDark ? Colors.black : AppColors.primary)
                           .withValues(alpha: isDark ? 0.35 : 0.05),
                       blurRadius: 16,
                       offset: const Offset(0, -4),
@@ -420,7 +418,7 @@ class _AiAssistantViewState extends State<_AiAssistantView>
                               ? AppColors.accent.withValues(alpha: 0.18)
                               : (isDark
                                         ? Colors.black
-                                        : const Color(0xFF0E3A5D))
+                                        : AppColors.primary)
                                     .withValues(alpha: 0.04),
                           blurRadius: _hasText ? 14 : 8,
                           offset: const Offset(0, 3),
@@ -515,7 +513,7 @@ class _AiAssistantViewState extends State<_AiAssistantView>
                               gradient: _hasText
                                   ? const LinearGradient(
                                       colors: [
-                                        Color(0xFF0E3A5D),
+                                        AppColors.primary,
                                         AppColors.accent,
                                       ],
                                       begin: Alignment.topLeft,
@@ -599,8 +597,8 @@ class _ChatBubbleItem extends StatelessWidget {
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       colors: isError
-                          ? const [Color(0xFFB71C1C), Color(0xFFE53935)]
-                          : const [Color(0xFF0E3A5D), AppColors.accent],
+                          ? const [AppColors.errorDeep, AppColors.errorBright]
+                          : const [AppColors.primary, AppColors.accent],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                     ),
@@ -637,7 +635,7 @@ class _ChatBubbleItem extends StatelessWidget {
                   decoration: BoxDecoration(
                     gradient: isUser
                         ? const LinearGradient(
-                            colors: [Color(0xFF0E3A5D), Color(0xFF1B4F72)],
+                            colors: [AppColors.primary, AppColors.primaryLight],
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
                           )
@@ -646,8 +644,8 @@ class _ChatBubbleItem extends StatelessWidget {
                         ? null
                         : isError
                         ? (isDark
-                              ? const Color(0xFF3B1818)
-                              : const Color(0xFFFFEBEE))
+                              ? AppColors.errorSurfaceDark
+                              : AppColors.errorSurfaceLight)
                         : (isDark ? AppColors.darkSurface : Colors.white),
                     borderRadius: BorderRadius.only(
                       topLeft: const Radius.circular(20),
@@ -688,8 +686,8 @@ class _ChatBubbleItem extends StatelessWidget {
                               ? Colors.white
                               : isError
                               ? (isDark
-                                    ? const Color(0xFFFF8A80)
-                                    : const Color(0xFFC62828))
+                                    ? AppColors.errorLight
+                                    : AppColors.errorStrong)
                               : (isDark
                                     ? AppColors.darkTextPrimary
                                     : AppColors.textPrimary),
@@ -813,7 +811,7 @@ class _AiCarCardItem extends StatelessWidget {
               ? null
               : [
                   BoxShadow(
-                    color: const Color(0xFF0E3A5D).withValues(alpha: 0.08),
+                    color: AppColors.primary.withValues(alpha: 0.08),
                     blurRadius: 18,
                     offset: const Offset(0, 6),
                   ),
@@ -833,7 +831,7 @@ class _AiCarCardItem extends StatelessWidget {
                       ? CachedNetworkImage(
                           imageUrl: displayImage,
                           fit: BoxFit.cover,
-                          placeholder: (_, __) => Container(
+                          placeholder: (_, _) => Container(
                             color: isDark
                                 ? AppColors.darkSurfaceSecondary
                                 : AppColors.background,
@@ -841,7 +839,7 @@ class _AiCarCardItem extends StatelessWidget {
                               child: CircularProgressIndicator(strokeWidth: 2),
                             ),
                           ),
-                          errorWidget: (_, __, ___) => Container(
+                          errorWidget: (_, _, _) => Container(
                             color: isDark
                                 ? AppColors.darkSurfaceSecondary
                                 : AppColors.background,
@@ -891,12 +889,12 @@ class _AiCarCardItem extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(
-                        colors: [Color(0xFFE86000), Color(0xFFFF8533)],
+                        colors: [AppColors.accent, AppColors.orangeBright],
                       ),
                       borderRadius: BorderRadius.circular(10),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFFE86000).withValues(alpha: 0.4),
+                          color: AppColors.accent.withValues(alpha: 0.4),
                           blurRadius: 8,
                           offset: const Offset(0, 2),
                         ),
@@ -1036,7 +1034,7 @@ class _AiCarCardItem extends StatelessWidget {
                           primaryColor,
                           Color.lerp(
                             primaryColor,
-                            const Color(0xFF1B4F72),
+                            AppColors.primaryLight,
                             0.5,
                           )!,
                         ],
@@ -1164,7 +1162,7 @@ class _AiThinkingBubbleState extends State<_AiThinkingBubble>
             margin: const EdgeInsets.only(right: 10),
             decoration: const BoxDecoration(
               gradient: LinearGradient(
-                colors: [Color(0xFF0E3A5D), AppColors.accent],
+                colors: [AppColors.primary, AppColors.accent],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),

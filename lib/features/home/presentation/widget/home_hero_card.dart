@@ -32,14 +32,14 @@ class HomeHeroCard extends StatelessWidget {
           end: Alignment.bottomRight,
           colors: isDark
               ? const [
-                  Color(0xFF06111C),
-                  Color(0xFF0B1F33),
-                  Color(0xFF13324F),
+                  AppColors.heroMidnight,
+                  AppColors.heroNavy,
+                  AppColors.heroBlue,
                 ]
               : const [
-                  Color(0xFF082236),
+                  AppColors.heroDeepBlue,
                   AppColors.primary,
-                  Color(0xFF1B4F72),
+                  AppColors.primaryLight,
                 ],
         ),
         border: Border.all(

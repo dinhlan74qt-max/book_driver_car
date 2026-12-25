@@ -264,7 +264,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
     final bgColor = isDark ? AppColors.darkBackground : AppColors.background;
     final cardColor = isDark ? AppColors.darkSurface : Colors.white;
     final surfaceSecondary =
-        isDark ? AppColors.darkSurfaceSecondary : const Color(0xFFF8FAFC);
+        isDark ? AppColors.darkSurfaceSecondary : AppColors.cardSubtleLight;
     final borderColor = isDark ? AppColors.darkBorder : AppColors.border;
     final primaryColor = isDark ? AppColors.darkPrimary : AppColors.primary;
     final textPrimary =

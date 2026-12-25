@@ -296,7 +296,7 @@ class _FavoriteCarCard extends StatelessWidget {
             BoxShadow(
               color: isDark
                   ? Colors.black.withValues(alpha: 0.25)
-                  : const Color(0xFF17251F).withValues(alpha: 0.05),
+                  : AppColors.forestInk.withValues(alpha: 0.05),
               blurRadius: 14,
               offset: const Offset(0, 4),
             ),
@@ -316,7 +316,7 @@ class _FavoriteCarCard extends StatelessWidget {
                       ? CachedNetworkImage(
                           imageUrl: displayImage,
                           fit: BoxFit.cover,
-                          placeholder: (_, __) => Container(
+                          placeholder: (_, _) => Container(
                             color: isDark
                                 ? AppColors.darkSurfaceSecondary
                                 : AppColors.surfaceSecondary,
@@ -324,7 +324,7 @@ class _FavoriteCarCard extends StatelessWidget {
                               child: CircularProgressIndicator(strokeWidth: 2),
                             ),
                           ),
-                          errorWidget: (_, __, ___) =>
+                          errorWidget: (_, _, _) =>
                               _buildImagePlaceholder(isDark),
                         )
                       : _buildImagePlaceholder(isDark),
@@ -449,7 +449,7 @@ class _FavoriteCarCard extends StatelessWidget {
                         const Icon(
                           Icons.star_rounded,
                           size: 15,
-                          color: Color(0xFFFFB800),
+                          color: AppColors.ratingGold,
                         ),
                         const SizedBox(width: 4),
                         Text(
@@ -562,7 +562,7 @@ class _FavoriteCarCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: isDark
             ? AppColors.darkSurfaceSecondary
-            : const Color(0xFFF1F5F9),
+            : AppColors.canvasLight,
         borderRadius: BorderRadius.circular(8),
       ),
       child: Row(

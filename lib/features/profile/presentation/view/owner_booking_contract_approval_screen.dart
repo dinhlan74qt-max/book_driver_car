@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:book_drive_car/core/di/injection_container.dart';
 import 'package:book_drive_car/core/storage/user_local_storage.dart';
 import 'package:book_drive_car/core/theme/app_colors.dart';
@@ -8,7 +6,6 @@ import 'package:book_drive_car/features/auth/domain/entities/user_entity.dart';
 import 'package:book_drive_car/features/profile/domain/entities/owner_booking_entity.dart';
 import 'package:book_drive_car/features/profile/presentation/bloc/owner_booking_cubit.dart';
 import 'package:book_drive_car/shared/widget/app_buttons.dart';
-import 'package:book_drive_car/shared/widget/app_status_badge.dart';
 import 'package:book_drive_car/shared/widget/app_toast.dart';
 import 'package:book_drive_car/shared/widget/tap_scale.dart';
 import 'package:dio/dio.dart';
@@ -347,6 +344,7 @@ class _OwnerBookingContractApprovalScreenState
       }
 
       final pdfBytes = await _buildFinalApprovedPdf(signatureBytes);
+      if (!mounted) return;
       final success = await context
           .read<OwnerBookingCubit>()
           .approveBookingWithContract(

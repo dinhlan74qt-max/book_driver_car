@@ -68,7 +68,7 @@ class FavoriteRemoteDataSourceImpl implements FavoriteRemoteDataSource {
           url,
           options: Options(
             headers: {
-              if (authHeader != null) 'Authorization': authHeader,
+              'Authorization': ?authHeader,
               'Accept': 'application/json',
             },
             connectTimeout: const Duration(milliseconds: 2500),
@@ -132,7 +132,6 @@ class FavoriteRemoteDataSourceImpl implements FavoriteRemoteDataSource {
     final urls = _candidateUrls('/api/favorites');
     final payload = {'vehicleId': parsedId};
 
-    Response? lastResponse;
     String? lastError;
 
     for (final url in urls) {
@@ -143,7 +142,7 @@ class FavoriteRemoteDataSourceImpl implements FavoriteRemoteDataSource {
           data: payload,
           options: Options(
             headers: {
-              if (authHeader != null) 'Authorization': authHeader,
+              'Authorization': ?authHeader,
               'Content-Type': 'application/json',
               'Accept': 'application/json',
             },
@@ -154,7 +153,6 @@ class FavoriteRemoteDataSourceImpl implements FavoriteRemoteDataSource {
           ),
         );
 
-        lastResponse = response;
         final statusCode = response.statusCode ?? 500;
         final data = response.data;
         debugPrint('[FavoriteRemoteDataSource][addFavorite] HTTP $statusCode from $url data=$data');
@@ -201,7 +199,6 @@ class FavoriteRemoteDataSourceImpl implements FavoriteRemoteDataSource {
     final authHeader = await userLocalStorage.getAuthHeader();
     final urls = _candidateUrls('/api/favorites/$parsedId');
 
-    Response? lastResponse;
     String? lastError;
 
     for (final url in urls) {
@@ -211,7 +208,7 @@ class FavoriteRemoteDataSourceImpl implements FavoriteRemoteDataSource {
           url,
           options: Options(
             headers: {
-              if (authHeader != null) 'Authorization': authHeader,
+              'Authorization': ?authHeader,
               'Accept': 'application/json',
             },
             connectTimeout: const Duration(milliseconds: 2500),
@@ -221,7 +218,6 @@ class FavoriteRemoteDataSourceImpl implements FavoriteRemoteDataSource {
           ),
         );
 
-        lastResponse = response;
         final statusCode = response.statusCode ?? 500;
         final data = response.data;
         debugPrint('[FavoriteRemoteDataSource][removeFavorite] HTTP $statusCode from $url data=$data');

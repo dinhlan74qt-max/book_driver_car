@@ -31,7 +31,6 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
 
       emit(LoginSuccess(result));
     } catch (e) {
-      print(e.toString());
       emit(LoginFailure(e.toString().replaceFirst("Exception: ", "")));
     }
   }

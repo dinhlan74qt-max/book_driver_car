@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:book_drive_car/core/storage/user_local_storage.dart';
 import 'package:book_drive_car/features/profile/data/models/address_model.dart';
@@ -7,7 +6,6 @@ import 'package:book_drive_car/features/profile/data/models/vehicle_model.dart';
 import 'package:book_drive_car/features/profile/domain/entities/add_vehicle_request_entity.dart';
 import 'package:book_drive_car/shared/constants/api_constants.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
 import 'package:http_parser/http_parser.dart';
 import 'package:injectable/injectable.dart';
 
@@ -123,9 +121,8 @@ class VehicleRemoteDataSourceImpl implements VehicleRemoteDataSource {
 
   Future<Options> _authOptions() async {
     final authHeader = await userLocalStorage.getAuthHeader();
-    print(authHeader);
     return Options(
-      headers: {if (authHeader != null) 'Authorization': authHeader},
+      headers: {'Authorization': ?authHeader},
       validateStatus: (_) => true,
     );
   }
@@ -139,19 +136,6 @@ class VehicleRemoteDataSourceImpl implements VehicleRemoteDataSource {
       city: request.address.city,
     );
     final contractUrl = request.contractUrl?.trim() ?? '';
-    final contractPdfLength = request.contractPdfBytes?.length ?? 0;
-    print(
-      'request.contractUrl: ${contractUrl.isEmpty ? "[empty]" : contractUrl}',
-    );
-    print('request.contractPdfBytes.length: $contractPdfLength');
-    if (contractPdfLength > 0) {
-      final previewCount = contractPdfLength > 16 ? 16 : contractPdfLength;
-      final previewBytes = request.contractPdfBytes!.sublist(0, previewCount);
-      print(
-        'request.contractPdfBytes.preview(first $previewCount bytes): $previewBytes',
-      );
-    }
-
     final vehicleJson = {
       'vehicleName': request.vehicleName,
       'vehicleType': request.vehicleType,
@@ -219,56 +203,14 @@ class VehicleRemoteDataSourceImpl implements VehicleRemoteDataSource {
     }
 
     final authOptions = await _authOptions();
-    final vehicleJsonString = const JsonEncoder.withIndent('  ').convert(vehicleJson);
-
-    debugPrint('\n==================== [ADD VEHICLE REQUEST] ====================');
-    debugPrint('--> URL: ${ApiConstants.vehicles}');
-    debugPrint('--> Headers: ${authOptions.headers}');
-    debugPrint('--> [Part: vehicle (application/json)]:\n$vehicleJsonString');
-    debugPrint('--> [Part: vehicleRegistration]: path=${request.vehicleRegistration.path}, name=${_fileNameOf(request.vehicleRegistration.path)}, exists=${request.vehicleRegistration.existsSync() ? "${request.vehicleRegistration.lengthSync()} bytes" : "false"}');
-    debugPrint('--> [Part: files (${request.images.length} images)]:');
-    for (int i = 0; i < request.images.length; i++) {
-      final f = request.images[i];
-      debugPrint('    [$i] path=${f.path}, name=${_fileNameOf(f.path)}, exists=${f.existsSync() ? "${f.lengthSync()} bytes" : "false"}');
-    }
-    if (request.contractPdfBytes != null && request.contractPdfBytes!.isNotEmpty) {
-      debugPrint('--> [Part: contractPdf]: ${request.contractPdfBytes!.length} bytes');
-    } else {
-      debugPrint('--> [Part: contractPdf]: NONE (contractUrl: $contractUrl)');
-    }
-    debugPrint('================================================================\n');
-
     try {
       final response = await dio.post(
         ApiConstants.vehicles,
         data: formData,
         options: authOptions,
-        onSendProgress: (sent, total) {
-          if (total > 0) {
-            final percent = (sent / total * 100).toStringAsFixed(1);
-            final sentKb = (sent / 1024).toStringAsFixed(0);
-            final totalKb = (total / 1024).toStringAsFixed(0);
-            debugPrint('[AddVehicle] 🚀 Đang tải lên: $sentKb KB / $totalKb KB ($percent%)');
-          }
-        },
       );
 
       final data = response.data;
-      debugPrint('\n==================== [ADD VEHICLE RESPONSE] ====================');
-      debugPrint('<-- HTTP Status: ${response.statusCode}');
-      debugPrint('<-- Headers: ${response.headers.map}');
-      debugPrint('<-- Raw Response Data:');
-      try {
-        if (data is Map || data is List) {
-          debugPrint(const JsonEncoder.withIndent('  ').convert(data));
-        } else {
-          debugPrint('$data');
-        }
-      } catch (_) {
-        debugPrint('$data');
-      }
-      debugPrint('================================================================\n');
-
       if (response.statusCode == 200 || response.statusCode == 201) {
         if (data is Map<String, dynamic>) {
           final vehicleData = data['data'];
@@ -280,7 +222,6 @@ class VehicleRemoteDataSourceImpl implements VehicleRemoteDataSource {
       }
 
       final errorMsg = _extractErrorMessage(data);
-      debugPrint('[VehicleRemoteDataSource][addVehicle] ❌ Request failed with status ${response.statusCode}: $errorMsg');
       throw Exception(errorMsg);
     } on DioException catch (error) {
       final isTimeout =
@@ -296,22 +237,6 @@ class VehicleRemoteDataSourceImpl implements VehicleRemoteDataSource {
       }
 
       final responseData = error.response?.data;
-      debugPrint('\n==================== [ADD VEHICLE DIO EXCEPTION] ====================');
-      debugPrint('<-- HTTP Status: ${error.response?.statusCode}');
-      debugPrint('<-- Error Type: ${error.type}');
-      debugPrint('<-- Error Message: ${error.message}');
-      debugPrint('<-- Response Data:');
-      try {
-        if (responseData is Map || responseData is List) {
-          debugPrint(const JsonEncoder.withIndent('  ').convert(responseData));
-        } else {
-          debugPrint('$responseData');
-        }
-      } catch (_) {
-        debugPrint('$responseData');
-      }
-      debugPrint('=====================================================================\n');
-
       throw Exception(
         _extractErrorMessage(
           responseData,

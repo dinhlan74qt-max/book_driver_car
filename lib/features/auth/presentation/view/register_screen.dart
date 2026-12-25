@@ -2,6 +2,7 @@ import 'package:book_drive_car/core/di/injection_container.dart';
 import 'package:book_drive_car/core/theme/app_colors.dart';
 import 'package:book_drive_car/core/theme/app_typography.dart';
 import 'package:book_drive_car/features/auth/domain/entities/register_request_entity.dart';
+import 'package:book_drive_car/features/auth/domain/usecases/send_otp.dart';
 import 'package:book_drive_car/features/auth/presentation/bloc/send_otp_bloc.dart';
 import 'package:book_drive_car/features/auth/presentation/bloc/send_otp_event.dart';
 import 'package:book_drive_car/features/auth/presentation/bloc/send_otp_state.dart';
@@ -9,6 +10,7 @@ import 'package:book_drive_car/features/auth/presentation/view/otp_screen.dart';
 import 'package:book_drive_car/shared/widget/app_buttons.dart';
 import 'package:book_drive_car/shared/widget/app_toast.dart';
 import 'package:book_drive_car/shared/widget/tap_scale.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -25,6 +27,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _phoneController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _obscure = true;
+  RegisterRequestEntity? _submittedRegistration;
 
   @override
   void dispose() {
@@ -47,29 +50,31 @@ class _RegisterScreenState extends State<RegisterScreen> {
       );
       return;
     }
-    context.read<SendOtpBloc>().add(
-      SendOtpSubmitted(
-        RegisterRequestEntity(
-          fullname: _nameController.text.trim(),
-          email: _emailController.text.trim(),
-          password: _passwordController.text.trim(),
-          phone: _phoneController.text.trim(),
-          cccd: '',
-          address: '',
-        ),
-      ),
+    final registration = RegisterRequestEntity(
+      fullname: _nameController.text.trim(),
+      email: _emailController.text.trim(),
+      password: _passwordController.text.trim(),
+      phone: _phoneController.text.trim(),
+      cccd: '',
+      address: '',
     );
+    _submittedRegistration = registration;
+    context.read<SendOtpBloc>().add(SendOtpSubmitted(registration));
   }
 
-  void _goToOtpScreen(BuildContext context) {
+  void _goToOtpScreen(
+    BuildContext context,
+    RegisterRequestEntity registration,
+  ) {
     Navigator.of(context).push(
       PageRouteBuilder(
         transitionDuration: const Duration(milliseconds: 420),
-        pageBuilder: (_, animation, __) => OtpScreen(
-          email: _emailController.text.trim(),
-          phone: _phoneController.text.trim(),
+        pageBuilder: (_, animation, _) => OtpScreen(
+          email: registration.email,
+          phone: registration.phone,
+          resendOtp: kDebugMode ? () => sl<SendOtp>()(registration) : null,
         ),
-        transitionsBuilder: (_, animation, __, child) {
+        transitionsBuilder: (_, animation, _, child) {
           return FadeTransition(
             opacity: animation,
             child: SlideTransition(
@@ -100,8 +105,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
       child: BlocConsumer<SendOtpBloc, SendOtpState>(
         listener: (context, state) {
           if (state is SendOtpSuccess) {
-            if (!mounted) return;
-            _goToOtpScreen(context);
+            final registration = _submittedRegistration;
+            if (!mounted || registration == null) return;
+            _submittedRegistration = null;
+            _goToOtpScreen(context, registration);
             try {
               AppToast.show(
                 context,
@@ -139,7 +146,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.border),
                           boxShadow: [
                             BoxShadow(
-                              color: isDark ? Colors.black.withValues(alpha: 0.2) : const Color(0xFF17251F).withValues(alpha: 0.04),
+                              color: isDark ? Colors.black.withValues(alpha: 0.2) : AppColors.forestInk.withValues(alpha: 0.04),
                               blurRadius: 8,
                               offset: const Offset(0, 2),
                             ),
@@ -164,7 +171,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.border),
                         boxShadow: [
                           BoxShadow(
-                            color: isDark ? Colors.black.withValues(alpha: 0.22) : const Color(0xFF17251F).withValues(alpha: 0.05),
+                            color: isDark ? Colors.black.withValues(alpha: 0.22) : AppColors.forestInk.withValues(alpha: 0.05),
                             blurRadius: 16,
                             offset: const Offset(0, 4),
                           ),

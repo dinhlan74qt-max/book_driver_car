@@ -6,14 +6,12 @@ import 'package:book_drive_car/core/theme/app_typography.dart';
 import 'package:book_drive_car/features/rental/domain/usecases/cancel_booking.dart';
 import 'package:book_drive_car/features/rental/domain/entities/rental_list_item_entity.dart';
 import 'package:book_drive_car/features/rental/domain/usecases/get_renter_bookings.dart';
-import 'package:book_drive_car/shared/widget/app_buttons.dart';
 import 'package:book_drive_car/shared/widget/app_empty_state.dart';
 import 'package:book_drive_car/shared/widget/app_shimmer.dart';
 import 'package:book_drive_car/shared/widget/app_status_badge.dart';
 import 'package:book_drive_car/shared/widget/app_toast.dart';
 import 'package:book_drive_car/shared/widget/staggered_fade_in.dart';
 import 'package:book_drive_car/shared/widget/tap_scale.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -121,11 +119,12 @@ class _RentalScreenState extends State<RentalScreen> {
         _errorMessage = _formatError(e);
       });
     } finally {
-      if (!mounted) return;
-      setState(() {
-        _initialLoading = false;
-        _refreshing = false;
-      });
+      if (mounted) {
+        setState(() {
+          _initialLoading = false;
+          _refreshing = false;
+        });
+      }
     }
   }
 
@@ -185,25 +184,6 @@ class _RentalScreenState extends State<RentalScreen> {
     }
   }
 
-  IconData _statusIcon(String status) {
-    switch (_normalizeStatus(status)) {
-      case 'RENTING':
-      case 'ONGOING':
-        return Icons.directions_car_rounded;
-      case 'PENDING':
-        return Icons.hourglass_top_rounded;
-      case 'APPROVED':
-        return Icons.verified_rounded;
-      case 'COMPLETED':
-        return Icons.check_circle_rounded;
-      case 'CANCELLED':
-      case 'REJECTED':
-        return Icons.cancel_rounded;
-      default:
-        return Icons.event_note_rounded;
-    }
-  }
-
   String _statusNote(String status) {
     switch (_normalizeStatus(status)) {
       case 'RENTING':
@@ -220,18 +200,6 @@ class _RentalScreenState extends State<RentalScreen> {
         return 'Đơn này đã được hủy. Bạn có thể đặt lại xe này hoặc chọn xe khác bất cứ lúc nào.';
       default:
         return 'Thông tin đơn thuê đang được cập nhật.';
-    }
-  }
-
-  bool _isConfirmedStatus(String status) {
-    switch (_normalizeStatus(status)) {
-      case 'APPROVED':
-      case 'RENTING':
-      case 'ONGOING':
-      case 'COMPLETED':
-        return true;
-      default:
-        return false;
     }
   }
 
@@ -351,7 +319,7 @@ class _RentalScreenState extends State<RentalScreen> {
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 itemCount: _filters.length,
-                separatorBuilder: (_, __) => const SizedBox(width: 8),
+                separatorBuilder: (_, _) => const SizedBox(width: 8),
                 itemBuilder: (context, i) {
                   final filter = _filters[i];
                   final isSelected = _selectedFilter == filter.statuses;
@@ -612,8 +580,6 @@ class _BookingDetailSheet extends StatelessWidget {
 
   DateTime get _today => DateUtils.dateOnly(DateTime.now());
 
-  DateTime get _startDate => DateUtils.dateOnly(booking.startDate);
-
   DateTime get _endDate => DateUtils.dateOnly(booking.endDate);
 
   bool get _isAfterEndDate => _today.isAfter(_endDate);
@@ -625,13 +591,6 @@ class _BookingDetailSheet extends StatelessWidget {
       return !_isAfterEndDate;
     }
     return false;
-  }
-
-  bool get _isFinal {
-    final status = booking.status.trim().toUpperCase();
-    return status == 'COMPLETED' ||
-        status == 'CANCELLED' ||
-        status == 'REJECTED';
   }
 
   String _cancelDisabledReason() {
@@ -732,125 +691,6 @@ class _BookingDetailSheet extends StatelessWidget {
     await _cancelBooking(context);
   }
 
-  Widget _buildImageCarousel() {
-    final images = booking.vehicle.imageUrls
-        .where((url) => url.trim().isNotEmpty)
-        .toList();
-
-    return StatefulBuilder(
-      builder: (context, setState) {
-        var currentIndex = 0;
-
-        return Container(
-          decoration: BoxDecoration(
-            color: AppColors.background,
-            borderRadius: BorderRadius.circular(24),
-            boxShadow: [
-              BoxShadow(
-                color: const Color(0xFF0F172A).withOpacity(0.06),
-                blurRadius: 18,
-                offset: const Offset(0, 10),
-              ),
-            ],
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: AspectRatio(
-            aspectRatio: 16 / 9,
-            child: images.isEmpty
-                ? Container(
-                    color: AppColors.background,
-                    child: const Center(
-                      child: Icon(
-                        Icons.directions_car_rounded,
-                        size: 52,
-                        color: AppColors.primary,
-                      ),
-                    ),
-                  )
-                : StatefulBuilder(
-                    builder: (context, innerSetState) {
-                      return Stack(
-                        children: [
-                          PageView.builder(
-                            itemCount: images.length,
-                            onPageChanged: (index) {
-                              currentIndex = index;
-                              innerSetState(() {});
-                            },
-                            itemBuilder: (context, index) {
-                              return Image.network(
-                                images[index],
-                                fit: BoxFit.cover,
-                                errorBuilder: (_, __, ___) => Container(
-                                  color: AppColors.background,
-                                  child: const Center(
-                                    child: Icon(
-                                      Icons.broken_image_rounded,
-                                      size: 48,
-                                      color: AppColors.textMuted,
-                                    ),
-                                  ),
-                                ),
-                              );
-                            },
-                          ),
-                          Positioned(
-                            left: 12,
-                            right: 12,
-                            bottom: 12,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 10,
-                                    vertical: 6,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: Colors.black.withOpacity(0.55),
-                                    borderRadius: BorderRadius.circular(999),
-                                  ),
-                                  child: Text(
-                                    '${currentIndex + 1}/${images.length}',
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 11.5,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                ),
-                                if (images.length > 1)
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 10,
-                                      vertical: 6,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: Colors.black.withOpacity(0.55),
-                                      borderRadius: BorderRadius.circular(999),
-                                    ),
-                                    child: const Text(
-                                      'Vuốt sang ngang để xem ảnh',
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 11,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                  ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      );
-                    },
-                  ),
-          ),
-        );
-      },
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
@@ -920,11 +760,11 @@ class _BookingDetailSheet extends StatelessWidget {
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
-                        color: AppColors.border.withOpacity(0.8),
+                        color: AppColors.border.withAlpha((255 * 0.8).round()),
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFF0F172A).withOpacity(0.03),
+                          color: AppColors.cardSubtleDark.withAlpha((255 * 0.03).round()),
                           blurRadius: 12,
                           offset: const Offset(0, 8),
                         ),
@@ -939,7 +779,7 @@ class _BookingDetailSheet extends StatelessWidget {
                               width: 40,
                               height: 40,
                               decoration: BoxDecoration(
-                                color: AppColors.primary.withOpacity(0.08),
+                                color: AppColors.primary.withAlpha((255 * 0.08).round()),
                                 borderRadius: BorderRadius.circular(14),
                               ),
                               child: const Icon(
@@ -1007,9 +847,7 @@ class _BookingDetailSheet extends StatelessWidget {
                                           vertical: 6,
                                         ),
                                         decoration: BoxDecoration(
-                                          color: AppColors.primary.withOpacity(
-                                            0.08,
-                                          ),
+                                          color: AppColors.primary.withAlpha((255 * 0.08).round()),
                                           borderRadius: BorderRadius.circular(999),
                                         ),
                                         child: Row(
@@ -1046,7 +884,7 @@ class _BookingDetailSheet extends StatelessWidget {
                 Text(
                   vehicleSubtitle,
                   style: TextStyle(
-                    color: AppColors.textSecondary.withOpacity(0.95),
+                    color: AppColors.textSecondary.withAlpha((255 * 0.95).round()),
                   ),
                 ),
                 const SizedBox(height: 20),
@@ -1078,7 +916,7 @@ class _BookingDetailSheet extends StatelessWidget {
                           vertical: 6,
                         ),
                         decoration: BoxDecoration(
-                          color: color.withOpacity(0.12),
+                          color: color.withAlpha((255 * 0.12).round()),
                           borderRadius: BorderRadius.circular(999),
                         ),
                         child: Text(
@@ -1129,8 +967,8 @@ class _BookingDetailSheet extends StatelessWidget {
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(20),
-                    color: color.withOpacity(0.08),
-                    border: Border.all(color: color.withOpacity(0.15)),
+                    color: color.withAlpha((255 * 0.08).round()),
+                    border: Border.all(color: color.withAlpha((255 * 0.15).round())),
                   ),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -1141,7 +979,7 @@ class _BookingDetailSheet extends StatelessWidget {
                         child: Text(
                           note,
                           style: TextStyle(
-                            color: color.withOpacity(0.95),
+                            color: color.withAlpha((255 * 0.95).round()),
                             height: 1.5,
                           ),
                         ),
@@ -1186,11 +1024,11 @@ class _BookingDetailSheet extends StatelessWidget {
                               ? AppColors.danger
                               : AppColors.textMuted,
                           backgroundColor: _canCancelBooking
-                              ? AppColors.danger.withOpacity(0.06)
+                              ? AppColors.danger.withAlpha((255 * 0.06).round())
                               : AppColors.background,
                           side: BorderSide(
                             color: _canCancelBooking
-                                ? AppColors.danger.withOpacity(0.35)
+                                ? AppColors.danger.withAlpha((255 * 0.35).round())
                                 : AppColors.border,
                             width: 1.4,
                           ),
@@ -1269,7 +1107,7 @@ class _BookingImageCarouselState extends State<BookingImageCarousel> {
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF0F172A).withOpacity(0.06),
+            color: AppColors.cardSubtleDark.withAlpha((255 * 0.06).round()),
             blurRadius: 18,
             offset: const Offset(0, 10),
           ),
@@ -1302,7 +1140,7 @@ class _BookingImageCarouselState extends State<BookingImageCarousel> {
                       return Image.network(
                         images[index],
                         fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => Container(
+                        errorBuilder: (_, _, _) => Container(
                           color: AppColors.background,
                           child: const Center(
                             child: Icon(
@@ -1328,7 +1166,7 @@ class _BookingImageCarouselState extends State<BookingImageCarousel> {
                             vertical: 6,
                           ),
                           decoration: BoxDecoration(
-                            color: Colors.black.withOpacity(0.55),
+                            color: Colors.black.withAlpha((255 * 0.55).round()),
                             borderRadius: BorderRadius.circular(999),
                           ),
                           child: Text(
@@ -1347,7 +1185,7 @@ class _BookingImageCarouselState extends State<BookingImageCarousel> {
                               vertical: 6,
                             ),
                             decoration: BoxDecoration(
-                              color: Colors.black.withOpacity(0.55),
+                              color: Colors.black.withAlpha((255 * 0.55).round()),
                               borderRadius: BorderRadius.circular(999),
                             ),
                             child: const Text(
@@ -1372,9 +1210,8 @@ class _BookingImageCarouselState extends State<BookingImageCarousel> {
 class _DetailRow extends StatelessWidget {
   final String label;
   final String value;
-  final Color? valueColor;
 
-  const _DetailRow({required this.label, required this.value, this.valueColor});
+  const _DetailRow({required this.label, required this.value});
 
   @override
   Widget build(BuildContext context) {
@@ -1418,75 +1255,12 @@ class _DetailRow extends StatelessWidget {
               style: TextStyle(
                 fontSize: 13.5,
                 fontWeight: FontWeight.w700,
-                color: valueColor ?? textPrimary,
+                color: textPrimary,
                 height: 1.35,
               ),
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _LuxuryBackground extends StatelessWidget {
-  const _LuxuryBackground();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFF0C1017), Color(0xFF151A24), Color(0xFFF7F8FA)],
-          stops: [0.0, 0.42, 1.0],
-        ),
-      ),
-      child: Stack(
-        children: [
-          Positioned(
-            top: -92,
-            right: -64,
-            child: _LuxuryGlow(
-              size: 230,
-              colors: [
-                AppColors.headlightAmber.withValues(alpha: 0.22),
-                Colors.transparent,
-              ],
-            ),
-          ),
-          Positioned(
-            top: 156,
-            left: -72,
-            child: _LuxuryGlow(
-              size: 180,
-              colors: [
-                AppColors.pageAccents[2].withValues(alpha: 0.18),
-                Colors.transparent,
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _LuxuryGlow extends StatelessWidget {
-  final double size;
-  final List<Color> colors;
-
-  const _LuxuryGlow({required this.size, required this.colors});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: RadialGradient(colors: colors),
       ),
     );
   }
@@ -1523,14 +1297,14 @@ class _RentalHeroCard extends StatelessWidget {
           end: Alignment.bottomRight,
           colors: isDark
               ? [
-                  const Color(0xFF06111C),
-                  const Color(0xFF0B1F33),
-                  const Color(0xFF13324F),
+                  AppColors.heroMidnight,
+                  AppColors.heroNavy,
+                  AppColors.heroBlue,
                 ]
               : [
-                  const Color(0xFF082236),
+                  AppColors.heroDeepBlue,
                   AppColors.primary,
-                  const Color(0xFF1B4F72),
+                  AppColors.primaryLight,
                 ],
         ),
         boxShadow: [
@@ -1675,97 +1449,6 @@ class _HeroStatChip extends StatelessWidget {
               fontWeight: FontWeight.w500,
             ),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class _LuxuryMessageCard extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final String description;
-  final String? actionLabel;
-  final Color? actionColor;
-  final VoidCallback? onAction;
-
-  const _LuxuryMessageCard({
-    required this.icon,
-    required this.title,
-    required this.description,
-    this.actionLabel,
-    this.actionColor,
-    this.onAction,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(22),
-      decoration: BoxDecoration(
-        color: const Color(0xFFF7F6F1),
-        borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: AppColors.border.withValues(alpha: 0.85)),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFF0F172A).withValues(alpha: 0.08),
-            blurRadius: 18,
-            offset: const Offset(0, 10),
-          ),
-        ],
-      ),
-      child: Column(
-        children: [
-          Container(
-            width: 80,
-            height: 80,
-            decoration: BoxDecoration(
-              color: (actionColor ?? AppColors.primary).withValues(alpha: 0.10),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(
-              icon,
-              color: actionColor ?? AppColors.primary,
-              size: 38,
-            ),
-          ),
-          const SizedBox(height: 16),
-          Text(
-            title,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w800,
-              color: AppColors.textPrimary,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            description,
-            textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.textSecondary, height: 1.5),
-          ),
-          if (onAction != null && actionLabel != null) ...[
-            const SizedBox(height: 18),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: onAction,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: actionColor ?? AppColors.primary,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                ),
-                child: Text(
-                  actionLabel!,
-                  style: const TextStyle(fontWeight: FontWeight.w800),
-                ),
-              ),
-            ),
-          ],
         ],
       ),
     );

@@ -56,7 +56,7 @@ class _VehicleDetailScreenState extends State<VehicleDetailScreen> {
     if (!_pageController.hasClients || _imageUrls.length <= 1) return;
 
     final int nextIndex =
-        (_currentImageIndex + delta).clamp(0, _imageUrls.length - 1) as int;
+        (_currentImageIndex + delta).clamp(0, _imageUrls.length - 1);
     if (nextIndex == _currentImageIndex) return;
 
     await _pageController.animateToPage(
@@ -346,7 +346,7 @@ class _GalleryCard extends StatelessWidget {
         border: Border.all(color: AppColors.border.withValues(alpha: 0.9)),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF0F172A).withValues(alpha: 0.08),
+            color: AppColors.cardSubtleDark.withValues(alpha: 0.08),
             blurRadius: 24,
             offset: const Offset(0, 12),
           ),
@@ -485,7 +485,7 @@ class _GalleryImage extends StatelessWidget {
         Image.network(
           imageUrl,
           fit: BoxFit.cover,
-          errorBuilder: (_, __, ___) => Container(
+          errorBuilder: (_, _, _) => Container(
             color: AppColors.background,
             alignment: Alignment.center,
             child: const Column(
@@ -635,7 +635,7 @@ class _SectionCard extends StatelessWidget {
             ? null
             : [
                 BoxShadow(
-                  color: const Color(0xFF0F172A).withValues(alpha: 0.05),
+                  color: AppColors.cardSubtleDark.withValues(alpha: 0.05),
                   blurRadius: 18,
                   offset: const Offset(0, 10),
                 ),
@@ -777,14 +777,14 @@ class _StatusBadge extends StatelessWidget {
       case 'SẴN SÀNG':
       case 'ĐÃ DUYỆT':
       case 'DA_DUYET':
-        return const Color(0xFF4ADE80);
+        return AppColors.availabilityGreen;
       case 'PENDING':
       case 'WAITING':
       case 'IN_REVIEW':
       case 'CHỜ DUYỆT':
       case 'ĐANG CHỜ DUYỆT':
       case 'CHO_DUYET':
-        return const Color(0xFFFBBF24);
+        return AppColors.availabilityAmber;
       case 'REJECTED':
       case 'DENIED':
       case 'UNAPPROVED':
@@ -793,25 +793,25 @@ class _StatusBadge extends StatelessWidget {
       case 'CHƯA ĐƯỢC DUYỆT':
       case 'TỪ CHỐI':
       case 'TU_CHOI':
-        return const Color(0xFFF87171);
+        return AppColors.availabilityRed;
       case 'RENTING':
       case 'RENTED':
       case 'BUSY':
       case 'ONGOING':
       case 'ĐANG CHO THUÊ':
       case 'ĐANG THUÊ':
-        return const Color(0xFF38BDF8);
+        return AppColors.tagTextDark;
       case 'UNAVAILABLE':
       case 'BLOCKED':
       case 'LOCKED':
       case 'INACTIVE':
       case 'TẠM ẨN':
       case 'TAM_AN':
-        return const Color(0xFF94A3B8);
+        return AppColors.textSubDark;
       default:
         final s = status.toUpperCase().trim();
         if (s.isEmpty || s == 'NULL' || s == 'UNKNOWN') {
-          return const Color(0xFFFBBF24);
+          return AppColors.availabilityAmber;
         }
         return Colors.white70;
     }

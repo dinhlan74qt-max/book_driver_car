@@ -29,7 +29,7 @@ class VehicleMediaPickerHelper {
     final hasPermission = await _permissionHelper.ensureGalleryPermission(
       context,
     );
-    if (!hasPermission) return null;
+    if (!hasPermission || !context.mounted) return null;
 
     final file = await _imagePicker.pickImage(
       source: ImageSource.gallery,
@@ -38,6 +38,7 @@ class VehicleMediaPickerHelper {
       maxHeight: 1280,
     );
 
+    if (!context.mounted) return null;
     if (file == null) {
       AppToast.show(
         context,
@@ -48,6 +49,7 @@ class VehicleMediaPickerHelper {
     }
 
     final bytes = await file.readAsBytes();
+    if (!context.mounted) return null;
     if (!cropLandscape) {
       return VehiclePickedMedia(name: file.name, bytes: bytes);
     }
@@ -57,7 +59,7 @@ class VehicleMediaPickerHelper {
       bytes: bytes,
       title: cropTitle,
     );
-    if (croppedBytes == null) return null;
+    if (!context.mounted || croppedBytes == null) return null;
 
     return VehiclePickedMedia(name: file.name, bytes: croppedBytes);
   }
@@ -70,7 +72,7 @@ class VehicleMediaPickerHelper {
     final hasPermission = await _permissionHelper.ensureCameraPermission(
       context,
     );
-    if (!hasPermission) return null;
+    if (!hasPermission || !context.mounted) return null;
 
     final file = await _imagePicker.pickImage(
       source: ImageSource.camera,
@@ -79,6 +81,7 @@ class VehicleMediaPickerHelper {
       maxHeight: 1280,
     );
 
+    if (!context.mounted) return null;
     if (file == null) {
       AppToast.show(
         context,
@@ -89,6 +92,7 @@ class VehicleMediaPickerHelper {
     }
 
     final bytes = await file.readAsBytes();
+    if (!context.mounted) return null;
     if (!cropLandscape) {
       return VehiclePickedMedia(name: file.name, bytes: bytes);
     }
@@ -98,7 +102,7 @@ class VehicleMediaPickerHelper {
       bytes: bytes,
       title: cropTitle,
     );
-    if (croppedBytes == null) return null;
+    if (!context.mounted || croppedBytes == null) return null;
 
     return VehiclePickedMedia(name: file.name, bytes: croppedBytes);
   }

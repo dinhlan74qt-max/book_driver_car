@@ -13,7 +13,7 @@ class UserModel extends UserEntity {
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
-    int _toInt(dynamic value) {
+    int toInt(dynamic value) {
       if (value is int) return value;
       if (value is String) return int.tryParse(value) ?? 0;
       if (value is num) return value.toInt();
@@ -21,7 +21,7 @@ class UserModel extends UserEntity {
     }
 
     return UserModel(
-      id: _toInt(json['id'] ?? json['userId'] ?? json['user_id']),
+      id: toInt(json['id'] ?? json['userId'] ?? json['user_id']),
       fullname: json['fullname']?.toString() ??
           json['fullName']?.toString() ??
           '',

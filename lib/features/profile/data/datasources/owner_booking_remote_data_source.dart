@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'package:book_drive_car/core/storage/user_local_storage.dart';
 import 'package:book_drive_car/features/profile/data/models/owner_booking_model.dart';
 import 'package:book_drive_car/shared/constants/api_constants.dart';
-import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http_parser/http_parser.dart';
@@ -69,7 +68,7 @@ class OwnerBookingRemoteDataSourceImpl implements OwnerBookingRemoteDataSource {
         final response = await dio.get(
           endpoint,
           options: Options(
-            headers: {if (authHeader != null) 'Authorization': authHeader},
+            headers: {'Authorization': ?authHeader},
             validateStatus: (_) => true,
           ),
         );
@@ -134,7 +133,7 @@ class OwnerBookingRemoteDataSourceImpl implements OwnerBookingRemoteDataSource {
           ),
           if (hasPdf)
             'contractPdf': MultipartFile.fromBytes(
-              contractPdfBytes!,
+              contractPdfBytes,
               filename:
                   contractPdfFileName ??
                   'owner_signed_contract_${DateTime.now().millisecondsSinceEpoch}.pdf',
@@ -151,7 +150,7 @@ class OwnerBookingRemoteDataSourceImpl implements OwnerBookingRemoteDataSource {
           endpoint,
           data: requestData,
           options: Options(
-            headers: {if (authHeader != null) 'Authorization': authHeader},
+            headers: {'Authorization': ?authHeader},
             connectTimeout: const Duration(seconds: 10),
             sendTimeout: const Duration(seconds: 20),
             receiveTimeout: const Duration(seconds: 20),
@@ -196,7 +195,7 @@ class OwnerBookingRemoteDataSourceImpl implements OwnerBookingRemoteDataSource {
               },
               options: Options(
                 headers: {
-                  if (authHeader != null) 'Authorization': authHeader,
+                  'Authorization': ?authHeader,
                   'Content-Type': 'application/json',
                 },
                 connectTimeout: const Duration(seconds: 8),
