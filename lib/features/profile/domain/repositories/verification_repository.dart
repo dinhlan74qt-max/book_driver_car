@@ -6,6 +6,6 @@ abstract class VerificationRepository {
   Future<void> updateStatus(VerificationStatus status, {String? rejectionReason});
   Future<VerificationStatus?> fetchRemoteVerificationStatus();
   Future<void> submitVerification(VerificationData data);
-  Future<VerificationData> syncVerification();
+  Future<VerificationData> syncVerification({bool requireRemote = false});
 }
 

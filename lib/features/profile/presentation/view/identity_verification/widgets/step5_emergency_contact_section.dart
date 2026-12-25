@@ -56,7 +56,7 @@ class Step5EmergencyContactSection extends StatelessWidget {
                 height: 44,
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFFE86000), Color(0xFFFF8533)],
+                    colors: [AppColors.accent, AppColors.orangeBright],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
@@ -120,7 +120,7 @@ class Step5EmergencyContactSection extends StatelessWidget {
                 child: Text(
                   'CarNow cam kết chỉ liên lạc trong tình huống khẩn cấp, cứu hộ hoặc sự kiện bất khả kháng.',
                   style: TextStyle(
-                    color: isDark ? const Color(0xFFFFB380) : const Color(0xFFC04E00),
+                    color: isDark ? AppColors.verificationOrangeLight : AppColors.verificationOrangeDark,
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                     height: 1.35,

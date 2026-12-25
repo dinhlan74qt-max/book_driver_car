@@ -5,6 +5,85 @@ import 'package:book_drive_car/core/theme/theme_controller.dart';
 /// - Chiến lược: DUAL THEME – LIGHT MODE + DARK MODE
 /// - Tinh thần: Đậm đà, Sang trọng, Hiện đại, Tương phản cao và chiều sâu sắc nét
 abstract class AppColors {
+
+  // Surfaces and gradients
+  static const Color cropBackground = Color(0xFFF2F5F9);
+  static const Color cropBorder = Color(0xFFE7EEF5);
+  static const Color forestInk = Color(0xFF17251F);
+  static const Color forestShadow = Color(0x0817251F);
+  static const Color forestSurface = Color(0xFF1B2C24);
+  static const Color sageSurface = Color(0xFFEEF0E8);
+  static const Color slateBorder = Color(0xFFCBD5E1);
+  static const Color orangeSurface = Color(0xFFFFF7ED);
+  static const Color orangeHighlight = Color(0xFFFFEDD5);
+  static const Color heroMidnight = Color(0xFF06111C);
+  static const Color heroNavy = Color(0xFF0B1F33);
+  static const Color heroBlue = Color(0xFF13324F);
+  static const Color heroDeepBlue = Color(0xFF082236);
+  static const Color detailBackgroundDark = Color(0xFF0C1017);
+  static const Color detailSurfaceDark = Color(0xFF151A24);
+  static const Color detailSurfaceLight = Color(0xFFF7F8FA);
+  static const Color profileBackgroundDark = Color(0xFF0F141B);
+  static const Color profileSurfaceDark = Color(0xFF16202B);
+  static const Color documentSurface = Color(0xFFFDFCF9);
+  static const Color photoPlaceholder = Color(0xFFF4F4F4);
+  static const Color photoGradientEnd = Color(0xFFEFF4F8);
+  static const Color priceSurface = Color(0xFFF9FAFB);
+  static const Color charcoal = Color(0xFF252525);
+  static const Color nearBlack = Color(0xFF111111);
+  static const Color navigationDark = Color(0xFF0F1115);
+
+  // Status and feedback
+  static const Color errorDeep = Color(0xFFB71C1C);
+  static const Color errorBright = Color(0xFFE53935);
+  static const Color errorSurfaceDark = Color(0xFF3B1818);
+  static const Color errorSurfaceLight = Color(0xFFFFEBEE);
+  static const Color errorLight = Color(0xFFFF8A80);
+  static const Color errorStrong = Color(0xFFC62828);
+  static const Color orangeBright = Color(0xFFFF8533);
+  static const Color ratingGold = Color(0xFFFFB800);
+  static const Color greenStrong = Color(0xFF16A34A);
+  static const Color violetStrong = Color(0xFF7C3AED);
+  static const Color statusAmber = Color(0xFFFFA000);
+  static const Color statusBlue = Color(0xFF1976D2);
+  static const Color statusRed = Color(0xFFD32F2F);
+  static const Color statusPurple = Color(0xFF7B1FA2);
+  static const Color statusGreen = Color(0xFF388E3C);
+  static const Color statusGrey = Color(0xFF757575);
+  static const Color statusOrange = Color(0xFFE65100);
+  static const Color availabilityGreen = Color(0xFF4ADE80);
+  static const Color availabilityAmber = Color(0xFFFBBF24);
+  static const Color availabilityRed = Color(0xFFF87171);
+  static const Color incomeGreen = Color(0xFF81C69A);
+  static const Color expenseRed = Color(0xFFE18B83);
+
+  // Profile accents and verification
+  static const Color blue600 = Color(0xFF2563EB);
+  static const Color violet500 = Color(0xFF8B5CF6);
+  static const Color emerald500 = Color(0xFF10B981);
+  static const Color orange600 = Color(0xFFEA580C);
+  static const Color blue500 = Color(0xFF3B82F6);
+  static const Color pink500 = Color(0xFFEC4899);
+  static const Color yellow500 = Color(0xFFEAB308);
+  static const Color cyan500 = Color(0xFF06B6D4);
+  static const Color indigo500 = Color(0xFF6366F1);
+  static const Color red500 = Color(0xFFEF4444);
+  static const Color teal500 = Color(0xFF14B8A6);
+  static const Color purple500 = Color(0xFFA855F7);
+  static const Color amber600 = Color(0xFFD97706);
+  static const Color lime500 = Color(0xFF84CC16);
+  static const Color blue900 = Color(0xFF0D47A1);
+  static const Color red800 = Color(0xFF991B1B);
+  static const Color emerald800 = Color(0xFF065F46);
+  static const Color emerald300 = Color(0xFF6EE7B7);
+  static const Color verificationBorder = Color(0xFFBACFDE);
+  static const Color verificationOrangeLight = Color(0xFFFFB380);
+  static const Color verificationOrangeDark = Color(0xFFC04E00);
+  static const Color amber50 = Color(0xFFFFFBEB);
+  static const Color amber200 = Color(0xFFFDE68A);
+  static const Color amber800 = Color(0xFF92400E);
+  static const Color verificationTrack = Color(0xFFE2E7ED);
+
   // ── Light Theme Tokens (Deep Rich Navy & Bold Amber Orange) ───────────────
   static const Color primary = Color(
     0xFF0E3A5D,

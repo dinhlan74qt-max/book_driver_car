@@ -28,7 +28,7 @@ class HomeInfoPill extends StatelessWidget {
           ),
           boxShadow: [
             BoxShadow(
-              color: isDark ? Colors.black.withValues(alpha: 0.18) : const Color(0xFF17251F).withValues(alpha: 0.04),
+              color: isDark ? Colors.black.withValues(alpha: 0.18) : AppColors.forestInk.withValues(alpha: 0.04),
               blurRadius: 10,
               offset: const Offset(0, 2),
             ),

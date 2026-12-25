@@ -59,7 +59,7 @@ class Step1BasicInfoSection extends StatelessWidget {
                 height: 44,
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFF0E3A5D), Color(0xFF1B4F72)],
+                    colors: [AppColors.primary, AppColors.primaryLight],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
@@ -105,17 +105,17 @@ class Step1BasicInfoSection extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
           decoration: BoxDecoration(
-            color: const Color(0xFF10B981).withValues(alpha: 0.08),
+            color: AppColors.emerald500.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
-              color: const Color(0xFF10B981).withValues(alpha: 0.25),
+              color: AppColors.emerald500.withValues(alpha: 0.25),
             ),
           ),
           child: Row(
             children: [
               const Icon(
                 Icons.verified_user_rounded,
-                color: Color(0xFF10B981),
+                color: AppColors.emerald500,
                 size: 18,
               ),
               const SizedBox(width: 10),
@@ -123,7 +123,7 @@ class Step1BasicInfoSection extends StatelessWidget {
                 child: Text(
                   'Thông tin của bạn được bảo mật tuyệt đối & mã hóa 256-bit theo chuẩn eKYC.',
                   style: TextStyle(
-                    color: isDark ? const Color(0xFF6EE7B7) : const Color(0xFF065F46),
+                    color: isDark ? AppColors.emerald300 : AppColors.emerald800,
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                     height: 1.3,

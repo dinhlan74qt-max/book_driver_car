@@ -216,7 +216,7 @@ class CarQueryService {
     final response = await _requestJson(
       path,
       queryParameters: {
-        if (queryParameters != null) ...queryParameters,
+        ...?queryParameters,
         'page': 1,
         'limit': 1000,
       },

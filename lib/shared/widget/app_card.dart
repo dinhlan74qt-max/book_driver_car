@@ -76,7 +76,7 @@ class AppCard extends StatelessWidget {
                 BoxShadow(
                   color: isDark
                       ? Colors.black.withValues(alpha: 0.22)
-                      : const Color(0xFF17251F).withValues(alpha: 0.05),
+                      : AppColors.forestInk.withValues(alpha: 0.05),
                   blurRadius: 16,
                   offset: const Offset(0, 4),
                 ),
@@ -106,7 +106,7 @@ class AppCard extends StatelessWidget {
           BoxShadow(
             color: isDark
                 ? Colors.black.withValues(alpha: 0.2)
-                : const Color(0xFF17251F).withValues(alpha: 0.04),
+                : AppColors.forestInk.withValues(alpha: 0.04),
             blurRadius: 14,
             offset: const Offset(0, 3),
           ),

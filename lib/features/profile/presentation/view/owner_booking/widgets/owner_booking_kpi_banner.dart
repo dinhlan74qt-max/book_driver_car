@@ -66,7 +66,7 @@ class OwnerBookingKpiBanner extends StatelessWidget {
               label: 'Ước tính thu',
               value: '${formatPrice(totalRevenue)}đ',
               icon: Icons.account_balance_wallet_rounded,
-              iconColor: isDark ? const Color(0xFF81C69A) : AppColors.success,
+              iconColor: isDark ? AppColors.incomeGreen : AppColors.success,
               labelColor: textSecondary,
               valueColor: textPrimary,
             ),

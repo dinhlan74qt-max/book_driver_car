@@ -6,7 +6,6 @@ import 'package:book_drive_car/features/home/presentation/bloc/home_cubit.dart';
 import 'package:book_drive_car/features/home/presentation/bloc/home_state.dart';
 import 'package:book_drive_car/features/home/presentation/view/car_detail/car_detail_screen.dart';
 import 'package:book_drive_car/features/home/presentation/widget/car_card.dart';
-import 'package:book_drive_car/shared/widget/app_buttons.dart';
 import 'package:book_drive_car/shared/widget/app_empty_state.dart';
 import 'package:book_drive_car/shared/widget/app_shimmer.dart';
 import 'package:flutter/material.dart';
@@ -102,8 +101,8 @@ class _CityCarsResultContentState extends State<_CityCarsResultContent> {
               return ListView.separated(
                 padding: const EdgeInsets.all(16),
                 itemCount: 4,
-                separatorBuilder: (_, __) => const SizedBox(height: 14),
-                itemBuilder: (_, __) => const AppShimmer(
+                separatorBuilder: (_, _) => const SizedBox(height: 14),
+                itemBuilder: (_, _) => const AppShimmer(
                   width: double.infinity,
                   height: 140,
                   borderRadius: 20,
@@ -232,7 +231,7 @@ class _CityCarsResultContentState extends State<_CityCarsResultContent> {
                               physics: const AlwaysScrollableScrollPhysics(),
                               padding: const EdgeInsets.fromLTRB(16, 6, 16, 24),
                               itemCount: filteredCars.length,
-                              separatorBuilder: (_, __) => const SizedBox(height: 14),
+                              separatorBuilder: (_, _) => const SizedBox(height: 14),
                               itemBuilder: (context, index) {
                                 final car = filteredCars[index];
                                 return CarCard(

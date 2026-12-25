@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:book_drive_car/shared/widget/tap_scale.dart';
 import 'package:book_drive_car/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
@@ -23,10 +21,10 @@ class VehicleRegistrationSectionTitle extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: AppColors.border.withOpacity(0.65)),
+        border: Border.all(color: AppColors.border.withAlpha((255 * 0.65).round())),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.03),
+            color: Colors.black.withAlpha((255 * 0.03).round()),
             blurRadius: 18,
             offset: const Offset(0, 8),
           ),
@@ -199,7 +197,7 @@ class VehicleRegistrationBottomSheetSelectorField<T> extends StatelessWidget {
                       Icons.keyboard_arrow_down_rounded,
                       color: enabled
                           ? AppColors.textSecondary
-                          : AppColors.textSecondary.withOpacity(0.55),
+                          : AppColors.textSecondary.withAlpha((255 * 0.55).round()),
                     ),
                   ],
                 ),
@@ -293,7 +291,7 @@ class VehicleRegistrationSelectableCheckboxTile extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
         decoration: BoxDecoration(
-          color: selected ? AppColors.primary.withOpacity(0.08) : Colors.white,
+          color: selected ? AppColors.primary.withAlpha((255 * 0.08).round()) : Colors.white,
           borderRadius: BorderRadius.circular(18),
           border: Border.all(
             color: selected ? AppColors.primary : AppColors.border,
@@ -351,7 +349,7 @@ class VehicleRegistrationUploadTile extends StatelessWidget {
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: AppColors.primary.withOpacity(0.08),
+                color: AppColors.primary.withAlpha((255 * 0.08).round()),
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Icon(icon, color: AppColors.primary),
@@ -423,14 +421,14 @@ class VehicleRegistrationStepRail extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(28),
         gradient: const LinearGradient(
-          colors: [Color(0xFFFDFCF9), Colors.white],
+          colors: [AppColors.documentSurface, Colors.white],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        border: Border.all(color: AppColors.border.withOpacity(0.6)),
+        border: Border.all(color: AppColors.border.withAlpha((255 * 0.6).round())),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.035),
+            color: Colors.black.withAlpha((255 * 0.035).round()),
             blurRadius: 24,
             offset: const Offset(0, 12),
           ),
@@ -456,12 +454,12 @@ class VehicleRegistrationStepRail extends StatelessWidget {
                               gradient: LinearGradient(
                                 colors: index <= currentStep
                                     ? [
-                                        AppColors.primary.withOpacity(0.22),
-                                        AppColors.primary.withOpacity(0.55),
+                                        AppColors.primary.withAlpha((255 * 0.22).round()),
+                                        AppColors.primary.withAlpha((255 * 0.55).round()),
                                       ]
                                     : [
-                                        AppColors.border.withOpacity(0.55),
-                                        AppColors.border.withOpacity(0.35),
+                                        AppColors.border.withAlpha((255 * 0.55).round()),
+                                        AppColors.border.withAlpha((255 * 0.35).round()),
                                       ],
                               ),
                             ),
@@ -484,12 +482,12 @@ class VehicleRegistrationStepRail extends StatelessWidget {
                               gradient: LinearGradient(
                                 colors: index < currentStep
                                     ? [
-                                        AppColors.primary.withOpacity(0.65),
+                                        AppColors.primary.withAlpha((255 * 0.65).round()),
                                         AppColors.primary,
                                       ]
                                     : [
-                                        AppColors.border.withOpacity(0.35),
-                                        AppColors.border.withOpacity(0.55),
+                                        AppColors.border.withAlpha((255 * 0.35).round()),
+                                        AppColors.border.withAlpha((255 * 0.55).round()),
                                       ],
                               ),
                             ),
@@ -566,7 +564,7 @@ class VehicleRegistrationPhotoTile extends StatelessWidget {
           border: Border.all(color: AppColors.border),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.03),
+              color: Colors.black.withAlpha((255 * 0.03).round()),
               blurRadius: 18,
               offset: const Offset(0, 10),
             ),
@@ -580,12 +578,12 @@ class VehicleRegistrationPhotoTile extends StatelessWidget {
               child: Container(
                 width: double.infinity,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF4F4F4),
+                  color: AppColors.photoPlaceholder,
                   borderRadius: BorderRadius.circular(22),
-                  border: Border.all(color: Colors.black.withOpacity(0.08)),
+                  border: Border.all(color: Colors.black.withAlpha((255 * 0.08).round())),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.03),
+                      color: Colors.black.withAlpha((255 * 0.03).round()),
                       blurRadius: 10,
                       offset: const Offset(0, 6),
                     ),
@@ -610,7 +608,7 @@ class VehicleRegistrationPhotoTile extends StatelessWidget {
                               gradient: LinearGradient(
                                 begin: Alignment.topLeft,
                                 end: Alignment.bottomRight,
-                                colors: [Color(0xFFF8FAFC), Color(0xFFEFF4F8)],
+                                colors: [AppColors.cardSubtleLight, AppColors.photoGradientEnd],
                               ),
                             ),
                           ),
@@ -618,7 +616,7 @@ class VehicleRegistrationPhotoTile extends StatelessWidget {
                             child: Transform(
                               alignment: Alignment.center,
                               transform: flipIllustrationHorizontally
-                                  ? (Matrix4.identity()..scale(-1.0, 1.0, 1.0))
+                                  ? Matrix4.diagonal3Values(-1.0, 1.0, 1.0)
                                   : Matrix4.identity(),
                               child: SvgPicture.asset(
                                 illustrationAsset,
@@ -637,7 +635,7 @@ class VehicleRegistrationPhotoTile extends StatelessWidget {
                                 vertical: 6,
                               ),
                               decoration: BoxDecoration(
-                                color: Colors.black.withOpacity(0.72),
+                                color: Colors.black.withAlpha((255 * 0.72).round()),
                                 borderRadius: BorderRadius.circular(999),
                               ),
                               child: const Text(
@@ -662,7 +660,7 @@ class VehicleRegistrationPhotoTile extends StatelessWidget {
                           vertical: 8,
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.black.withOpacity(0.82),
+                          color: Colors.black.withAlpha((255 * 0.82).round()),
                           borderRadius: BorderRadius.circular(16),
                         ),
                         child: Row(
@@ -737,14 +735,14 @@ class VehicleRegistrationDocumentUploadCard extends StatelessWidget {
       onTap: onTap,
       child: CustomPaint(
         painter: _DashedBorderPainter(
-          color: AppColors.primary.withOpacity(0.4),
+          color: AppColors.primary.withAlpha((255 * 0.4).round()),
           strokeWidth: 1.5,
           gap: 9,
         ),
         child: Container(
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
-            color: const Color(0xFFF9FAFB),
+            color: AppColors.priceSurface,
             borderRadius: BorderRadius.circular(28),
           ),
           child: Column(
@@ -886,7 +884,7 @@ class VehicleRegistrationPriceCard extends StatelessWidget {
         border: Border.all(color: AppColors.border),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.04),
+            color: Colors.black.withAlpha((255 * 0.04).round()),
             blurRadius: 18,
             offset: const Offset(0, 10),
           ),
@@ -918,7 +916,7 @@ class VehicleRegistrationPriceCard extends StatelessWidget {
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color: AppColors.primary.withOpacity(0.08),
+                  color: AppColors.primary.withAlpha((255 * 0.08).round()),
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: const Icon(
@@ -1002,20 +1000,20 @@ class _StepRailItem extends StatelessWidget {
           )
         : isCompleted
         ? const LinearGradient(
-            colors: [Color(0xFF252525), Color(0xFF111111)],
+            colors: [AppColors.charcoal, AppColors.nearBlack],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           )
         : LinearGradient(
             colors: [
-              AppColors.border.withOpacity(0.45),
-              AppColors.border.withOpacity(0.22),
+              AppColors.border.withAlpha((255 * 0.45).round()),
+              AppColors.border.withAlpha((255 * 0.22).round()),
             ],
           );
 
     final iconColor = isActive || isCompleted
         ? Colors.white
-        : AppColors.textSecondary.withOpacity(0.75);
+        : AppColors.textSecondary.withAlpha((255 * 0.75).round());
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 220),
@@ -1027,7 +1025,7 @@ class _StepRailItem extends StatelessWidget {
         boxShadow: [
           if (isActive)
             BoxShadow(
-              color: AppColors.primary.withOpacity(0.24),
+              color: AppColors.primary.withAlpha((255 * 0.24).round()),
               blurRadius: 18,
               offset: const Offset(0, 8),
             ),
@@ -1035,7 +1033,7 @@ class _StepRailItem extends StatelessWidget {
         border: Border.all(
           color: isActive
               ? Colors.transparent
-              : AppColors.border.withOpacity(0.45),
+              : AppColors.border.withAlpha((255 * 0.45).round()),
         ),
       ),
       child: Icon(icon, color: iconColor, size: 24),

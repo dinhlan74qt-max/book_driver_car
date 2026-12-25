@@ -28,10 +28,7 @@ class MyApp extends StatelessWidget {
           debugShowCheckedModeBanner: false,
           title: 'CarNow',
           locale: const Locale('vi', 'VN'),
-          supportedLocales: const [
-            Locale('vi', 'VN'),
-            Locale('en', 'US'),
-          ],
+          supportedLocales: const [Locale('vi', 'VN'), Locale('en', 'US')],
           localizationsDelegates: const [
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
@@ -40,8 +37,7 @@ class MyApp extends StatelessWidget {
           theme: AppTheme.light(),
           darkTheme: AppTheme.dark(),
           themeMode: themeController.themeMode,
-          themeAnimationDuration: const Duration(milliseconds: 380),
-          themeAnimationCurve: Curves.easeInOutCubic,
+          themeAnimationDuration: Duration.zero,
           builder: (context, child) {
             return ThemeTransitionWrapper(
               child: child ?? const SizedBox.shrink(),

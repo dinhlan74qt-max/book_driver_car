@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:book_drive_car/core/di/injection_container.dart';
 import 'package:book_drive_car/features/home/domain/repositories/booking_repository.dart';
 import 'package:book_drive_car/features/home/domain/entities/booking_request_entity.dart';
@@ -101,7 +99,6 @@ class _BookingContractScreenState extends State<BookingContractScreen> {
   }
 
   List<_ContractSection> _contractSections() {
-    final vehicleName = _vehicleName();
     final vehicleLicensePlate =
         widget.car.licensePlate?.trim().isNotEmpty == true
         ? widget.car.licensePlate!
@@ -397,12 +394,6 @@ class _BookingContractScreenState extends State<BookingContractScreen> {
         ],
       ),
     ];
-  }
-
-  List<Widget> _buildContractWidgets() {
-    return _contractSections()
-        .map((section) => _FlutterContractSectionView(section: section))
-        .toList();
   }
 
   List<pw.Widget> _buildPdfSections() {

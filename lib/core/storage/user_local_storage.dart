@@ -1,8 +1,9 @@
 import 'dart:convert';
+import 'package:book_drive_car/core/storage/secure_record.dart';
+import 'package:synchronized/synchronized.dart';
 import 'package:book_drive_car/features/auth/domain/entities/user_entity.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
 
 @lazySingleton
 class UserLocalStorage {
@@ -30,10 +31,40 @@ class UserLocalStorage {
     required String tokenType,
     required UserEntity user,
   }) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_token, token);
-    await prefs.setString(_tokenType, tokenType);
-    await prefs.setString(_user, jsonEncode(_userToMap(user)));
+    await _sessionLock.synchronized(
+      () => _session.write(
+        jsonEncode({
+          _token: token,
+          _tokenType: tokenType,
+          _user: _userToMap(user),
+        }),
+      ),
+    );
+  }
+
+  static final _sessionLock = Lock();
+  static final _session = SecureRecord('session_v1', [
+    _token,
+    _tokenType,
+    _user,
+  ]);
+
+  Future<Map<String, dynamic>?> _readSession() async {
+    final raw = await _session.read((prefs) {
+      final token = prefs.getString(_token);
+      final user = prefs.getString(_user);
+      if (token == null || token.isEmpty || user == null) return null;
+      try {
+        return jsonEncode({
+          _token: token,
+          _tokenType: prefs.getString(_tokenType) ?? 'Bearer',
+          _user: jsonDecode(user),
+        });
+      } on FormatException {
+        return null;
+      }
+    });
+    return raw == null ? null : jsonDecode(raw) as Map<String, dynamic>;
   }
 
   Future<void> markWelcomeSeen() async {
@@ -47,37 +78,30 @@ class UserLocalStorage {
   }
 
   /// Lấy token hiện tại (dùng để gắn vào header Authorization khi gọi API khác)
-  Future<String?> getToken() async {
-    final prefs = await SharedPreferences.getInstance();
-    return prefs.getString(_token);
-  }
+  Future<String?> getToken() async => (await _readSession())?[_token];
 
-  Future<String?> getTokenType() async {
-    final prefs = await SharedPreferences.getInstance();
-    return prefs.getString(_tokenType);
-  }
+  Future<String?> getTokenType() async => (await _readSession())?[_tokenType];
 
   Future<String?> getAuthHeader() async {
-    final token = await getToken();
-    final tokenType = await getTokenType();
-    if (token == null || tokenType == null) return null;
-    final normalizedType = tokenType.trim().isEmpty ? 'Bearer' : tokenType.trim();
-    return "$normalizedType $token"; // ví dụ: "Bearer eyJhbGciOi..."
+    final session = await _readSession();
+    final token = session?[_token] as String?;
+    if (token == null || token.isEmpty) return null;
+    final type = (session?[_tokenType] as String?)?.trim();
+    return "${type == null || type.isEmpty ? 'Bearer' : type} $token";
   }
 
-  /// Lấy toàn bộ thông tin user đã lưu (null nếu chưa đăng nhập)
   Future<UserEntity?> getUser() async {
-    final prefs = await SharedPreferences.getInstance();
-    final raw = prefs.getString(_user);
-    if (raw == null) return null;
-    return _userFromMap(jsonDecode(raw) as Map<String, dynamic>);
+    final user = (await _readSession())?[_user];
+    return user == null ? null : _userFromMap(user);
   }
 
-  /// Kiểm tra nhanh xem đã đăng nhập chưa (dùng ở SplashScreen để quyết định
-  /// điều hướng vào HomeScreen hay LoginScreen)
   Future<bool> isLoggedIn() async {
-    final token = await getToken();
-    return token != null && token.isNotEmpty;
+    try {
+      return (await getToken())?.isNotEmpty ?? false;
+    } on Exception {
+      // Storage may be unavailable after device restore. Keep login accessible.
+      return false;
+    }
   }
 
   /// Cập nhật một phần thông tin user (ví dụ sau khi user sửa profile,
@@ -88,14 +112,16 @@ class UserLocalStorage {
     String? cccd,
     String? address,
     String? avatar,
-  }) async {
-    final current = await getUser();
-    if (current == null) return; // chưa đăng nhập thì không có gì để sửa
+  }) => _sessionLock.synchronized(() async {
+    final session = await _readSession();
+    if (session == null) return;
+    final current = _userFromMap(session[_user]);
 
     final updated = UserEntity(
       id: current.id,
       fullname: fullname ?? current.fullname,
-      email: current.email, // email không cho sửa qua hàm này (thường phải xác thực riêng)
+      email: current
+          .email, // email không cho sửa qua hàm này (thường phải xác thực riêng)
       phone: phone ?? current.phone,
       cccd: cccd ?? current.cccd,
       address: address ?? current.address,
@@ -103,21 +129,14 @@ class UserLocalStorage {
       role: current.role,
     );
 
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_user, jsonEncode(_userToMap(updated)));
-  }
+    session[_user] = _userToMap(updated);
+    await _session.write(jsonEncode(session));
+  });
 
-  /// Xóa toàn bộ session (dùng khi Logout)
-  Future<void> clear() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.remove(_token);
-    await prefs.remove(_tokenType);
-    await prefs.remove(_user);
-  }
-
-  //////////////////// Helper convert UserEntity <-> Map ////////////////////
-  // SharedPreferences chỉ lưu được String/int/bool/double/List<String>,
-  // không lưu trực tiếp được object, nên phải convert qua Map rồi jsonEncode.
+  Future<void> clear() => _sessionLock.synchronized(() async {
+    await SecureRecord.kyc.clear();
+    await _session.clear();
+  });
 
   Map<String, dynamic> _userToMap(UserEntity user) {
     return {

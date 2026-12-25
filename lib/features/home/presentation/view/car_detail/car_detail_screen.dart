@@ -357,7 +357,6 @@ class _CarDetailScreenState extends State<CarDetailScreen> {
     final primaryColor = AppColors.getPrimary(isDark);
     final textPrimary = AppColors.getTextPrimary(isDark);
     final textSecondary = AppColors.getTextSecondary(isDark);
-    final textMuted = AppColors.getTextMuted(isDark);
     final surfaceSubtle = AppColors.getSurfaceSubtle(isDark);
     final tagBg = AppColors.getTagBg(isDark);
     final tagText = AppColors.getTagText(isDark);

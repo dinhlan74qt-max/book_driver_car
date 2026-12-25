@@ -65,7 +65,7 @@ class VerificationStepIndicator extends StatelessWidget {
           Container(
             height: 3,
             width: double.infinity,
-            color: isDark ? AppColors.darkBorder : const Color(0xFFE2E7ED),
+            color: isDark ? AppColors.darkBorder : AppColors.verificationTrack,
             child: FractionallySizedBox(
               alignment: Alignment.centerLeft,
               widthFactor: progress.clamp(0.0, 1.0),
@@ -105,7 +105,7 @@ class VerificationStepIndicator extends StatelessWidget {
                       decoration: BoxDecoration(
                         gradient: isActive
                             ? LinearGradient(
-                                colors: [primaryColor, const Color(0xFF1B4F72)],
+                                colors: [primaryColor, AppColors.primaryLight],
                                 begin: Alignment.topLeft,
                                 end: Alignment.bottomRight,
                               )
@@ -113,14 +113,14 @@ class VerificationStepIndicator extends StatelessWidget {
                         color: isActive
                             ? null
                             : (isDone
-                                ? const Color(0xFF10B981).withValues(alpha: 0.12)
+                                ? AppColors.emerald500.withValues(alpha: 0.12)
                                 : unselectedBg),
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(
                           color: isActive
                               ? primaryColor
                               : (isDone
-                                  ? const Color(0xFF10B981).withValues(alpha: 0.3)
+                                  ? AppColors.emerald500.withValues(alpha: 0.3)
                                   : borderColor),
                           width: isActive ? 1.2 : 1,
                         ),
@@ -140,7 +140,7 @@ class VerificationStepIndicator extends StatelessWidget {
                           if (isDone) ...[
                             const Icon(
                               Icons.check_circle_rounded,
-                              color: Color(0xFF10B981),
+                              color: AppColors.emerald500,
                               size: 15,
                             ),
                             const SizedBox(width: 6),
@@ -161,7 +161,7 @@ class VerificationStepIndicator extends StatelessWidget {
                               fontSize: 12,
                               color: isActive
                                   ? Colors.white
-                                  : (isDone ? const Color(0xFF10B981) : textPrimary),
+                                  : (isDone ? AppColors.emerald500 : textPrimary),
                             ),
                           ),
                         ],

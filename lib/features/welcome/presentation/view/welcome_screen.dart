@@ -12,8 +12,8 @@ class WelcomeScreen extends StatelessWidget {
   PageRouteBuilder<void> _routeTo(Widget page) {
     return PageRouteBuilder(
       transitionDuration: const Duration(milliseconds: 400),
-      pageBuilder: (_, animation, __) => page,
-      transitionsBuilder: (_, animation, __, child) {
+      pageBuilder: (_, animation, _) => page,
+      transitionsBuilder: (_, animation, _, child) {
         return FadeTransition(
           opacity: animation,
           child: SlideTransition(
@@ -119,14 +119,14 @@ class WelcomeScreen extends StatelessWidget {
                       end: Alignment.bottomRight,
                       colors: isDark
                           ? const [
-                              Color(0xFF06111C),
-                              Color(0xFF0B1F33),
-                              Color(0xFF13324F),
+                              AppColors.heroMidnight,
+                              AppColors.heroNavy,
+                              AppColors.heroBlue,
                             ]
                           : const [
-                              Color(0xFF082236),
+                              AppColors.heroDeepBlue,
                               AppColors.primary,
-                              Color(0xFF1B4F72),
+                              AppColors.primaryLight,
                             ],
                     ),
                     border: Border.all(
@@ -298,7 +298,7 @@ class _FeaturePill extends StatelessWidget {
           ),
           boxShadow: [
             BoxShadow(
-              color: isDark ? Colors.black.withValues(alpha: 0.15) : const Color(0xFF17251F).withValues(alpha: 0.04),
+              color: isDark ? Colors.black.withValues(alpha: 0.15) : AppColors.forestInk.withValues(alpha: 0.04),
               blurRadius: 10,
               offset: const Offset(0, 2),
             ),

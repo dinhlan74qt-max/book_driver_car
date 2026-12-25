@@ -28,7 +28,7 @@ class WalletRemoteDataSourceImpl implements WalletRemoteDataSource {
   Future<Options> _authOptions() async {
     final authHeader = await userLocalStorage.getAuthHeader();
     return Options(
-      headers: {if (authHeader != null) 'Authorization': authHeader},
+      headers: {'Authorization': ?authHeader},
       validateStatus: (_) => true,
     );
   }
@@ -73,7 +73,7 @@ class WalletRemoteDataSourceImpl implements WalletRemoteDataSource {
 
       final message = _extractErrorMessage(
         data,
-        fallback: 'Lay thong tin vi that bai',
+        fallback: 'Lấy thông tin ví thất bại',
       );
       debugPrint(
         '[WalletRemoteDataSource][getMyWallet] HTTP ${response.statusCode}: $message',
@@ -99,59 +99,33 @@ class WalletRemoteDataSourceImpl implements WalletRemoteDataSource {
 
   @override
   Future<DepositResultModel> deposit(int amount) async {
-    try {
-      final authHeader = await userLocalStorage.getAuthHeader();
-      if (authHeader == null || authHeader.trim().isEmpty) {
-        throw Exception(
-          'Chua co thong tin dang nhap hop le. Vui long dang nhap lai.',
-        );
-      }
-
-      final response = await dio.post(
-        ApiConstants.deposits,
-        data: {"amount": amount},
-        options: await _authOptions(),
-      );
-
-      final data = response.data;
-      if (response.statusCode == 200 || response.statusCode == 201) {
-        final raw = data is Map<String, dynamic>
-            ? (data["data"] ?? data)
-            : data;
-        if (raw is Map<String, dynamic>) {
-          return DepositResultModel.fromJson(raw);
-        }
-        throw Exception('Kết quả nạp tiền không hợp lệ');
-      }
-
-      final message = _extractErrorMessage(
-        data,
-        fallback: 'Nap tien that bai (${response.statusCode})',
-      );
-      debugPrint(
-        '[WalletRemoteDataSource][deposit] HTTP ${response.statusCode}: $message',
-      );
-      debugPrint(
-        '[WalletRemoteDataSource][deposit] authorization = ${authHeader.split(' ').first}',
-      );
-      debugPrint('[WalletRemoteDataSource][deposit] request.amount = $amount');
-      debugPrint('[WalletRemoteDataSource][deposit] response.data = $data');
-      throw Exception(message);
-    } on DioException catch (e) {
-      debugPrint(
-        '[WalletRemoteDataSource][deposit] DioException: ${e.message}',
-      );
-      debugPrint(
-        '[WalletRemoteDataSource][deposit] statusCode = ${e.response?.statusCode}',
-      );
-      debugPrint(
-        '[WalletRemoteDataSource][deposit] response.data = ${e.response?.data}',
-      );
-      rethrow;
-    } catch (e) {
-      debugPrint('[WalletRemoteDataSource][deposit] Error: $e');
-      rethrow;
+    final options = await _authOptions();
+    if (options.headers?['Authorization'] == null) {
+      throw Exception('Vui lòng đăng nhập lại để nạp tiền.');
     }
+
+    final response = await dio.post(
+      ApiConstants.deposits,
+      data: {"amount": amount},
+      options: options,
+    );
+
+    final data = response.data;
+    if (response.statusCode == 200 || response.statusCode == 201) {
+      final raw = data is Map<String, dynamic>
+          ? (data["data"] ?? data)
+          : data;
+      if (raw is Map<String, dynamic>) {
+        return DepositResultModel.fromJson(raw);
+      }
+      throw Exception('Kết quả nạp tiền không hợp lệ');
+    }
+
+    final message = _extractErrorMessage(
+      data,
+      fallback: 'Nạp tiền thất bại (${response.statusCode})',
+    );
+    throw Exception(message);
   }
 
   @override
@@ -185,7 +159,7 @@ class WalletRemoteDataSourceImpl implements WalletRemoteDataSource {
 
       final message = _extractErrorMessage(
         data,
-        fallback: 'KhÃ´ng thá»ƒ táº£i lá»‹ch sá»­ giao dá»‹ch',
+        fallback: 'Không thể tải lịch sử giao dịch',
       );
       debugPrint(
         '[WalletRemoteDataSource][getMyWalletHistory] HTTP ${response.statusCode}: $message',
@@ -240,12 +214,12 @@ class WalletRemoteDataSourceImpl implements WalletRemoteDataSource {
             return message;
           }
         }
-        return 'T?o l?nh rút ti?n thành công';
+        return 'Tạo lệnh rút tiền thành công';
       }
 
       final message = _extractErrorMessage(
         data,
-        fallback: 'Rút ti?n th?t b?i (${response.statusCode})',
+        fallback: 'Rút tiền thất bại (${response.statusCode})',
       );
       debugPrint(
         '[WalletRemoteDataSource][withdraw] HTTP ${response.statusCode}: $message',
@@ -254,7 +228,7 @@ class WalletRemoteDataSourceImpl implements WalletRemoteDataSource {
       throw Exception(message);
     } on TimeoutException catch (e) {
       debugPrint('[WalletRemoteDataSource][withdraw] TimeoutException: $e');
-      throw Exception('Yeu cau rut tien qua lau. Vui long thu lai.');
+      throw Exception('Yêu cầu rút tiền quá lâu. Vui lòng thử lại.');
     } on DioException catch (e) {
       debugPrint('[WalletRemoteDataSource][withdraw] DioException: ${e.message}');
       debugPrint('[WalletRemoteDataSource][withdraw] statusCode = ${e.response?.statusCode}');
@@ -262,7 +236,7 @@ class WalletRemoteDataSourceImpl implements WalletRemoteDataSource {
       throw Exception(
         _extractErrorMessage(
           e.response?.data,
-          fallback: 'Khong the tao lenh rut tien',
+          fallback: 'Không thể tạo lệnh rút tiền',
         ),
       );
     } catch (e) {

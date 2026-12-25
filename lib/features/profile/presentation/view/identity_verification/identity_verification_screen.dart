@@ -342,13 +342,13 @@ class _IdentityVerificationScreenState extends State<IdentityVerificationScreen>
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF10B981).withValues(alpha: 0.12),
+                    color: AppColors.emerald500.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: const Text(
                     'eKYC',
                     style: TextStyle(
-                      color: Color(0xFF10B981),
+                      color: AppColors.emerald500,
                       fontSize: 10,
                       fontWeight: FontWeight.w800,
                     ),
@@ -386,13 +386,13 @@ class _IdentityVerificationScreenState extends State<IdentityVerificationScreen>
                 Icon(
                   Icons.shield_outlined,
                   size: 13,
-                  color: Color(0xFF10B981),
+                  color: AppColors.emerald500,
                 ),
                 SizedBox(width: 4),
                 Text(
                   'Bảo mật',
                   style: TextStyle(
-                    color: Color(0xFF10B981),
+                    color: AppColors.emerald500,
                     fontSize: 10.5,
                     fontWeight: FontWeight.w700,
                   ),
@@ -544,9 +544,9 @@ class _IdentityVerificationScreenState extends State<IdentityVerificationScreen>
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0xFF1976D2).withValues(alpha: 0.1),
+        color: AppColors.statusBlue.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFF1976D2).withValues(alpha: 0.3)),
+        border: Border.all(color: AppColors.statusBlue.withValues(alpha: 0.3)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -554,7 +554,7 @@ class _IdentityVerificationScreenState extends State<IdentityVerificationScreen>
           Container(
             padding: const EdgeInsets.all(8),
             decoration: const BoxDecoration(
-              color: Color(0xFF1976D2),
+              color: AppColors.statusBlue,
               shape: BoxShape.circle,
             ),
             child: const Icon(
@@ -573,7 +573,7 @@ class _IdentityVerificationScreenState extends State<IdentityVerificationScreen>
                   style: TextStyle(
                     fontWeight: FontWeight.w800,
                     fontSize: 14,
-                    color: Color(0xFF1976D2),
+                    color: AppColors.statusBlue,
                   ),
                 ),
                 const SizedBox(height: 3),
@@ -581,7 +581,7 @@ class _IdentityVerificationScreenState extends State<IdentityVerificationScreen>
                   'Hồ sơ của bạn đang được ban quản trị thẩm định. Bạn chỉ có quyền xem lại thông tin đã gửi và không thể chỉnh sửa lúc này.',
                   style: TextStyle(
                     fontSize: 12,
-                    color: isDark ? Colors.white70 : const Color(0xFF0D47A1),
+                    color: isDark ? Colors.white70 : AppColors.blue900,
                     height: 1.4,
                   ),
                 ),
@@ -636,7 +636,7 @@ class _IdentityVerificationScreenState extends State<IdentityVerificationScreen>
                       'Giấy tờ hoặc thông tin chưa hợp lệ. Vui lòng cập nhật lại và gửi xét duyệt lại.',
                   style: TextStyle(
                     fontSize: 12,
-                    color: isDark ? Colors.white70 : const Color(0xFF991B1B),
+                    color: isDark ? Colors.white70 : AppColors.red800,
                     height: 1.4,
                   ),
                 ),
@@ -653,19 +653,19 @@ class _IdentityVerificationScreenState extends State<IdentityVerificationScreen>
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0xFF10B981).withValues(alpha: 0.1),
+        color: AppColors.emerald500.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFF10B981).withValues(alpha: 0.3)),
+        border: Border.all(color: AppColors.emerald500.withValues(alpha: 0.3)),
       ),
       child: const Row(
         children: [
-          Icon(Icons.verified_rounded, color: Color(0xFF10B981), size: 22),
+          Icon(Icons.verified_rounded, color: AppColors.emerald500, size: 22),
           SizedBox(width: 10),
           Expanded(
             child: Text(
               'Hồ sơ của bạn đã được chứng thực eKYC thành công!',
               style: TextStyle(
-                color: Color(0xFF065F46),
+                color: AppColors.emerald800,
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
               ),

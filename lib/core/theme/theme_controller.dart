@@ -41,9 +41,12 @@ class ThemeController extends ChangeNotifier {
 
   Future<void> setThemeMode(ThemeMode mode, {Offset? origin}) async {
     if (_themeMode == mode) return;
+    final wasDark = isDarkMode;
     _themeMode = mode;
-    lastTransitionOrigin = origin;
-    transitionTrigger.value++;
+    if (wasDark != isDarkMode) {
+      lastTransitionOrigin = origin;
+      transitionTrigger.value++;
+    }
 
     notifyListeners();
 

@@ -53,7 +53,7 @@ class Step4SelfieSection extends StatelessWidget {
                 height: 44,
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFF0E3A5D), Color(0xFF10B981)],
+                    colors: [AppColors.primary, AppColors.emerald500],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
@@ -101,12 +101,12 @@ class Step4SelfieSection extends StatelessWidget {
           decoration: BoxDecoration(
             color: isDark
                 ? AppColors.darkPrimary.withValues(alpha: 0.12)
-                : const Color(0xFFDCEAF5),
+                : AppColors.primaryContainer,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: isDark
                   ? AppColors.darkPrimary.withValues(alpha: 0.25)
-                  : const Color(0xFFBACFDE),
+                  : AppColors.verificationBorder,
             ),
           ),
           child: Row(
@@ -114,7 +114,7 @@ class Step4SelfieSection extends StatelessWidget {
             children: [
               const Icon(
                 Icons.center_focus_strong_rounded,
-                color: Color(0xFF0E3A5D),
+                color: AppColors.primary,
                 size: 20,
               ),
               const SizedBox(width: 10),
@@ -125,7 +125,7 @@ class Step4SelfieSection extends StatelessWidget {
                     Text(
                       'Hướng dẫn chụp chân dung:',
                       style: TextStyle(
-                        color: isDark ? Colors.white : const Color(0xFF0E3A5D),
+                        color: isDark ? Colors.white : AppColors.primary,
                         fontWeight: FontWeight.w700,
                         fontSize: 13,
                       ),
@@ -136,7 +136,7 @@ class Step4SelfieSection extends StatelessWidget {
                       '• Không đeo khẩu trang, mũ hoặc kính râm tối màu.\n'
                       '• Đảm bảo không gian đủ ánh sáng, không bị ngược sáng.',
                       style: TextStyle(
-                        color: isDark ? Colors.white70 : const Color(0xFF1B4F72),
+                        color: isDark ? Colors.white70 : AppColors.primaryLight,
                         fontSize: 12,
                         height: 1.45,
                         fontWeight: FontWeight.w500,
@@ -165,14 +165,14 @@ class Step4SelfieSection extends StatelessWidget {
                     shape: BoxShape.circle,
                     border: Border.all(
                       color: hasSelfie
-                          ? const Color(0xFF10B981)
+                          ? AppColors.emerald500
                           : AppColors.primary,
                       width: hasSelfie ? 3 : 2,
                     ),
                     boxShadow: [
                       BoxShadow(
                         color: (hasSelfie
-                                ? const Color(0xFF10B981)
+                                ? AppColors.emerald500
                                 : AppColors.primary)
                             .withValues(alpha: 0.25),
                         blurRadius: 18,
@@ -221,14 +221,14 @@ class Step4SelfieSection extends StatelessWidget {
                   children: [
                     const Icon(
                       Icons.check_circle_rounded,
-                      color: Color(0xFF10B981),
+                      color: AppColors.emerald500,
                       size: 18,
                     ),
                     const SizedBox(width: 6),
                     Text(
                       'Ảnh chân dung hợp lệ',
                       style: TextStyle(
-                        color: const Color(0xFF10B981),
+                        color: AppColors.emerald500,
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
                       ),

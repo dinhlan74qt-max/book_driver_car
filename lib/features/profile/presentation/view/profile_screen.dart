@@ -14,7 +14,6 @@ import 'package:book_drive_car/features/welcome/presentation/view/welcome_screen
 import 'package:book_drive_car/core/theme/app_typography.dart';
 import 'package:book_drive_car/core/theme/theme_controller.dart';
 import 'package:book_drive_car/shared/widget/app_buttons.dart';
-import 'package:book_drive_car/shared/widget/app_status_badge.dart';
 import 'package:book_drive_car/shared/widget/app_toast.dart';
 import 'package:book_drive_car/shared/widget/tap_scale.dart';
 import 'package:flutter/material.dart';
@@ -29,33 +28,33 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen> {
   final List<_AvatarPreset> _avatarPresets = const [
-    _AvatarPreset(icon: Icons.person_rounded, color: Color(0xFF2563EB)),
-    _AvatarPreset(icon: Icons.face_rounded, color: Color(0xFFF59E0B)),
+    _AvatarPreset(icon: Icons.person_rounded, color: AppColors.blue600),
+    _AvatarPreset(icon: Icons.face_rounded, color: AppColors.darkWarning),
     _AvatarPreset(
       icon: Icons.directions_car_filled_rounded,
-      color: Color(0xFF0284C7),
+      color: AppColors.tagTextLight,
     ),
     _AvatarPreset(
       icon: Icons.sports_motorsports_rounded,
-      color: Color(0xFF8B5CF6),
+      color: AppColors.violet500,
     ),
-    _AvatarPreset(icon: Icons.electric_car_rounded, color: Color(0xFF10B981)),
-    _AvatarPreset(icon: Icons.stars_rounded, color: Color(0xFFEA580C)),
-    _AvatarPreset(icon: Icons.shield_rounded, color: Color(0xFF3B82F6)),
-    _AvatarPreset(icon: Icons.rocket_launch_rounded, color: Color(0xFFEC4899)),
+    _AvatarPreset(icon: Icons.electric_car_rounded, color: AppColors.emerald500),
+    _AvatarPreset(icon: Icons.stars_rounded, color: AppColors.orange600),
+    _AvatarPreset(icon: Icons.shield_rounded, color: AppColors.blue500),
+    _AvatarPreset(icon: Icons.rocket_launch_rounded, color: AppColors.pink500),
     _AvatarPreset(
       icon: Icons.workspace_premium_rounded,
-      color: Color(0xFFEAB308),
+      color: AppColors.yellow500,
     ),
-    _AvatarPreset(icon: Icons.smart_toy_rounded, color: Color(0xFF06B6D4)),
-    _AvatarPreset(icon: Icons.flight_takeoff_rounded, color: Color(0xFF6366F1)),
-    _AvatarPreset(icon: Icons.bolt_rounded, color: Color(0xFFEF4444)),
-    _AvatarPreset(icon: Icons.spa_rounded, color: Color(0xFF14B8A6)),
-    _AvatarPreset(icon: Icons.diamond_rounded, color: Color(0xFFA855F7)),
-    _AvatarPreset(icon: Icons.military_tech_rounded, color: Color(0xFFD97706)),
+    _AvatarPreset(icon: Icons.smart_toy_rounded, color: AppColors.cyan500),
+    _AvatarPreset(icon: Icons.flight_takeoff_rounded, color: AppColors.indigo500),
+    _AvatarPreset(icon: Icons.bolt_rounded, color: AppColors.red500),
+    _AvatarPreset(icon: Icons.spa_rounded, color: AppColors.teal500),
+    _AvatarPreset(icon: Icons.diamond_rounded, color: AppColors.purple500),
+    _AvatarPreset(icon: Icons.military_tech_rounded, color: AppColors.amber600),
     _AvatarPreset(
       icon: Icons.sentiment_very_satisfied_rounded,
-      color: Color(0xFF84CC16),
+      color: AppColors.lime500,
     ),
   ];
 
@@ -366,23 +365,26 @@ class _ProfileScreenState extends State<ProfileScreen> {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
+      sheetAnimationStyle: MediaQuery.disableAnimationsOf(context)
+          ? AnimationStyle.noAnimation
+          : const AnimationStyle(reverseDuration: Duration(milliseconds: 160)),
       builder: (ctx) {
         final currentMode = themeController.themeMode;
 
-        void onSelectTheme(ThemeMode mode, BuildContext tileCtx) async {
-          Offset? tapPos;
-          try {
-            final renderBox = tileCtx.findRenderObject() as RenderBox?;
-            if (renderBox != null && renderBox.hasSize) {
-              tapPos =
-                  renderBox.localToGlobal(renderBox.size.center(Offset.zero));
-            }
-          } catch (_) {}
+        Future<void> onSelectTheme(ThemeMode mode, BuildContext tileCtx) async {
+          final route = ModalRoute.of(ctx);
+          if (route == null || !route.isCurrent) return;
+          final box = tileCtx.findRenderObject();
+          final origin = box is RenderBox && box.hasSize
+              ? box.localToGlobal(box.size.center(Offset.zero))
+              : null;
 
           Navigator.of(ctx).pop();
-          // Delay nhỏ để bottom sheet đóng mượt mà trước khi kích hoạt hiệu ứng ripple
-          await Future.delayed(const Duration(milliseconds: 140));
-          themeController.setThemeMode(mode, origin: tapPos);
+          if (mode == currentMode) return;
+
+          await route.completed;
+          if (!mounted) return;
+          await themeController.setThemeMode(mode, origin: origin);
         }
 
         return _BottomSheetShell(
@@ -510,8 +512,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
     Navigator.of(context).pushAndRemoveUntil(
       PageRouteBuilder(
         transitionDuration: const Duration(milliseconds: 450),
-        pageBuilder: (_, animation, __) => const WelcomeScreen(),
-        transitionsBuilder: (_, animation, __, child) =>
+        pageBuilder: (_, animation, _) => const WelcomeScreen(),
+        transitionsBuilder: (_, animation, _, child) =>
             FadeTransition(opacity: animation, child: child),
       ),
       (_) => false,
@@ -525,7 +527,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final borderColor = AppColors.getBorder(context);
     final bgColor = AppColors.getBackground(context);
     final textPrimary = AppColors.getTextPrimary(context);
-    final textSecondary = AppColors.getTextSecondary(context);
     final textTertiary = AppColors.getTextMuted(context);
 
     final safeIndex =
@@ -602,7 +603,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   subtitle: 'Các mẫu xe bạn đã lưu và quan tâm',
                   trailing: AnimatedBuilder(
                     animation: FavoriteManager.instance,
-                    builder: (_, __) {
+                    builder: (_, _) {
                       final count = FavoriteManager.instance.favorites.length;
                       if (count == 0) return const SizedBox.shrink();
                       return Container(
@@ -983,68 +984,6 @@ class _MenuActionItem extends StatelessWidget {
   }
 }
 
-class _ProfileBackground extends StatelessWidget {
-  const _ProfileBackground();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFFF7F8FA), Color(0xFFF3F4F7), Color(0xFFF7F8FA)],
-        ),
-      ),
-      child: Stack(
-        children: [
-          Positioned(
-            top: -90,
-            right: -60,
-            child: _GlowOrb(
-              size: 220,
-              colors: [
-                AppColors.primary.withValues(alpha: 0.10),
-                Colors.transparent,
-              ],
-            ),
-          ),
-          Positioned(
-            top: 180,
-            left: -80,
-            child: _GlowOrb(
-              size: 180,
-              colors: [
-                AppColors.accent.withValues(alpha: 0.08),
-                Colors.transparent,
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _GlowOrb extends StatelessWidget {
-  final double size;
-  final List<Color> colors;
-
-  const _GlowOrb({required this.size, required this.colors});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: RadialGradient(colors: colors),
-      ),
-    );
-  }
-}
-
 class _ProfileHero extends StatelessWidget {
   final _AvatarPreset preset;
   final String userName;
@@ -1074,14 +1013,14 @@ class _ProfileHero extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            const Color(0xFF0F141B),
-            const Color(0xFF16202B),
+            AppColors.profileBackgroundDark,
+            AppColors.profileSurfaceDark,
             AppColors.primary.withValues(alpha: 0.95),
           ],
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF0F172A).withValues(alpha: 0.20),
+            color: AppColors.cardSubtleDark.withValues(alpha: 0.20),
             blurRadius: 26,
             offset: const Offset(0, 16),
           ),
@@ -1232,7 +1171,6 @@ class _BottomSheetShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     final surfaceColor = AppColors.getSurface(context);
     final borderColor = AppColors.getBorder(context);
     final textPrimary = AppColors.getTextPrimary(context);
@@ -1328,127 +1266,6 @@ class _AvatarPreset {
   const _AvatarPreset({required this.icon, required this.color});
 }
 
-class _SectionTitle extends StatelessWidget {
-  final String title;
-  final String subtitle;
-
-  const _SectionTitle({required this.title, required this.subtitle});
-
-  @override
-  Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final textPrimary = AppColors.getTextPrimary(context);
-    final textSecondary = AppColors.getTextSecondary(context);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          title,
-          style: TextStyle(
-            fontSize: 17,
-            fontWeight: FontWeight.w800,
-            color: textPrimary,
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(subtitle, style: TextStyle(color: textSecondary, height: 1.45)),
-      ],
-    );
-  }
-}
-
-class _ActionTile extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final bool danger;
-  final VoidCallback onTap;
-
-  const _ActionTile({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.onTap,
-    this.danger = false,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final cardBg = AppColors.getSurface(context);
-    final borderColor = AppColors.getBorder(context);
-    final textPrimary = AppColors.getTextPrimary(context);
-    final textSecondary = AppColors.getTextSecondary(context);
-    final color = danger
-        ? AppColors.getDanger(context)
-        : AppColors.getPrimary(context);
-
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: TapScale(
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: cardBg,
-            borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: borderColor),
-            boxShadow: isDark
-                ? null
-                : [
-                    BoxShadow(
-                      color: const Color(0xFF0F172A).withValues(alpha: 0.04),
-                      blurRadius: 16,
-                      offset: const Offset(0, 10),
-                    ),
-                  ],
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 46,
-                height: 46,
-                decoration: BoxDecoration(
-                  color: color.withValues(alpha: isDark ? 0.16 : 0.08),
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Icon(icon, color: color),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: TextStyle(
-                        fontSize: 14.5,
-                        fontWeight: FontWeight.w800,
-                        color: textPrimary,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      subtitle,
-                      style: TextStyle(
-                        color: textSecondary,
-                        fontSize: 12.5,
-                        height: 1.45,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Icon(Icons.chevron_right_rounded, color: color),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class _InfoRow extends StatelessWidget {
   final String label;
   final String value;
@@ -1458,7 +1275,6 @@ class _InfoRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     final rowBg = AppColors.getSurfaceSecondary(context);
     final textPrimary = AppColors.getTextPrimary(context);
     final textSecondary = AppColors.getTextSecondary(context);
@@ -1494,298 +1310,6 @@ class _InfoRow extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _LuxuryProfileHero extends StatelessWidget {
-  final _AvatarPreset preset;
-  final String userName;
-  final String userEmail;
-  final String phone;
-  final VerificationData verificationData;
-  final VoidCallback onTapAvatar;
-  final VoidCallback onTapAccount;
-
-  const _LuxuryProfileHero({
-    required this.preset,
-    required this.userName,
-    required this.userEmail,
-    required this.phone,
-    required this.verificationData,
-    required this.onTapAvatar,
-    required this.onTapAccount,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(30),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            const Color(0xFF0F141B),
-            const Color(0xFF16202B),
-            AppColors.primary.withValues(alpha: 0.95),
-          ],
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFF0F172A).withValues(alpha: 0.22),
-            blurRadius: 28,
-            offset: const Offset(0, 16),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              GestureDetector(
-                onTap: onTapAvatar,
-                child: Stack(
-                  clipBehavior: Clip.none,
-                  children: [
-                    Container(
-                      width: 80,
-                      height: 80,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Colors.white.withValues(alpha: 0.12),
-                        border: Border.all(
-                          color: Colors.white.withValues(alpha: 0.35),
-                          width: 2,
-                        ),
-                      ),
-                      child: Icon(preset.icon, color: Colors.white, size: 38),
-                    ),
-                    Positioned(
-                      right: -2,
-                      bottom: -2,
-                      child: Container(
-                        width: 24,
-                        height: 24,
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: preset.color.withValues(alpha: 0.2),
-                          ),
-                        ),
-                        child: Icon(
-                          Icons.edit_rounded,
-                          size: 14,
-                          color: preset.color,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: TapScale(
-                  onTap: onTapAccount,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              userName,
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 22,
-                                fontWeight: FontWeight.w800,
-                              ),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                          const Icon(
-                            Icons.chevron_right_rounded,
-                            color: Colors.white,
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        userEmail,
-                        style: const TextStyle(
-                          color: Colors.white70,
-                          fontSize: 13.5,
-                        ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      const SizedBox(height: 10),
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: [
-                          _ProfileBadge(
-                            label: verificationData.status.label,
-                            icon: verificationData.status.icon,
-                          ),
-                          _ProfileBadge(
-                            label: 'Đang hoạt động',
-                            icon: Icons.bolt_rounded,
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.10),
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
-            ),
-            child: Row(
-              children: [
-                const Icon(Icons.phone_rounded, size: 18, color: Colors.white),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    phone,
-                    style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.88),
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _LuxurySectionTitle extends StatelessWidget {
-  final String title;
-  final String subtitle;
-
-  const _LuxurySectionTitle({required this.title, required this.subtitle});
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          title,
-          style: const TextStyle(
-            fontSize: 17,
-            fontWeight: FontWeight.w800,
-            color: Colors.white,
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          subtitle,
-          style: TextStyle(
-            color: Colors.white.withValues(alpha: 0.72),
-            height: 1.45,
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _LuxuryActionTile extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final bool danger;
-  final VoidCallback onTap;
-
-  const _LuxuryActionTile({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.onTap,
-    this.danger = false,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final color = danger ? AppColors.danger : AppColors.headlightAmber;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: TapScale(
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: const Color(0xFFF7F6F1),
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: color.withValues(alpha: 0.18)),
-            boxShadow: [
-              BoxShadow(
-                color: const Color(0xFF0F172A).withValues(alpha: 0.08),
-                blurRadius: 18,
-                offset: const Offset(0, 10),
-              ),
-            ],
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      color.withValues(alpha: 0.18),
-                      color.withValues(alpha: 0.08),
-                    ],
-                  ),
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Icon(icon, color: color),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: const TextStyle(
-                        fontSize: 14.5,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.textPrimary,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      subtitle,
-                      style: const TextStyle(
-                        color: AppColors.textSecondary,
-                        fontSize: 12.5,
-                        height: 1.45,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Icon(Icons.chevron_right_rounded, color: color),
-            ],
-          ),
-        ),
       ),
     );
   }
@@ -1981,7 +1505,6 @@ class _ThemeOptionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     final activeColor = AppColors.getPrimary(context);
     final surfaceColor = AppColors.getSurface(context);
     final borderColor = AppColors.getBorder(context);

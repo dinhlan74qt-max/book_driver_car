@@ -168,8 +168,8 @@ class _SearchResultsContent extends StatelessWidget {
             return ListView.separated(
               padding: const EdgeInsets.all(16),
               itemCount: 4,
-              separatorBuilder: (_, __) => const SizedBox(height: 14),
-              itemBuilder: (_, __) => const AppShimmer(
+              separatorBuilder: (_, _) => const SizedBox(height: 14),
+              itemBuilder: (_, _) => const AppShimmer(
                 width: double.infinity,
                 height: 140,
                 borderRadius: 20,

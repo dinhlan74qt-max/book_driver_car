@@ -5,7 +5,6 @@ import 'package:book_drive_car/core/di/injection_container.dart';
 import 'package:book_drive_car/core/helper/vehicle_price_formatter_helper.dart';
 import 'package:book_drive_car/features/profile/domain/entities/address_entity.dart';
 import 'package:book_drive_car/features/profile/domain/entities/add_vehicle_request_entity.dart';
-import 'package:book_drive_car/features/profile/domain/entities/vehicle_entity.dart';
 import 'package:book_drive_car/features/profile/domain/entities/verification_entity.dart';
 import 'package:book_drive_car/features/profile/domain/repositories/verification_repository.dart';
 import 'package:book_drive_car/features/profile/presentation/view/identity_verification/identity_verification_screen.dart';
@@ -66,9 +65,8 @@ class _VehicleRegistrationScreenState extends State<VehicleRegistrationScreen> {
   bool _isLoadingTrims = false;
   bool _isFormattingPrice = false;
   bool _isSubmitting = false;
-  String? _errorMessage;
 
-  String _vehicleType = 'CAR';
+  final String _vehicleType = 'CAR';
   CarMake? _selectedMake;
   CarModel? _selectedModel;
   CarTrim? _selectedTrim;
@@ -228,7 +226,6 @@ class _VehicleRegistrationScreenState extends State<VehicleRegistrationScreen> {
   Future<void> _loadMakes() async {
     setState(() {
       _isLoadingMakes = true;
-      _errorMessage = null;
       _selectedMake = null;
       _selectedModel = null;
       _selectedTrim = null;
@@ -248,10 +245,8 @@ class _VehicleRegistrationScreenState extends State<VehicleRegistrationScreen> {
           ..addAll(makes);
       });
     } catch (_) {
-      if (!mounted) return;
-      setState(() {
-        _errorMessage = 'Không tải được danh sách hãng xe. Vui lòng thử lại.';
-      });
+      // Keep the current options. The loading flag is reset in finally.
+      return;
     } finally {
       if (mounted) {
         setState(() => _isLoadingMakes = false);
@@ -262,7 +257,6 @@ class _VehicleRegistrationScreenState extends State<VehicleRegistrationScreen> {
   Future<void> _loadModels(CarMake make) async {
     setState(() {
       _isLoadingModels = true;
-      _errorMessage = null;
       _selectedModel = null;
       _selectedTrim = null;
       _selectedYear = null;
@@ -281,10 +275,8 @@ class _VehicleRegistrationScreenState extends State<VehicleRegistrationScreen> {
           ..addAll(models);
       });
     } catch (_) {
-      if (!mounted) return;
-      setState(() {
-        _errorMessage = 'Không tải được danh sách dòng xe. Vui lòng thử lại.';
-      });
+      // Keep the current options. The loading flag is reset in finally.
+      return;
     } finally {
       if (mounted) {
         setState(() => _isLoadingModels = false);
@@ -295,7 +287,6 @@ class _VehicleRegistrationScreenState extends State<VehicleRegistrationScreen> {
   Future<void> _loadTrims(CarMake make, CarModel model) async {
     setState(() {
       _isLoadingTrims = true;
-      _errorMessage = null;
       _selectedTrim = null;
       _selectedYear = null;
       _selectedFuelType = null;
@@ -312,11 +303,8 @@ class _VehicleRegistrationScreenState extends State<VehicleRegistrationScreen> {
           ..addAll(trims);
       });
     } catch (_) {
-      if (!mounted) return;
-      setState(() {
-        _errorMessage =
-            'Không tải được dữ liệu phiên bản xe. Vui lòng thử lại.';
-      });
+      // Keep the current options. The loading flag is reset in finally.
+      return;
     } finally {
       if (mounted) {
         setState(() => _isLoadingTrims = false);
@@ -593,7 +581,7 @@ class _VehicleRegistrationScreenState extends State<VehicleRegistrationScreen> {
                   child: ListView.separated(
                     padding: const EdgeInsets.fromLTRB(12, 12, 12, 16),
                     itemCount: items.length,
-                    separatorBuilder: (_, __) => const SizedBox(height: 8),
+                    separatorBuilder: (_, _) => const SizedBox(height: 8),
                     itemBuilder: (context, index) {
                       final item = items[index];
                       final isSelected = item.value == selectedValue;
@@ -686,14 +674,6 @@ class _VehicleRegistrationScreenState extends State<VehicleRegistrationScreen> {
     } else {
       _submitVehicle();
     }
-  }
-
-  void _goBack() {
-    if (_currentStep == 0) {
-      Navigator.of(context).pop();
-      return;
-    }
-    setState(() => _currentStep -= 1);
   }
 
   void _handleHeaderBack() {
@@ -930,7 +910,7 @@ class _VehicleRegistrationScreenState extends State<VehicleRegistrationScreen> {
           children: [
             Icon(
               isPending ? Icons.hourglass_top_rounded : Icons.verified_user_rounded,
-              color: isPending ? const Color(0xFFE86000) : AppColors.primary,
+              color: isPending ? AppColors.accent : AppColors.primary,
               size: 26,
             ),
             const SizedBox(width: 10),
@@ -946,12 +926,12 @@ class _VehicleRegistrationScreenState extends State<VehicleRegistrationScreen> {
           isPending
               ? 'Hồ sơ xác thực danh tính (KYC) của bạn đang được kiểm duyệt. Bạn vui lòng chờ ban quản trị phê duyệt trước khi đăng ký cho thuê xe.'
               : 'Để đảm bảo an toàn và tính pháp lý cho nền tảng, bạn cần hoàn tất Xác thực danh tính (CCCD & Giấy phép lái xe) trước khi đăng ký xe.',
-          style: const TextStyle(fontSize: 13.5, color: Color(0xFF475569), height: 1.5),
+          style: const TextStyle(fontSize: 13.5, color: AppColors.textSubLight, height: 1.5),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Đóng', style: TextStyle(color: Color(0xFF64748B))),
+            child: const Text('Đóng', style: TextStyle(color: AppColors.textMutedSlate)),
           ),
           if (!isPending)
             ElevatedButton(
@@ -972,113 +952,6 @@ class _VehicleRegistrationScreenState extends State<VehicleRegistrationScreen> {
             ),
         ],
       ),
-    );
-  }
-
-  void _showAddVehicleFailureDialog(String error) {
-    showDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: const Row(
-          children: [
-            Icon(Icons.error_outline_rounded, color: AppColors.danger, size: 26),
-            SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                'Đăng ký xe thất bại',
-                style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
-              ),
-            ),
-          ],
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              error,
-              style: const TextStyle(fontSize: 13.5, color: Color(0xFF1E293B), height: 1.45),
-            ),
-            const SizedBox(height: 14),
-            const Text(
-              'Các nguyên nhân thường gặp:',
-              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF0F172A)),
-            ),
-            const SizedBox(height: 8),
-            _buildFailureCheckItem(
-              icon: Icons.verified_user_outlined,
-              title: 'Xác thực tài khoản (KYC)',
-              desc: 'Tài khoản cần hoàn tất xác thực CCCD & GPLX và được duyệt trước khi đăng ký xe.',
-            ),
-            const SizedBox(height: 6),
-            _buildFailureCheckItem(
-              icon: Icons.pin_outlined,
-              title: 'Biển số xe',
-              desc: 'Đảm bảo biển số xe chính xác và chưa từng được đăng ký trên hệ thống.',
-            ),
-            const SizedBox(height: 6),
-            _buildFailureCheckItem(
-              icon: Icons.document_scanner_outlined,
-              title: 'Ảnh giấy tờ xe & Ảnh xe',
-              desc: 'Ảnh chụp rõ nét 4 góc, đầy đủ cà vẹt xe và hợp đồng.',
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Đóng'),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              Navigator.of(ctx).pop();
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => const IdentityVerificationScreen(),
-                ),
-              );
-            },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primary,
-              foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-            ),
-            child: const Text('Kiểm tra KYC'),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildFailureCheckItem({
-    required IconData icon,
-    required String title,
-    required String desc,
-  }) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Icon(icon, size: 17, color: AppColors.primary),
-        const SizedBox(width: 8),
-        Expanded(
-          child: RichText(
-            text: TextSpan(
-              style: const TextStyle(fontSize: 12.5, color: Color(0xFF475569), height: 1.35),
-              children: [
-                TextSpan(
-                  text: '$title: ',
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w700,
-                    color: Color(0xFF1E293B),
-                  ),
-                ),
-                TextSpan(text: desc),
-              ],
-            ),
-          ),
-        ),
-      ],
     );
   }
 
@@ -1231,21 +1104,6 @@ class _VehicleRegistrationScreenState extends State<VehicleRegistrationScreen> {
       padding: const EdgeInsets.only(bottom: 16),
       child: child,
     );
-  }
-
-  Widget _buildStepContent() {
-    switch (_currentStep) {
-      case 0:
-        return _buildStepOne();
-      case 1:
-        return _buildStepTwo();
-      case 2:
-        return _buildStepThree();
-      case 3:
-        return _buildStepFour();
-      default:
-        return const SizedBox.shrink();
-    }
   }
 
   Future<_VehicleMediaSource?> _showPhotoSourceBottomSheet(String title) {

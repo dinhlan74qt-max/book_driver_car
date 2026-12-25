@@ -65,7 +65,6 @@ class VerificationRepositoryImpl implements VerificationRepository {
           receiveTimeout: const Duration(seconds: 5),
         ),
       );
-      debugPrint('[fetchRemoteVerificationStatus] HTTP ${response.statusCode} data=${response.data}');
       if (response.statusCode == 200) {
         final data = response.data;
         if (data is bool) {
@@ -132,7 +131,7 @@ class VerificationRepositoryImpl implements VerificationRepository {
   }
 
   @override
-  Future<VerificationData> syncVerification() async {
+  Future<VerificationData> syncVerification({bool requireRemote = false}) async {
     final current = await localDataSource.getVerificationData();
     VerificationData vData = current;
 
@@ -143,7 +142,6 @@ class VerificationRepositoryImpl implements VerificationRepository {
     try {
       debugPrint('--> [1/2] Calling checkVerified (${ApiConstants.checkVerified})...');
       final serverUser = await bookingRepository.checkVerified();
-      debugPrint('<-- checkVerified result: isCccdVerified=${serverUser.isCccdVerified}, fullname=${serverUser.fullname}, cccd=${serverUser.cccd}');
       if (serverUser.isCccdVerified) {
         vData = vData.copyWith(
           status: VerificationStatus.verified,
@@ -168,12 +166,13 @@ class VerificationRepositoryImpl implements VerificationRepository {
       if (serverStatus != null) {
         vData = vData.copyWith(status: serverStatus);
         await localDataSource.saveVerificationData(vData);
-        debugPrint('✅ Updated KYC status to $serverStatus from /api/users/veri/status');
+        return vData;
       }
     } catch (e) {
       debugPrint('<-- fetchRemoteVerificationStatus error: $e');
     }
 
+    if (requireRemote) throw StateError('KYC unavailable');
     debugPrint('Final Synced KYC Status: ${vData.status}');
     debugPrint('===========================================================\n');
     return vData;

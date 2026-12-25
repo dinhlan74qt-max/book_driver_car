@@ -69,7 +69,7 @@ class Step6AgreementSection extends StatelessWidget {
                 height: 44,
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFF10B981), Color(0xFF0E3A5D)],
+                    colors: [AppColors.emerald500, AppColors.primary],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
@@ -163,7 +163,7 @@ class Step6AgreementSection extends StatelessWidget {
               _buildSectionTitle(
                 icon: Icons.contact_phone_outlined,
                 title: 'Người liên hệ khẩn cấp',
-                color: const Color(0xFF10B981),
+                color: AppColors.emerald500,
                 textColor: textPrimary,
               ),
               const SizedBox(height: 12),
@@ -186,13 +186,13 @@ class Step6AgreementSection extends StatelessWidget {
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             color: isDark
-                ? const Color(0xFFF59E0B).withValues(alpha: 0.12)
-                : const Color(0xFFFFFBEB),
+                ? AppColors.darkWarning.withValues(alpha: 0.12)
+                : AppColors.amber50,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: isDark
-                  ? const Color(0xFFF59E0B).withValues(alpha: 0.3)
-                  : const Color(0xFFFDE68A),
+                  ? AppColors.darkWarning.withValues(alpha: 0.3)
+                  : AppColors.amber200,
             ),
           ),
           child: Row(
@@ -200,7 +200,7 @@ class Step6AgreementSection extends StatelessWidget {
             children: [
               const Icon(
                 Icons.gavel_rounded,
-                color: Color(0xFFD97706),
+                color: AppColors.amber600,
                 size: 20,
               ),
               const SizedBox(width: 10),
@@ -208,7 +208,7 @@ class Step6AgreementSection extends StatelessWidget {
                 child: Text(
                   'Bằng việc gửi hồ sơ, bạn cam kết các thông tin và hình ảnh giấy tờ cung cấp là hoàn toàn chính xác, trùng khớp bản gốc và tự chịu trách nhiệm trước pháp luật.',
                   style: TextStyle(
-                    color: isDark ? const Color(0xFFFDE68A) : const Color(0xFF92400E),
+                    color: isDark ? AppColors.amber200 : AppColors.amber800,
                     fontSize: 12,
                     height: 1.4,
                     fontWeight: FontWeight.w500,
@@ -231,7 +231,7 @@ class Step6AgreementSection extends StatelessWidget {
               color: hasAgreedTerms
                   ? (isDark
                       ? AppColors.darkPrimary.withValues(alpha: 0.15)
-                      : const Color(0xFFDCEAF5))
+                      : AppColors.primaryContainer)
                   : surfaceColor,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(

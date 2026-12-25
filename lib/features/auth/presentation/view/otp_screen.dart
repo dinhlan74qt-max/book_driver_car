@@ -12,8 +12,14 @@ import 'package:flutter/services.dart';
 class OtpScreen extends StatefulWidget {
   final String email;
   final String phone;
+  final Future<String> Function()? resendOtp;
 
-  const OtpScreen({super.key, required this.email, required this.phone});
+  const OtpScreen({
+    super.key,
+    required this.email,
+    required this.phone,
+    this.resendOtp,
+  });
 
   @override
   State<OtpScreen> createState() => _OtpScreenState();
@@ -33,6 +39,7 @@ class _OtpScreenState extends State<OtpScreen> {
   );
 
   bool _isVerifying = false;
+  bool _isResending = false;
 
   String get _otpValue => _controllers.map((c) => c.text).join();
 
@@ -64,7 +71,7 @@ class _OtpScreenState extends State<OtpScreen> {
   }
 
   Future<void> _verify() async {
-    if (_otpValue.length < _otpLength || _isVerifying) return;
+    if (_otpValue.length < _otpLength || _isVerifying || _isResending) return;
 
     setState(() => _isVerifying = true);
 
@@ -84,8 +91,8 @@ class _OtpScreenState extends State<OtpScreen> {
       Navigator.of(context).pushAndRemoveUntil(
         PageRouteBuilder(
           transitionDuration: const Duration(milliseconds: 450),
-          pageBuilder: (_, animation, __) => const LoginScreen(),
-          transitionsBuilder: (_, animation, __, child) {
+          pageBuilder: (_, animation, _) => const LoginScreen(),
+          transitionsBuilder: (_, animation, _, child) {
             return FadeTransition(opacity: animation, child: child);
           },
         ),
@@ -107,6 +114,40 @@ class _OtpScreenState extends State<OtpScreen> {
     } finally {
       if (mounted) {
         setState(() => _isVerifying = false);
+      }
+    }
+  }
+
+  Future<void> _resend() async {
+    final resendOtp = widget.resendOtp;
+    if (_isVerifying || _isResending) return;
+    if (resendOtp == null) {
+      AppToast.show(
+        context,
+        message: 'Đã gửi lại mã OTP vào hộp thư của bạn',
+        type: AppToastType.info,
+      );
+      return;
+    }
+
+    setState(() => _isResending = true);
+    try {
+      final message = await resendOtp();
+      if (!mounted) return;
+      for (final controller in _controllers) {
+        controller.clear();
+      }
+      AppToast.show(context, message: message, type: AppToastType.success);
+    } catch (error) {
+      if (!mounted) return;
+      AppToast.show(
+        context,
+        message: error.toString().replaceFirst('Exception: ', ''),
+        type: AppToastType.warning,
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _isResending = false);
       }
     }
   }
@@ -135,7 +176,7 @@ class _OtpScreenState extends State<OtpScreen> {
                     border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.border),
                     boxShadow: [
                       BoxShadow(
-                        color: isDark ? Colors.black.withValues(alpha: 0.2) : const Color(0xFF17251F).withValues(alpha: 0.04),
+                        color: isDark ? Colors.black.withValues(alpha: 0.2) : AppColors.forestInk.withValues(alpha: 0.04),
                         blurRadius: 8,
                         offset: const Offset(0, 2),
                       ),
@@ -160,7 +201,7 @@ class _OtpScreenState extends State<OtpScreen> {
                   border: Border.all(color: isDark ? AppColors.darkBorder : AppColors.border),
                   boxShadow: [
                     BoxShadow(
-                      color: isDark ? Colors.black.withValues(alpha: 0.22) : const Color(0xFF17251F).withValues(alpha: 0.05),
+                      color: isDark ? Colors.black.withValues(alpha: 0.22) : AppColors.forestInk.withValues(alpha: 0.05),
                       blurRadius: 16,
                       offset: const Offset(0, 4),
                     ),
@@ -280,15 +321,7 @@ class _OtpScreenState extends State<OtpScreen> {
 
               Center(
                 child: TextButton(
-                  onPressed: _isVerifying
-                      ? null
-                      : () {
-                          AppToast.show(
-                            context,
-                            message: 'Đã gửi lại mã OTP vào hộp thư của bạn',
-                            type: AppToastType.info,
-                          );
-                        },
+                  onPressed: _isVerifying || _isResending ? null : _resend,
                   child: Text(
                     'Chưa nhận được mã? Gửi lại',
                     style: AppTypography.label.copyWith(

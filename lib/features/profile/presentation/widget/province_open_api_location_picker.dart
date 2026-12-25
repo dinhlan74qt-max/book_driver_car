@@ -99,16 +99,6 @@ class _ProvinceOpenApiLocationPickerState
     return null;
   }
 
-  List<DistrictDivision> get _districtOptions =>
-      _selectedProvince?.districts ?? const [];
-
-  List<WardDivision> get _wardOptions {
-    final province = _selectedProvince;
-    final district = _selectedDistrict;
-    if (province == null || district == null) return const [];
-    return district.wards;
-  }
-
   Future<T?> _showSelectionBottomSheet<T>({
     required String title,
     required String subtitle,
@@ -177,13 +167,13 @@ class _ProvinceOpenApiLocationPickerState
                   child: ListView.separated(
                     padding: const EdgeInsets.fromLTRB(12, 12, 12, 16),
                     itemCount: items.length,
-                    separatorBuilder: (_, __) => const SizedBox(height: 8),
+                    separatorBuilder: (_, _) => const SizedBox(height: 8),
                     itemBuilder: (context, index) {
                       final item = items[index];
                       final isSelected = item.value == selectedValue;
                       return Material(
                         color: isSelected
-                            ? AppColors.primary.withOpacity(0.08)
+                            ? AppColors.primary.withAlpha((255 * 0.08).round())
                             : AppColors.background,
                         borderRadius: BorderRadius.circular(18),
                         child: InkWell(
@@ -409,12 +399,15 @@ class _ProvinceOpenApiLocationPickerState
                     onTap: _pickProvince,
                     displayBuilder: (value) => value?.name ?? '',
                     validator: (value) {
-                      if (_isLoadingProvinces)
+                      if (_isLoadingProvinces) {
                         return 'Đang tải tỉnh/thành phố...';
-                      if (_provinces.isEmpty)
+                      }
+                      if (_provinces.isEmpty) {
                         return 'Chưa tải được danh sách tỉnh/thành phố';
-                      if (value == null)
+                      }
+                      if (value == null) {
                         return 'Tỉnh/thành phố không được để trống';
+                      }
                       return null;
                     },
                   ),
@@ -434,8 +427,9 @@ class _ProvinceOpenApiLocationPickerState
                         return 'Hãy chọn tỉnh/thành phố trước';
                       }
                       if (_isLoadingDistricts) return 'Đang tải quận/huyện...';
-                      if (value == null)
+                      if (value == null) {
                         return 'Quận/huyện không được để trống';
+                      }
                       return null;
                     },
                   ),
@@ -450,8 +444,9 @@ class _ProvinceOpenApiLocationPickerState
                 onTap: _pickWard,
                 displayBuilder: (value) => value?.name ?? '',
                 validator: (value) {
-                  if (_selectedDistrict == null)
+                  if (_selectedDistrict == null) {
                     return 'Hãy chọn quận/huyện trước';
+                  }
                   if (_isLoadingWards) return 'Đang tải phường/xã...';
                   if (value == null) return 'Phường/xã không được để trống';
                   return null;

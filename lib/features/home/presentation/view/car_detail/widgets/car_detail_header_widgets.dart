@@ -11,7 +11,7 @@ class LuxuryCarDetailBackground extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFF0C1017), Color(0xFF151A24), Color(0xFFF7F8FA)],
+          colors: [AppColors.detailBackgroundDark, AppColors.detailSurfaceDark, AppColors.detailSurfaceLight],
           stops: [0.0, 0.42, 1.0],
         ),
       ),

@@ -58,7 +58,7 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
       final response = await dio.get(
         ApiConstants.vehicles,
         options: Options(
-          headers: {if (authHeader != null) 'Authorization': authHeader},
+          headers: {'Authorization': ?authHeader},
           validateStatus: (_) => true,
         ),
       );
@@ -95,7 +95,7 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
         data: params,
         options: Options(
           headers: {
-            if (authHeader != null) 'Authorization': authHeader,
+            'Authorization': ?authHeader,
             'Content-Type': 'application/json',
           },
           validateStatus: (_) => true,
@@ -149,7 +149,7 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
           '${ApiConstants.baseUrl}/api/vehicles/city',
           queryParameters: {'name': city},
           options: Options(
-            headers: {if (authHeader != null) 'Authorization': authHeader},
+            headers: {'Authorization': ?authHeader},
             validateStatus: (_) => true,
           ),
         );
@@ -164,7 +164,7 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
         final allResponse = await dio.get(
           ApiConstants.vehicles,
           options: Options(
-            headers: {if (authHeader != null) 'Authorization': authHeader},
+            headers: {'Authorization': ?authHeader},
             validateStatus: (_) => true,
           ),
         );
@@ -234,7 +234,7 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
         data: {'city': cityName},
         options: Options(
           headers: {
-            if (authHeader != null) 'Authorization': authHeader,
+            'Authorization': ?authHeader,
             'Content-Type': 'application/json',
           },
           validateStatus: (_) => true,
@@ -250,7 +250,7 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
         '${ApiConstants.baseUrl}/api/vehicles/city',
         queryParameters: {'name': cityName},
         options: Options(
-          headers: {if (authHeader != null) 'Authorization': authHeader},
+          headers: {'Authorization': ?authHeader},
           validateStatus: (_) => true,
         ),
       );
@@ -282,7 +282,7 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
       final response = await dio.get(
         '${ApiConstants.vehicles}/$id',
         options: Options(
-          headers: {if (authHeader != null) 'Authorization': authHeader},
+          headers: {'Authorization': ?authHeader},
           validateStatus: (_) => true,
         ),
       );
